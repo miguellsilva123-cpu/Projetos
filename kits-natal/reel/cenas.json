@@ -1,0 +1,95 @@
+{
+  "cores": {
+    "fundo": "#0F3B2A",
+    "texto": "#FFF8EC",
+    "destaque": "#FFC94A",
+    "suave": "#B9CDBF",
+    "sobreDestaque": "#0F3B2A"
+  },
+  "fonte": "Nunito",
+  "fonteItalica": "Playfair Display",
+  "legenda": true,
+  "narracao": null,
+  "palavras": null,
+  "trilha": "trilha.mp3",
+  "cenas": [
+    {
+      "tipo": "gancho",
+      "titulo": "O Papai Noel respondeu a cartinha!",
+      "destaque": "respondeu",
+      "fala": "O Papai Noel respondeu a cartinha!"
+    },
+    {
+      "tipo": "imagem",
+      "titulo": "Com o nome da criança",
+      "destaque": "nome",
+      "imagens": [
+        "pg-c-02.png",
+        "pg-c-04.png",
+        "pg-c-06.png"
+      ],
+      "fala": "Com esse kit ele responde de verdade, com o nome da criança na carta e no certificado."
+    },
+    {
+      "tipo": "imagem",
+      "titulo": "Direto do Polo Norte",
+      "destaque": "Polo Norte",
+      "imagens": [
+        "pg-c-07.png",
+        "pg-c-09.png",
+        "pg-c-08.png"
+      ],
+      "fala": "Ainda vem envelope do Polo Norte e bilhetes do duende espião para espalhar pela casa."
+    },
+    {
+      "tipo": "imagem",
+      "titulo": "E na noite do dia 24…",
+      "destaque": "dia 24",
+      "imagens": [
+        "pg-j-09.png",
+        "pg-j-03.png",
+        "pg-j-13.png"
+      ],
+      "fala": "E para a noite do dia 24 tem bingo, quiz e mímica,"
+    },
+    {
+      "tipo": "imagem",
+      "titulo": "Amigo secreto prontinho",
+      "destaque": "prontinho",
+      "imagens": [
+        "pg-j-21.png",
+        "pg-j-20.png",
+        "pg-j-22.png"
+      ],
+      "fala": "e até amigo secreto pronto para a família inteira."
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Como funciona",
+      "itens": [
+        "Você compra",
+        "Recebe o PDF na hora",
+        "Digita o nome e imprime"
+      ],
+      "fala": "Você compra, recebe o PDF na hora no seu e-mail, digita o nome e imprime em casa."
+    },
+    {
+      "tipo": "imagem",
+      "titulo": "Tem até para a virada",
+      "destaque": "virada",
+      "imagens": [
+        "pg-r-06.png",
+        "pg-r-02.png",
+        "pg-r-08.png"
+      ],
+      "fala": "E tem até o kit de Réveillon para fechar o ano com a família rindo junto."
+    },
+    {
+      "tipo": "cta",
+      "chamada": "Comenta",
+      "palavra": "NATAL",
+      "promessa": "que eu te mando o link dos kits",
+      "fala": "Comenta NATAL que eu te mando o link dos kits."
+    }
+  ]
+}

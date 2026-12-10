@@ -31,7 +31,7 @@ Imagens para a página de venda e o Instagram (1080x1350):
 4. Coloque o link na bio e mande no WhatsApp. O cliente recebe o PDF por e-mail na hora.
 
 ## Direitos
-Todos os desenhos foram feitos do zero em código (sem personagens licenciados). Fontes Fredoka, Nunito, Dancing Script e Great Vibes (licença OFL) e emojis Noto (licença OFL), todas de uso comercial liberado.
+Todos os desenhos foram feitos do zero em código (sem personagens licenciados). Fontes Fredoka, Nunito, Dancing Script, Great Vibes e Playfair Display (licença OFL) e emojis Noto (licença OFL), todas de uso comercial liberado.
 
 ## Como gerar de novo
 ```bash

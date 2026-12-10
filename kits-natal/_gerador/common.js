@@ -16,7 +16,17 @@ const C = {
   ink: '#3A2A22',
   line: '#CDBBA0',
   snow: '#FFFFFF',
+  sky: '#4FB0E8',
+  pink: '#F37EA9',
+  orange: '#F7A440',
+  yellow: '#FFD045',
+  mint: '#5CC795',
+  purple: '#9B7BD8',
 };
+// tons claros para fundos de cartas e casas do bingo
+const P = { pink: '#FFE3EE', yellow: '#FFF3C9', mint: '#DDF5E8', sky: '#DDF0FB', lilac: '#ECE4FA', peach: '#FFE8D6' };
+const PASTELS = [P.pink, P.yellow, P.mint, P.sky, P.lilac, P.peach];
+const BRIGHTS = [C.red, C.sky, C.yellow, C.mint, C.pink, C.orange, C.purple, C.green];
 
 function css() {
   const face = (fam, pkg, w) =>
@@ -41,6 +51,10 @@ body { font-family: 'Nunito', 'Noto Color Emoji', sans-serif; color: ${C.ink}; -
 .lines { --lh: 11mm; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--lh) - .35mm), ${C.line} calc(var(--lh) - .35mm), ${C.line} var(--lh)); }
 .cut { border: 0.35mm dashed #B9B0A4; }
 .small { font-size: 8.5pt; }
+.dots { background: radial-gradient(circle, rgba(79,176,232,.20) .9mm, transparent 1mm) 0 0 / 8mm 8mm, ${C.paper}; }
+.dots-pink { background: radial-gradient(circle, rgba(243,126,169,.20) .9mm, transparent 1mm) 0 0 / 8mm 8mm, ${C.paper}; }
+.dots-mint { background: radial-gradient(circle, rgba(92,199,149,.22) .9mm, transparent 1mm) 0 0 / 8mm 8mm, ${C.paper}; }
+.panel { background: #fff; border-radius: 6mm; box-shadow: 0 0 0 .5mm #F0E4D2; }
 `;
 }
 
@@ -239,6 +253,121 @@ function prng(seed) {
   };
 }
 
+// ---------- desenhos coloridos ----------
+// bandeirinhas penduradas (em mm, para svg de página 210x297)
+const bunting = (y = 4, n = 14, colors = BRIGHTS) => {
+  let s = `<path d="M-2,${y} Q105,${y + 14} 212,${y}" stroke="${C.ink}" stroke-opacity=".5" stroke-width=".5" fill="none"/>`;
+  for (let i = 0; i < n; i++) {
+    const x = 4 + (i * 202) / n, x2 = x + 202 / n - 2;
+    const t1 = x / 210, t2 = x2 / 210;
+    const yy = (t) => y + 14 * 2 * t * (1 - t) * 1; // aproximação da curva
+    const y1 = yy(t1), y2 = yy(t2);
+    s += `<polygon points="${x},${y1} ${x2},${y2} ${(x + x2) / 2},${(y1 + y2) / 2 + 12}" fill="${colors[i % colors.length]}"/>`;
+  }
+  return s;
+};
+
+// confete só nas bordas da página (não atrapalha a escrita)
+const confettiBand = (seed = 3, n = 60, band = 11, w = 210, h = 297, colors = BRIGHTS) => {
+  const rnd = prng(seed);
+  let s = '';
+  for (let i = 0; i < n; i++) {
+    const side = Math.floor(rnd() * 4);
+    let x, y;
+    if (side === 0) { x = rnd() * w; y = rnd() * band; }
+    else if (side === 1) { x = rnd() * w; y = h - rnd() * band; }
+    else if (side === 2) { x = rnd() * band; y = rnd() * h; }
+    else { x = w - rnd() * band; y = rnd() * h; }
+    const c = colors[Math.floor(rnd() * colors.length)];
+    const k = rnd();
+    if (k < 0.4) s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(0.8 + rnd() * 1.2).toFixed(2)}" fill="${c}"/>`;
+    else if (k < 0.75) s += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="3.2" height="1.4" rx=".6" fill="${c}" transform="rotate(${Math.floor(rnd() * 180)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+    else s += star(x, y, 1.6 + rnd() * 1.4, c);
+  }
+  return s;
+};
+
+// rosto do duende (desenho próprio), centrado em (0,0)
+const elfFace = (x, y, s = 1) => `<g transform="translate(${x},${y}) scale(${s})">
+  <path d="M-46,-4 L-74,-22 L-50,14 Z" fill="#F7CFAE" stroke="#E8B48F" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M46,-4 L74,-22 L50,14 Z" fill="#F7CFAE" stroke="#E8B48F" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="0" cy="8" rx="48" ry="46" fill="#F7CFAE"/>
+  <circle cx="-26" cy="22" r="10" fill="#F29C92" opacity=".7"/><circle cx="26" cy="22" r="10" fill="#F29C92" opacity=".7"/>
+  <g fill="#C98E62"><circle cx="-30" cy="14" r="1.6"/><circle cx="-24" cy="10" r="1.6"/><circle cx="-20" cy="16" r="1.6"/><circle cx="30" cy="14" r="1.6"/><circle cx="24" cy="10" r="1.6"/><circle cx="20" cy="16" r="1.6"/></g>
+  <ellipse cx="-16" cy="2" rx="5" ry="7" fill="${C.ink}"/><ellipse cx="16" cy="2" rx="5" ry="7" fill="${C.ink}"/>
+  <circle cx="-14" cy="-1" r="1.8" fill="#fff"/><circle cx="18" cy="-1" r="1.8" fill="#fff"/>
+  <path d="M-24,-12 q8,-5 15,-1 M9,-13 q8,-4 15,1" stroke="#8A5A33" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <ellipse cx="0" cy="14" rx="6" ry="5" fill="#EDA27F"/>
+  <path d="M-14,28 Q0,42 14,28" stroke="${C.ink}" stroke-width="3" fill="#B84A4A" stroke-linejoin="round"/>
+  <path d="M-52,-20 C-40,-70 10,-110 70,-96 C40,-80 30,-50 50,-20 Z" fill="${C.greenLight}"/>
+  <path d="M-30,-40 C-14,-70 20,-92 58,-92" stroke="${C.green}" stroke-width="5" fill="none" opacity=".4"/>
+  <circle cx="72" cy="-96" r="9" fill="${C.gold}"/><circle cx="72" cy="-93" r="2.2" fill="#A97A1E"/>
+  <rect x="-58" y="-30" width="116" height="20" rx="10" fill="${C.red}"/>
+  <g fill="#fff">${[-46, -30, -14, 2, 18, 34, 48].map((cx) => `<circle cx="${cx}" cy="-20" r="3.2"/>`).join('')}</g>
+</g>`;
+
+// ---------- cartas e cartelas ----------
+const svgPage = (inner) => `<svg class="abs" style="left:0;top:0" width="210mm" height="297mm" viewBox="0 0 210 297">${inner}</svg>`;
+
+const cutGrid = (cols, rows, x0 = 10, y0 = 10, w = 190, h = 277) => {
+  const st = 'stroke="#B9B0A4" stroke-width=".35" stroke-dasharray="2 1.5"';
+  let s = `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="none" ${st}/>`;
+  for (let i = 1; i < cols; i++) s += `<line x1="${x0 + (i * w) / cols}" y1="${y0}" x2="${x0 + (i * w) / cols}" y2="${y0 + h}" ${st}/>`;
+  for (let j = 1; j < rows; j++) s += `<line x1="${x0}" y1="${y0 + (j * h) / rows}" x2="${x0 + w}" y2="${y0 + (j * h) / rows}" ${st}/>`;
+  return s + `<text x="${x0 - 1}" y="${y0 - 2}" font-size="4" fill="#B9B0A4">✂</text>`;
+};
+
+const cardsPage = (cards, cols, rows, bg = C.paper, deco = '') => `<section class="page" style="background:${bg}">
+  ${svgPage(deco + cutGrid(cols, rows))}
+  <div class="abs" style="left:10mm;top:10mm;width:190mm;height:277mm;display:grid;grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(${rows},1fr)">
+    ${cards.join('')}
+  </div>
+</section>`;
+
+const chunk = (arr, n) => Array.from({ length: Math.ceil(arr.length / n) }, (_, i) => arr.slice(i * n, i * n + n));
+
+// cartelas de bingo 4x4 sem repetir, sempre iguais a cada geração
+function bingoPicks(nItems, nCards, seed) {
+  const rnd = prng(seed);
+  const seen = new Set();
+  const cards = [];
+  while (cards.length < nCards) {
+    const idx = [...Array(nItems).keys()];
+    for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    const pick = idx.slice(0, 16);
+    const key = [...pick].sort((a, b) => a - b).join(',');
+    if (seen.has(key)) continue;
+    seen.add(key);
+    cards.push(pick);
+  }
+  return cards;
+}
+
+const bingoCard = (items, pick, n, titulo, cores) => {
+  const cor = cores[n % cores.length];
+  return `<div style="padding:4mm 4.5mm;display:flex;flex-direction:column">
+    <div style="background:${cor};border-radius:3mm 3mm 0 0;color:#fff;text-align:center;padding:2mm 2mm 1.5mm;position:relative">
+      <div class="title" style="font-size:17pt;line-height:1;letter-spacing:1px">${titulo}</div>
+      <div style="font-size:8.5pt;display:flex;justify-content:center;align-items:flex-end;gap:1mm;margin-top:1mm">
+        <span style="opacity:.9">Família</span>${field('familia', { w: '46mm', h: '5.5mm', size: 9, color: 'white', style: 'border-bottom-color:#ffffffaa' })}
+      </div>
+      <div class="abs" style="right:2.5mm;top:1.5mm;font-size:7pt;opacity:.85">nº ${String(n).padStart(2, '0')}</div>
+    </div>
+    <div style="flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:1mm;padding:1mm;border:0.6mm solid ${cor};border-top:none;border-radius:0 0 3mm 3mm;background:#fff">
+      ${pick.map((i, k) => `<div style="border-radius:2mm;display:flex;flex-direction:column;align-items:center;justify-content:center;background:${PASTELS[(k + n) % PASTELS.length]}">
+        <div class="emoji" style="font-size:22pt;line-height:1.05">${items[i][0]}</div>
+        <div style="font-size:7.5pt;font-weight:800;margin-top:1mm;text-align:center;line-height:1.05">${items[i][1]}</div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+};
+
+const fichasPage = (items, ring = C.red) => cardsPage(items.map(([e, t], i) => `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center">
+  <div style="width:30mm;height:30mm;border-radius:50%;background:${PASTELS[i % PASTELS.length]};border:0.8mm solid ${BRIGHTS[i % BRIGHTS.length]};display:flex;flex-direction:column;align-items:center;justify-content:center">
+    <div class="emoji" style="font-size:24pt;line-height:1">${e}</div>
+    <div style="font-size:8pt;font-weight:800;margin-top:1mm;text-align:center;line-height:1.05;padding:0 2mm">${t}</div>
+  </div></div>`), 5, 6, C.paper);
+
 function doc(title, pages) {
   return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>${title}</title><style>${css()}</style></head><body>${pages.join('\n')}</body></html>`;
 }
@@ -247,4 +376,4 @@ function doc(title, pages) {
 const field = (name, { w = '80mm', h = '9mm', size = 14, align = 'left', multi = false, color = 'ink', style = '' } = {}) =>
   `<span class="blank" data-field="${name}" data-size="${size}" data-align="${align}" data-multi="${multi ? 1 : 0}" data-color="${color}" style="width:${w};height:${h};${style}"></span>`;
 
-module.exports = { C, css, doc, field, star, snowflake, holly, hollyLeaf, ornament, garland, tree, gift, santaHat, santaFace, reindeerFace, candyCane, seal, stamp, candyFrame, scatterSnow, prng };
+module.exports = { C, P, PASTELS, BRIGHTS, bunting, confettiBand, elfFace, svgPage, cutGrid, cardsPage, chunk, bingoPicks, bingoCard, fichasPage, css, doc, field, star, snowflake, holly, hollyLeaf, ornament, garland, tree, gift, santaHat, santaFace, reindeerFace, candyCane, seal, stamp, candyFrame, scatterSnow, prng };

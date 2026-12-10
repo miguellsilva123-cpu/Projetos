@@ -1,5 +1,5 @@
 // Gera os PDFs dos kits: HTML -> PDF (Playwright) -> campos editáveis (pdf-lib).
-// Uso: node build.js <pasta-de-saida> [carta|jogos]
+// Uso: node build.js <pasta-de-saida> [carta|jogos|reveillon]
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
@@ -8,6 +8,7 @@ const { PDFDocument, StandardFonts, rgb, TextAlignment, PDFName, PDFNumber, defa
 const KITS = {
   carta: { mod: './carta', file: 'Kit-Carta-do-Papai-Noel.pdf' },
   jogos: { mod: './jogos', file: 'Kit-Jogos-da-Ceia-de-Natal.pdf' },
+  reveillon: { mod: './reveillon', file: 'Kit-Jogos-de-Reveillon.pdf' },
 };
 const COLORS = {
   ink: [0.23, 0.16, 0.13],

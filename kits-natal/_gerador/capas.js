@@ -22,8 +22,9 @@ body{width:1080px;height:1350px;background:${cor};overflow:hidden;position:relat
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1350 } });
   const jobs = [
-    ['capa-kit-carta-do-papai-noel.png', capa('Kit Carta do<br>Papai Noel', 'PDF para imprimir · digite o nome da criança', C.red, ['c-02.png', 'c-04.png', 'c-05.png'], ['📝 Carta', '🎅 Resposta', '🏅 Certificado', '✉️ Envelopes'])],
-    ['capa-kit-jogos-da-ceia.png', capa('Jogos da<br>Ceia de Natal', 'PDF para imprimir · 4 jogos para a família', C.green, ['j-09.png', 'j-03.png', 'j-16.png'], ['🎲 Bingo', '❓ Quiz', '🎭 Mímica', '👉 Quem é mais…'])],
+    ['capa-kit-carta-do-papai-noel.png', capa('Kit Carta do<br>Papai Noel', 'PDF para imprimir · digite o nome da criança', C.red, ['c-05.png', 'c-04.png', 'c-06.png'], ['💌 2 respostas', '🏅 Certificado', '🧝 Duende', '✉️ Envelopes'])],
+    ['capa-kit-jogos-da-ceia.png', capa('Jogos da<br>Ceia de Natal', 'PDF para imprimir · jogos para a família toda', C.green, ['j-09.png', 'j-03.png', 'j-20.png'], ['🎲 Bingo', '❓ Quiz', '🎭 Mímica', '🎁 Amigo secreto'])],
+    ['capa-kit-jogos-de-reveillon.png', capa('Jogos de<br>Réveillon', 'PDF para imprimir · para a virada em família', '#2B2D6E', ['r-06.png', 'r-02.png', 'r-08.png'], ['🎲 Bingo da Virada', '🗓️ Retrospectiva', '📸 Plaquinhas'])],
   ];
   for (const [f, html] of jobs) {
     const tmp = path.join(dir, 'tmp-capa.html');

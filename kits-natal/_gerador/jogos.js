@@ -1,8 +1,6 @@
 // Kit Jogos da Ceia de Natal: páginas em HTML.
 const K = require('./common');
-const { C, field } = K;
-
-const svgPage = (inner) => `<svg class="abs" style="left:0;top:0" width="210mm" height="297mm" viewBox="0 0 210 297">${inner}</svg>`;
+const { C, P, PASTELS, BRIGHTS, field, svgPage, cardsPage, chunk } = K;
 
 // ---------- conteúdo ----------
 const BINGO = [
@@ -84,49 +82,101 @@ const MAIS_PROVAVEL = [
   'ganhar este jogo?', 'passar a ceia inteira no celular?', 'pedir a nota fiscal para trocar o presente?',
 ];
 
-const LEVEL = { 1: ['🎁', 'Fácil', C.greenLight], 2: ['🎄', 'Média', C.green], 3: ['⭐', 'Difícil', C.red] };
+// edição adultos: para festa de amigos e da firma (sem nada explícito)
+const ADULTOS_PROVAVEL = [
+  'ficar alegrinho já no primeiro brinde?', 'mandar mensagem para o ex na virada?', 'cochilar na festa da firma?',
+  'chorar no karaokê?', 'gastar o 13º antes de ele cair na conta?', 'acordar de ressaca no dia 25?',
+  'chamar o chefe pelo nome errado?', 'postar story na festa e apagar no dia seguinte?', 'dançar em cima da mesa?',
+  'levar marmita escondida da festa da firma?', 'sumir da festa sem se despedir?', 'dar um presente comprado no posto de gasolina?',
+  'ter um crush secreto no trabalho?', 'pagar a academia em janeiro e não ir nem uma vez?', 'contar uma fofoca que não podia?',
+  'ficar sem bateria antes da meia-noite?', 'pegar a playlist e só tocar sofrência?', 'voltar com o ex em janeiro?',
+  'fazer o discurso mais longo do brinde?', 'sair da festa por último?',
+];
+const ADULTOS_MIMICA = [
+  [2, 'Acordar de ressaca no dia 25'], [2, 'Fugir da tia que pergunta do namoro'], [3, 'O discurso do chefe que não acaba nunca'],
+  [2, 'Abrir a fatura do cartão em janeiro'], [3, 'Fingir que lembra o nome de alguém'], [2, 'Tirar 30 selfies até sair uma boa'],
+  [1, 'Primeiro dia da dieta'], [2, 'Procurar o celular que está na sua mão'], [3, 'Chegar atrasado e tentar entrar sem ninguém ver'],
+  [3, 'Correr atrás do garçom da bandeja de salgadinhos'],
+];
 
-// ---------- peças ----------
-const cutGrid = (cols, rows, x0 = 10, y0 = 10, w = 190, h = 277) => {
-  let s = `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="none" stroke="#B9B0A4" stroke-width=".35" stroke-dasharray="2 1.5"/>`;
-  for (let i = 1; i < cols; i++) s += `<line x1="${x0 + (i * w) / cols}" y1="${y0}" x2="${x0 + (i * w) / cols}" y2="${y0 + h}" stroke="#B9B0A4" stroke-width=".35" stroke-dasharray="2 1.5"/>`;
-  for (let j = 1; j < rows; j++) s += `<line x1="${x0}" y1="${y0 + (j * h) / rows}" x2="${x0 + w}" y2="${y0 + (j * h) / rows}" stroke="#B9B0A4" stroke-width=".35" stroke-dasharray="2 1.5"/>`;
-  return s + `<text x="${x0 - 1}" y="${y0 - 2}" font-size="4" fill="#B9B0A4">✂</text>`;
+const LEVEL = { 1: ['🎁', 'Fácil', C.mint], 2: ['🎄', 'Média', C.sky], 3: ['⭐', 'Difícil', C.pink] };
+
+// ---------- cartas ----------
+const quizCard = ([lv, q, a], n) => {
+  const [e, nome, cor] = LEVEL[lv];
+  return `<div style="padding:4mm 5.5mm;display:flex;flex-direction:column;position:relative;background:${n % 2 ? '#fff' : P.sky}">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span class="title" style="font-size:10.5pt;color:${C.red}">❓ QUIZ DE NATAL</span>
+      <span style="font-size:7.5pt;font-weight:800;color:#fff;background:${cor};border-radius:2mm;padding:.6mm 2mm">${e} ${nome} · ${lv} pt${lv > 1 ? 's' : ''}</span>
+    </div>
+    <div style="flex:1;display:flex;align-items:center;font-size:12pt;font-weight:800;line-height:1.3;padding:1mm 0">${q}</div>
+    <div style="border-top:0.3mm dashed #C9BBA8;padding-top:1.2mm;transform:rotate(180deg);font-size:8.5pt;color:#7a6a5c;text-align:center"><b>Resposta:</b> ${a}</div>
+    <div class="abs" style="right:2mm;bottom:1.5mm;font-size:6.5pt;color:#b9ab98">${n}</div>
+  </div>`;
 };
 
-const cardsPage = (cards, cols, rows, bg = C.paper) => `<section class="page" style="background:${bg}">
-  ${svgPage(cutGrid(cols, rows))}
-  <div class="abs" style="left:10mm;top:10mm;width:190mm;height:277mm;display:grid;grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(${rows},1fr)">
-    ${cards.join('')}
+const PTS_BG = { 1: P.mint, 2: P.yellow, 3: P.pink };
+const mimicaCard = ([pts, t], n, rotulo = '🎭 MÍMICA', cor = C.green) => `<div style="padding:4mm 5.5mm;display:flex;flex-direction:column;background:${PASTELS[(n + 3) % PASTELS.length]}">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <span class="title" style="font-size:10.5pt;color:${cor}">${rotulo}</span>
+    <span style="font-size:8pt;font-weight:800;color:${C.red}">${'⭐'.repeat(pts)} ${pts} ponto${pts > 1 ? 's' : ''}</span>
   </div>
-</section>`;
+  <div class="title" style="flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:${t.length > 34 ? 14 : 16}pt;font-weight:600;color:${C.ink};line-height:1.2">${t}</div>
+  <div style="font-size:7pt;color:#8a7a6c;text-align:center">sem falar · 1 minuto</div>
+</div>`;
 
-const chunk = (arr, n) => Array.from({ length: Math.ceil(arr.length / n) }, (_, i) => arr.slice(i * n, i * n + n));
+const provavelCard = (t, n, rotulo = '👉 QUEM É MAIS PROVÁVEL DE…', cor = C.red, bg = PASTELS) => `<div style="padding:4mm 5.5mm;display:flex;flex-direction:column;background:${bg[n % bg.length]}">
+  <div class="title" style="font-size:9.5pt;color:${cor}">${rotulo}</div>
+  <div class="title" style="flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15pt;font-weight:600;line-height:1.2;color:${C.green}">…${t}</div>
+  <div style="font-size:7pt;color:#8a7a6c;text-align:center">conte até 3 e aponte!</div>
+</div>`;
+
+const ADULT_BG = ['#EEE7FB', '#F7E9F1'];
+const adultoCard = (t, n) => `<div style="padding:4mm 5.5mm;display:flex;flex-direction:column;background:${ADULT_BG[n % 2]};color:#2B2340;box-shadow:inset 0 0 0 .8mm #CDBDF0">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <span class="title" style="font-size:9.5pt;color:${C.purple}">👉 QUEM É MAIS PROVÁVEL DE…</span>
+    <span style="font-size:7pt;font-weight:800;color:#fff;background:${C.purple};border-radius:2mm;padding:.4mm 1.8mm">ADULTOS</span>
+  </div>
+  <div class="title" style="flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15pt;font-weight:600;line-height:1.2">…${t}</div>
+  <div style="font-size:7pt;color:#7d6f99;text-align:center">conte até 3 e aponte!</div>
+</div>`;
+const adultoMimica = ([pts, t], n) => `<div style="padding:4mm 5.5mm;display:flex;flex-direction:column;background:${ADULT_BG[(n + 1) % 2]};color:#2B2340;box-shadow:inset 0 0 0 .8mm #CDBDF0">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <span class="title" style="font-size:10.5pt;color:${C.purple}">🎭 MÍMICA · ADULTOS</span>
+    <span style="font-size:8pt;font-weight:800;color:${C.red}">${'⭐'.repeat(pts)} ${pts} ponto${pts > 1 ? 's' : ''}</span>
+  </div>
+  <div class="title" style="flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:${t.length > 34 ? 14 : 16}pt;font-weight:600;line-height:1.2">${t}</div>
+  <div style="font-size:7pt;color:#7d6f99;text-align:center">sem falar · 1 minuto</div>
+</div>`;
 
 // ---------- 1. Como usar ----------
+const lista = (itens) => `<table style="width:100%;border-collapse:collapse">
+  ${itens.map(([e, a, b]) => `<tr><td class="emoji" style="width:9mm;font-size:12.5pt;padding:.6mm 0">${e}</td><td style="padding:.6mm 0"><b>${a}</b> <span style="color:#7a6a5c">· ${b}</span></td></tr>`).join('')}
+</table>`;
 const comoUsar = () => `<section class="page" style="background:${C.cream}">
-  ${svgPage(`<rect x="0" y="0" width="210" height="62" fill="${C.green}"/>${K.scatterSnow(210, 62, 14, 9, '#ffffff35')}
+  ${svgPage(`<rect x="0" y="0" width="210" height="62" fill="${C.green}"/>${K.scatterSnow(210, 62, 12, 9, '#ffffff35')}
     <path d="M0,62 Q52,72 105,62 T210,62 L210,70 L0,70 Z" fill="${C.green}"/>
-    ${K.reindeerFace(172, 40, 0.24)}`)}
-  <div class="abs" style="left:16mm;top:13mm;color:#fff">
+    ${K.bunting(0, 16)}
+    ${K.reindeerFace(172, 42, 0.24)}`)}
+  <div class="abs" style="left:16mm;top:15mm;color:#fff">
     <div class="title" style="font-size:31pt;line-height:1">Kit Jogos da<br>Ceia de Natal</div>
-    <div style="font-size:12pt;margin-top:3mm;font-weight:600;opacity:.95">4 jogos para a família inteira rir junto 🎄</div>
+    <div style="font-size:12pt;margin-top:3mm;font-weight:700;color:${C.goldLight}">Jogos para a família inteira rir junto 🎄</div>
   </div>
-  <div class="abs" style="left:16mm;right:16mm;top:80mm;font-size:10.5pt;line-height:1.45">
-    <div class="title" style="font-size:15pt;color:${C.red};margin-bottom:2mm">O que tem no kit</div>
-    <table style="width:100%;border-collapse:collapse">
-      ${[
-        ['🎲', 'Bingo de Natal', '20 cartelas diferentes + 30 fichas para sortear'],
-        ['❓', 'Quiz de Natal', '40 perguntas em 3 níveis, com resposta'],
-        ['🎭', 'Mímica natalina', '30 cartas com pontuação'],
-        ['👉', 'Quem é mais provável de…', '30 cartas para rir da família'],
-        ['🏆', 'Placar', 'para anotar os pontos e coroar o campeão'],
-      ].map(([e, a, b]) => `<tr><td class="emoji" style="width:9mm;font-size:13pt;padding:1mm 0">${e}</td><td style="padding:1mm 0"><b>${a}</b> <span style="color:#7a6a5c">· ${b}</span></td></tr>`).join('')}
-    </table>
-    <div style="display:flex;gap:6mm;margin-top:7mm">
-      <div style="flex:1;background:#fff;border-radius:4mm;padding:5mm;border:0.4mm solid #EBDDC4">
-        <div class="title" style="font-size:13pt;color:${C.green};margin-bottom:1.5mm">🧺 Você vai precisar de</div>
-        <ul style="padding-left:5mm;font-size:10pt">
+  <div class="abs" style="left:16mm;right:16mm;top:76mm;font-size:10.3pt;line-height:1.42">
+    <div class="title" style="font-size:15pt;color:${C.red};margin-bottom:1.5mm">O que tem no kit</div>
+    ${lista([
+      ['🎲', 'Bingo de Natal', '20 cartelas diferentes + 30 fichas para sortear'],
+      ['❓', 'Quiz de Natal', '40 perguntas em 3 níveis, com resposta'],
+      ['🎭', 'Mímica natalina', '30 cartas com pontuação'],
+      ['👉', 'Quem é mais provável de…', '30 cartas para rir da família'],
+      ['🎁', 'Amigo secreto', 'papeizinhos do sorteio, lista de desejos e cartas de revelação'],
+      ['🥂', 'Edição adultos', '20 cartas de "quem é mais provável" e 10 de mímica para festa de amigos e da firma'],
+      ['🏆', 'Placar', 'para anotar os pontos e coroar o campeão'],
+    ])}
+    <div style="display:flex;gap:5mm;margin-top:5mm">
+      <div class="panel" style="flex:1;padding:4.5mm 5mm">
+        <div class="title" style="font-size:12.5pt;color:${C.green};margin-bottom:1mm">🧺 Você vai precisar de</div>
+        <ul style="padding-left:5mm;font-size:9.6pt">
           <li>Tesoura</li>
           <li>Feijão ou milho para marcar o bingo</li>
           <li>Um pote ou saquinho para o sorteio</li>
@@ -134,43 +184,43 @@ const comoUsar = () => `<section class="page" style="background:${C.cream}">
           <li>Prêmios: bombons, chocolates ou o que a família quiser</li>
         </ul>
       </div>
-      <div style="flex:1;background:#fff;border-radius:4mm;padding:5mm;border:0.4mm solid #EBDDC4">
-        <div class="title" style="font-size:13pt;color:${C.red};margin-bottom:1.5mm">🖨️ Dicas de impressão</div>
-        <ul style="padding-left:5mm;font-size:10pt">
+      <div class="panel" style="flex:1;padding:4.5mm 5mm">
+        <div class="title" style="font-size:12.5pt;color:${C.red};margin-bottom:1mm">🖨️ Dicas de impressão</div>
+        <ul style="padding-left:5mm;font-size:9.6pt">
           <li>Papel A4, em <b>tamanho real (100%)</b>.</li>
-          <li>Imprima só as cartelas de bingo que for usar (são 4 por folha).</li>
+          <li>Imprima só o que for usar: as cartelas de bingo são 4 por folha.</li>
           <li>Papel mais grosso (120 g ou mais) deixa as cartas mais firmes.</li>
           <li>Não precisa imprimir esta página.</li>
         </ul>
       </div>
     </div>
-    <div style="margin-top:7mm;background:${C.red};color:#fff;border-radius:4mm;padding:5mm 6mm">
-      <div class="title" style="font-size:13pt;margin-bottom:1mm">⌨️ Coloque o nome da família</div>
-      <div style="font-size:10.2pt">Abra este PDF no app grátis <b>Adobe Acrobat Reader</b> e toque no espaço pontilhado de qualquer cartela de bingo. Digite o sobrenome uma vez só: ele aparece sozinho nas 20 cartelas e no placar. Prefere escrever à mão? É só imprimir.</div>
+    <div style="margin-top:5mm;background:${C.red};color:#fff;border-radius:5mm;padding:4.5mm 6mm">
+      <div class="title" style="font-size:12.5pt;margin-bottom:1mm">⌨️ Coloque o nome da família</div>
+      <div style="font-size:9.8pt">Abra este PDF no app grátis <b>Adobe Acrobat Reader</b> e toque no espaço pontilhado de qualquer cartela de bingo. Digite o sobrenome uma vez só: ele aparece sozinho nas 20 cartelas e no placar. No amigo secreto dá para digitar o valor, a data e o local. Prefere escrever à mão? É só imprimir.</div>
     </div>
   </div>
-  <div class="abs small" style="left:16mm;right:16mm;bottom:9mm;text-align:center;color:#9a8a7c">Arquivo para uso pessoal. Não é permitido revender, compartilhar ou distribuir este material.</div>
+  <div class="abs small" style="left:16mm;right:16mm;bottom:5mm;text-align:center;color:#9a8a7c">Arquivo para uso pessoal. Não é permitido revender, compartilhar ou distribuir este material.</div>
 </section>`;
 
 // ---------- 2. Regras ----------
-const regra = (emoji, titulo, cor, texto) => `<div style="background:#fff;border-radius:4mm;border:0.5mm solid ${cor};padding:4.5mm 5mm;break-inside:avoid">
+const regra = (emoji, titulo, cor, texto) => `<div class="panel" style="box-shadow:0 0 0 .6mm ${cor};padding:4.5mm 5mm">
   <div class="title" style="font-size:14pt;color:${cor};margin-bottom:1.5mm">${emoji} ${titulo}</div>
   <div style="font-size:10.6pt;line-height:1.5">${texto}</div>
 </div>`;
-const regras = () => `<section class="page" style="background:${C.paper}">
-  ${svgPage(`${K.holly(22, 22, 0.4, -30)}${K.holly(188, 22, 0.4, 30)}`)}
-  <div class="abs" style="left:14mm;right:14mm;top:14mm;text-align:center">
+const regras = () => `<section class="page dots">
+  ${svgPage(`${K.bunting(2, 14)}`)}
+  <div class="abs" style="left:14mm;right:14mm;top:26mm;text-align:center">
     <div class="title" style="font-size:26pt;color:${C.red}">Regras dos jogos</div>
     <div style="font-size:10.5pt;color:#7a6a5c">Leia em voz alta antes de começar. Valem combinados da família!</div>
   </div>
-  <div class="abs" style="left:14mm;right:14mm;top:40mm;display:grid;grid-template-columns:1fr 1fr;gap:5mm">
+  <div class="abs" style="left:14mm;right:14mm;top:52mm;display:grid;grid-template-columns:1fr 1fr;gap:5mm">
     ${regra('🎲', 'Bingo de Natal', C.red, `<ol style="padding-left:4.5mm">
       <li>Cada pessoa recebe uma cartela e um punhado de feijões.</li>
       <li>Recorte as 30 fichas e coloque num pote.</li>
       <li>Alguém sorteia uma ficha e fala em voz alta. Quem tiver a figura na cartela, marca com um feijão.</li>
       <li>Completou uma <b>linha</b> (deitada, em pé ou na diagonal)? Grite <b>“Feliz Natal!”</b> e ganhe um prêmio pequeno.</li>
       <li>Quem completar a <b>cartela inteira</b> primeiro leva o prêmio grande.</li></ol>`)}
-    ${regra('❓', 'Quiz de Natal', C.green, `<ol style="padding-left:4.5mm">
+    ${regra('❓', 'Quiz de Natal', C.sky, `<ol style="padding-left:4.5mm">
       <li>Divida a família em 2 ou mais equipes.</li>
       <li>Um leitor pega uma carta e lê a pergunta. A resposta fica <b>de cabeça para baixo</b> no pé da carta, para ninguém espiar.</li>
       <li>A equipe tem 30 segundos para responder.</li>
@@ -182,120 +232,96 @@ const regras = () => `<section class="page" style="background:${C.paper}">
       <li>A sua equipe tem 1 minuto para adivinhar (use o cronômetro do celular).</li>
       <li>Acertou? A equipe ganha os pontos da carta (1, 2 ou 3).</li>
       <li>Vale apontar, pular e fazer careta. Só não vale soletrar com a boca!</li></ol>`)}
-    ${regra('👉', 'Quem é mais provável de…', C.red, `<ol style="padding-left:4.5mm">
+    ${regra('👉', 'Quem é mais provável de…', C.pink, `<ol style="padding-left:4.5mm">
       <li>Uma pessoa lê a carta em voz alta: “Quem é mais provável de…”.</li>
       <li>Todo mundo conta até 3 e <b>aponta ao mesmo tempo</b> para quem tem mais a cara daquilo.</li>
       <li>Quem receber mais dedos apontados paga uma prenda.</li>
       <li>Ideias de prenda: cantar um trecho de música de Natal, imitar alguém da família, dançar por 10 segundos ou contar um mico do ano.</li></ol>`)}
   </div>
-  <div class="abs" style="left:14mm;right:14mm;bottom:16mm;background:${C.cream};border-radius:4mm;padding:4.5mm 6mm;font-size:10pt;text-align:center">
-    <b style="color:${C.green}">Placar geral:</b> anote os pontos do quiz e da mímica no placar, no fim do kit. A equipe com mais pontos é a <b>campeã da ceia</b> 🏆
+  <div class="abs panel" style="left:14mm;right:14mm;bottom:14mm;padding:4.5mm 6mm;font-size:10pt;text-align:center">
+    <b style="color:${C.green}">Edição adultos:</b> as cartas lilás seguem as mesmas regras da mímica e do “quem é mais provável”. Separe-as quando houver crianças na roda. <br>
+    <b style="color:${C.red}">Placar geral:</b> anote os pontos no placar, no fim do kit. A equipe com mais pontos é a <b>campeã da ceia</b> 🏆
   </div>
 </section>`;
 
-// ---------- 3. Bingo ----------
-const bingoCards = () => {
-  const rnd = K.prng(2512);
-  const seen = new Set();
-  const cards = [];
-  while (cards.length < 20) {
-    const idx = [...BINGO.keys()];
-    for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
-    const pick = idx.slice(0, 16);
-    const key = [...pick].sort((a, b) => a - b).join(',');
-    if (seen.has(key)) continue;
-    seen.add(key);
-    cards.push(pick);
-  }
-  return cards;
-};
-
-const bingoCard = (pick, n) => {
-  const cor = n % 2 ? C.green : C.red;
-  return `<div style="padding:4mm 4.5mm;display:flex;flex-direction:column">
-    <div style="background:${cor};border-radius:3mm 3mm 0 0;color:#fff;text-align:center;padding:2mm 2mm 1.5mm;position:relative">
-      <div class="title" style="font-size:17pt;line-height:1;letter-spacing:1px">BINGO DE NATAL</div>
-      <div style="font-size:8.5pt;display:flex;justify-content:center;align-items:flex-end;gap:1mm;margin-top:1mm">
-        <span style="opacity:.9">Família</span>${field('familia', { w: '46mm', h: '5.5mm', size: 9, color: 'white', style: 'border-bottom-color:#ffffffaa' })}
-      </div>
-      <div class="abs" style="right:2.5mm;top:1.5mm;font-size:7pt;opacity:.85">nº ${String(n).padStart(2, '0')}</div>
+// ---------- Amigo secreto ----------
+const amigoSorteio = () => `<section class="page">
+  ${svgPage(`${K.confettiBand(44, 50, 8)}
+    <rect x="10" y="10" width="190" height="62" rx="6" fill="${C.red}"/>
+    <g transform="translate(10,10)">${K.scatterSnow(190, 62, 8, 17, '#ffffff30')}</g>
+    ${K.star(22, 20, 4, C.yellow)}${K.star(188, 20, 4, C.yellow)}${K.star(30, 62, 2.5, '#fff')}${K.star(180, 62, 2.5, '#fff')}
+    ${K.cutGrid(3, 7, 10, 80, 190, 207)}`)}
+  <div class="abs" style="left:10mm;width:190mm;top:15mm;text-align:center;color:#fff">
+    <div class="title" style="font-size:28pt;line-height:1">Amigo Secreto 🎁</div>
+    <div style="font-size:10pt;margin-top:1mm;opacity:.95">Escreva um nome em cada papel, dobre e sorteie. Quem tirar o próprio nome, devolve e tira outro!</div>
+    <div style="display:flex;justify-content:center;gap:5mm;margin-top:4mm;font-size:10.5pt;font-weight:700;align-items:flex-end">
+      <span>Valor: R$</span>${field('as_valor', { w: '22mm', h: '7mm', size: 12, color: 'white', align: 'center', style: 'border-bottom-color:#ffffffaa' })}
+      <span>Data:</span>${field('as_data', { w: '30mm', h: '7mm', size: 12, color: 'white', align: 'center', style: 'border-bottom-color:#ffffffaa' })}
+      <span>Local:</span>${field('as_local', { w: '50mm', h: '7mm', size: 12, color: 'white', align: 'center', style: 'border-bottom-color:#ffffffaa' })}
     </div>
-    <div style="flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);border:0.6mm solid ${cor};border-top:none;border-radius:0 0 3mm 3mm;overflow:hidden;background:#fff">
-      ${pick.map((i, k) => `<div style="border-right:${k % 4 < 3 ? `0.3mm solid ${cor}55` : 'none'};border-bottom:${k < 12 ? `0.3mm solid ${cor}55` : 'none'};display:flex;flex-direction:column;align-items:center;justify-content:center;background:${(Math.floor(k / 4) + k) % 2 ? '#fff' : C.cream}">
-        <div class="emoji" style="font-size:22pt;line-height:1.05">${BINGO[i][0]}</div>
-        <div style="font-size:7.5pt;font-weight:700;margin-top:1mm;text-align:center;line-height:1.05">${BINGO[i][1]}</div>
-      </div>`).join('')}
-    </div>
-  </div>`;
-};
-
-const fichas = () => cardsPage(BINGO.map(([e, t]) => `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center">
-  <div style="width:30mm;height:30mm;border-radius:50%;background:#fff;border:0.8mm solid ${C.red};display:flex;flex-direction:column;align-items:center;justify-content:center">
-    <div class="emoji" style="font-size:24pt;line-height:1">${e}</div>
-    <div style="font-size:8pt;font-weight:700;margin-top:1mm;text-align:center;line-height:1.05;padding:0 2mm">${t}</div>
-  </div></div>`), 5, 6, C.cream);
-
-// ---------- 4. Quiz ----------
-const quizCard = ([lv, q, a], n) => {
-  const [e, nome, cor] = LEVEL[lv];
-  return `<div style="padding:4.5mm 6mm;display:flex;flex-direction:column;position:relative">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <span class="title" style="font-size:10pt;color:${C.red}">QUIZ DE NATAL</span>
-      <span style="font-size:7.5pt;font-weight:800;color:#fff;background:${cor};border-radius:2mm;padding:.6mm 2mm">${e} ${nome} · ${lv} pt${lv > 1 ? 's' : ''}</span>
-    </div>
-    <div style="flex:1;display:flex;align-items:center;font-size:11.5pt;font-weight:700;line-height:1.3;padding:1mm 0">${q}</div>
-    <div style="border-top:0.3mm dashed #D8CBB8;padding-top:1.2mm;transform:rotate(180deg);font-size:8.5pt;color:#7a6a5c;text-align:center"><b>Resposta:</b> ${a}</div>
-    <div class="abs" style="left:2mm;top:1.5mm;font-size:6.5pt;color:#c4b6a4">${n}</div>
-  </div>`;
-};
-
-// ---------- 5. Mímica ----------
-const mimicaCard = ([pts, t], n) => `<div style="padding:4.5mm 6mm;display:flex;flex-direction:column">
-  <div style="display:flex;justify-content:space-between;align-items:center">
-    <span class="title" style="font-size:10pt;color:${C.green}">🎭 MÍMICA</span>
-    <span style="font-size:8pt;font-weight:800;color:${C.red}">${'⭐'.repeat(pts)} ${pts} ponto${pts > 1 ? 's' : ''}</span>
   </div>
-  <div class="title" style="flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:${t.length > 34 ? 14 : 16}pt;font-weight:600;color:${C.ink};line-height:1.2">${t}</div>
-  <div style="font-size:7pt;color:#9a8a7c;text-align:center">sem falar · 1 minuto</div>
-</div>`;
+  <div class="abs" style="left:10mm;top:80mm;width:190mm;height:207mm;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(7,1fr)">
+    ${Array.from({ length: 21 }, (_, i) => `<div style="display:flex;flex-direction:column;justify-content:center;padding:0 5mm;background:${PASTELS[i % 6]}">
+      <div style="font-size:9pt;font-weight:800;color:${[C.red, C.green, C.sky][i % 3]}">🎁 Você tirou:</div>
+      <div class="blank" style="width:100%;height:9mm"></div>
+    </div>`).join('')}
+  </div>
+</section>`;
 
-// ---------- 6. Quem é mais provável ----------
-const provavelCard = (t, n) => `<div style="padding:4.5mm 6mm;display:flex;flex-direction:column;background:${n % 2 ? C.paper : '#FFF6F2'}">
-  <div class="title" style="font-size:9.5pt;color:${C.red}">👉 QUEM É MAIS PROVÁVEL DE…</div>
-  <div class="title" style="flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15pt;font-weight:600;line-height:1.2;color:${C.green}">…${t}</div>
-  <div style="font-size:7pt;color:#9a8a7c;text-align:center">conte até 3 e aponte!</div>
-</div>`;
+const listaDesejos = () => cardsPage(Array.from({ length: 4 }, (_, i) => `<div style="padding:5mm 6mm;display:flex;flex-direction:column;gap:3.6mm;font-size:11pt;background:${[P.pink, P.mint, P.sky, P.yellow][i]}">
+    <div class="title" style="font-size:16pt;color:${[C.red, C.green, C.sky, C.orange][i]};text-align:center">Minha lista de desejos</div>
+    <div style="display:flex;align-items:flex-end;gap:1.5mm"><b>Nome:</b><span class="blank" style="flex:1;height:7mm"></span></div>
+    <div style="display:flex;align-items:flex-end;gap:1.5mm"><b>Eu adoro:</b><span class="blank" style="flex:1;height:7mm"></span></div>
+    <div style="display:flex;align-items:flex-end;gap:1.5mm"><b>Camiseta:</b><span class="blank" style="width:14mm;height:7mm"></span><b>Calçado:</b><span class="blank" style="width:14mm;height:7mm"></span></div>
+    <div><b>3 ideias de presente:</b></div>
+    ${[1, 2, 3].map((n) => `<div style="display:flex;align-items:flex-end;gap:1.5mm"><b style="color:${C.red}">${n}.</b><span class="blank" style="flex:1;height:7mm"></span></div>`).join('')}
+    <div style="display:flex;align-items:flex-end;gap:1.5mm;margin-top:1mm"><b style="color:${C.red}">Por favor, NÃO me dê:</b><span class="blank" style="flex:1;height:7mm"></span></div>
+    <div class="blank" style="width:100%;height:7mm"></div>
+  </div>`), 2, 2, C.paper);
 
-// ---------- 7. Placar ----------
-const placar = () => `<section class="page">
-  ${svgPage(`${K.star(105, 22, 10)}${K.star(86, 27, 4.5)}${K.star(124, 27, 4.5)}${K.holly(22, 280, 0.4, 20)}${K.holly(188, 280, 0.4, -20)}`)}
-  <div class="abs" style="left:14mm;right:14mm;top:36mm;text-align:center">
+const cartaRevelacao = () => cardsPage(Array.from({ length: 6 }, (_, i) => `<div style="padding:4.5mm 6mm;display:flex;flex-direction:column;justify-content:space-between;font-size:10.5pt;background:${PASTELS[(i + 2) % 6]}">
+    <div class="title" style="font-size:15pt;color:${[C.red, C.green, C.purple][i % 3]};text-align:center">🤫 Meu amigo secreto…</div>
+    ${['é uma pessoa', 'adora', 'nunca sai de casa sem', 'tem a mania de'].map((t) => `<div style="display:flex;align-items:flex-end;gap:1.5mm"><span>…${t}</span><span class="blank" style="flex:1;height:7mm"></span></div>`).join('')}
+    <div class="title" style="text-align:center;font-size:13pt;color:${C.red}">Quem é? 🎁</div>
+  </div>`), 2, 3, C.paper);
+
+// ---------- Placar ----------
+const placar = () => `<section class="page dots">
+  ${svgPage(`${K.bunting(2, 14)}${K.star(105, 34, 10, C.yellow)}${K.star(86, 39, 4.5, C.pink)}${K.star(124, 39, 4.5, C.sky)}${K.holly(22, 282, 0.4, 20)}${K.holly(188, 282, 0.4, -20)}`)}
+  <div class="abs" style="left:14mm;right:14mm;top:46mm;text-align:center">
     <div class="title" style="font-size:30pt;color:${C.red};line-height:1">Placar da Ceia</div>
     <div style="display:flex;justify-content:center;align-items:flex-end;gap:2mm;font-size:13pt;margin-top:3mm">
       <span>Família</span>${field('familia', { w: '90mm', h: '9mm', size: 15, align: 'center', color: 'green' })}
     </div>
   </div>
-  <table class="abs" style="left:14mm;right:14mm;top:68mm;width:182mm;border-collapse:collapse;font-size:10.5pt">
-    <tr>${['Jogador ou equipe', 'Bingo', 'Quiz', 'Mímica', 'Prendas', 'Total'].map((h, i) => `<th class="title" style="background:${i === 5 ? C.red : C.green};color:#fff;padding:2.5mm 1mm;font-weight:600;font-size:11pt;width:${i === 0 ? '58mm' : 'auto'};border:0.4mm solid #fff">${h}</th>`).join('')}</tr>
-    ${Array.from({ length: 10 }, (_, r) => `<tr>${Array.from({ length: 6 }, (_, c) => `<td style="height:14.5mm;border:0.4mm solid #E3D6C1;background:${r % 2 ? '#fff' : C.cream}"></td>`).join('')}</tr>`).join('')}
+  <table class="abs" style="left:14mm;right:14mm;top:76mm;width:182mm;border-collapse:collapse;font-size:10.5pt;background:#fff">
+    <tr>${['Jogador ou equipe', 'Bingo', 'Quiz', 'Mímica', 'Prendas', 'Total'].map((h, i) => `<th class="title" style="background:${[C.green, C.red, C.sky, C.mint, C.pink, C.orange][i]};color:#fff;padding:2.5mm 1mm;font-weight:600;font-size:11pt;width:${i === 0 ? '58mm' : 'auto'};border:0.4mm solid #fff">${h}</th>`).join('')}</tr>
+    ${Array.from({ length: 10 }, (_, r) => `<tr>${Array.from({ length: 6 }, () => `<td style="height:14mm;border:0.4mm solid #E3D6C1;background:${r % 2 ? '#fff' : C.cream}"></td>`).join('')}</tr>`).join('')}
   </table>
-  <div class="abs" style="left:14mm;right:14mm;top:247mm;display:flex;align-items:flex-end;justify-content:center;gap:3mm;font-size:13pt">
+  <div class="abs" style="left:14mm;right:14mm;top:250mm;display:flex;align-items:flex-end;justify-content:center;gap:3mm;font-size:13pt">
     <span class="emoji" style="font-size:18pt">🏆</span><b class="title" style="color:${C.red};font-size:15pt">Campeão da ceia:</b><span class="blank" style="width:90mm;height:9mm"></span>
   </div>
 </section>`;
 
+const BINGO_CORES = [C.red, C.green, C.sky, C.orange, C.pink, C.purple];
+
 module.exports = {
   title: 'Kit Jogos da Ceia de Natal',
+  BINGO_CORES,
   pages: () => {
-    const cards = bingoCards();
+    const picks = K.bingoPicks(BINGO.length, 20, 2512);
     return [
       comoUsar(),
       regras(),
-      ...chunk(cards, 4).map((grp, p) => cardsPage(grp.map((pick, i) => bingoCard(pick, p * 4 + i + 1)), 2, 2)),
-      fichas(),
+      ...chunk(picks, 4).map((grp, p) => cardsPage(grp.map((pick, i) => K.bingoCard(BINGO, pick, p * 4 + i + 1, 'BINGO DE NATAL', BINGO_CORES)), 2, 2)),
+      K.fichasPage(BINGO),
       ...chunk(QUIZ.map((q, i) => quizCard(q, i + 1)), 10).map((c) => cardsPage(c, 2, 5)),
       ...chunk(MIMICA.map((m, i) => mimicaCard(m, i + 1)), 10).map((c) => cardsPage(c, 2, 5)),
       ...chunk(MAIS_PROVAVEL.map((t, i) => provavelCard(t, i + 1)), 10).map((c) => cardsPage(c, 2, 5)),
+      amigoSorteio(),
+      listaDesejos(),
+      cartaRevelacao(),
+      ...chunk([...ADULTOS_PROVAVEL.map((t, i) => adultoCard(t, i)), ...ADULTOS_MIMICA.map((m, i) => adultoMimica(m, i))], 10).map((c) => cardsPage(c, 2, 5)),
       placar(),
     ];
   },

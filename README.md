@@ -20,6 +20,9 @@ Crescimento do perfil do Instagram **@oprotocolodapresenca** com conteúdo sobre
 - [`posts/serie-nova/legendas.md`](posts/serie-nova/legendas.md): série nova (7 formatos novos + 3 posts com foto no Canva)
 - [`metricas/resultados.md`](metricas/resultados.md): tabela para anotar os números
 
+## Outros produtos
+- [`caneta-sem-perder-musculo/`](caneta-sem-perder-musculo/README.md): treino de força para homens que emagrecem com caneta (ebook, planilhas, página de vendas, Reels e controle de anúncios)
+
 ## Meta
 Meta declarada: 100k seguidores em 30 dias. Isso depende de viralização e não dá para garantir.
 Meta de trabalho realista: 1k a 10k, com todo dia postando e ajustando pelo que funciona.

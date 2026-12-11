@@ -1,0 +1,115 @@
+/* Estilo comum dos PDFs (A5, legível no celular) */
+@page { size: 148mm 210mm; margin: 14mm 13mm 16mm 13mm; }
+@page :first { margin: 0; }
+
+:root {
+  --preto: #111214;
+  --grafite: #2a2d31;
+  --texto: #23262a;
+  --cinza: #6b7077;
+  --linha: #dfe2e6;
+  --fundo: #f4f5f7;
+  --laranja: #ff5a1f;
+  --laranja-claro: #fff0ea;
+  --verde: #1f9d55;
+  --amarelo: #f2b705;
+  --vermelho: #d93025;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "Inter", "Liberation Sans", sans-serif;
+  font-size: 9.6pt;
+  line-height: 1.5;
+  color: var(--texto);
+  margin: 0;
+}
+
+h1, h2, h3, h4 { font-family: "Inter Display", "Inter", sans-serif; color: var(--preto); line-height: 1.15; margin: 0; }
+h1 { font-size: 22pt; font-weight: 900; letter-spacing: -0.02em; }
+h2 { font-size: 15pt; font-weight: 800; margin: 0 0 3mm; letter-spacing: -0.01em; }
+h3 { font-size: 11.5pt; font-weight: 800; margin: 5mm 0 2mm; }
+h4 { font-size: 10pt; font-weight: 700; margin: 3mm 0 1mm; }
+p { margin: 0 0 2.6mm; }
+ul, ol { margin: 0 0 3mm; padding-left: 5mm; }
+li { margin-bottom: 1.2mm; }
+strong { color: var(--preto); }
+a { color: var(--laranja); text-decoration: none; }
+
+.pagina { break-before: page; }
+.evitar-quebra { break-inside: avoid; }
+
+/* Capa */
+.capa {
+  width: 148mm; height: 210mm; background: var(--preto); color: #fff;
+  padding: 18mm 14mm; display: flex; flex-direction: column; position: relative; overflow: hidden;
+}
+.capa .selo { font-size: 8pt; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--laranja); }
+.capa h1 { color: #fff; font-size: 38pt; line-height: .98; margin: 10mm 0 6mm; }
+.capa h1 span { color: var(--laranja); }
+.capa .sub { font-size: 12.5pt; color: #d6d8db; max-width: 105mm; line-height: 1.35; }
+.capa .barra { position: absolute; left: 14mm; right: 14mm; bottom: 46mm; display: flex; gap: 2.4mm; align-items: flex-end; }
+.capa .barra i { flex: 1; background: #2b2e33; border-radius: 1mm; }
+.capa .barra i.on { background: var(--laranja); }
+.capa .rodape { margin-top: auto; font-size: 8.5pt; color: #9aa0a6; }
+.capa .rodape b { color: #fff; }
+
+/* Abertura de módulo */
+.modulo-abre { background: var(--preto); color: #fff; margin: 0 0 6mm; padding: 9mm 7mm 7mm; border-radius: 2mm; }
+.modulo-abre .num { font-size: 8pt; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--laranja); }
+.modulo-abre h1 { color: #fff; font-size: 24pt; margin: 2mm 0 2mm; }
+.modulo-abre p { color: #c9ccd0; margin: 0; font-size: 10pt; }
+
+/* Caixas */
+.caixa { background: var(--fundo); border-radius: 2mm; padding: 3.5mm 4mm; margin: 3mm 0 4mm; break-inside: avoid; }
+.caixa > :last-child { margin-bottom: 0; }
+.caixa.destaque { background: var(--laranja-claro); border-left: 1.2mm solid var(--laranja); }
+.caixa.escura { background: var(--grafite); color: #e9eaec; }
+.caixa.escura strong, .caixa.escura h4 { color: #fff; }
+.caixa.aviso { background: #fff8e1; border-left: 1.2mm solid var(--amarelo); }
+.caixa .rotulo { font-size: 7.2pt; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--laranja); margin-bottom: 1mm; display: block; }
+
+.frase { font-family: "Inter Display", sans-serif; font-size: 14pt; font-weight: 800; color: var(--preto); line-height: 1.2; margin: 4mm 0; padding-left: 4mm; border-left: 1.4mm solid var(--laranja); break-inside: avoid; }
+
+/* Tabelas */
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 8.4pt; break-inside: avoid; }
+th { text-align: left; font-weight: 700; color: #fff; background: var(--grafite); padding: 1.6mm 2mm; }
+td { padding: 1.5mm 2mm; border-bottom: .3mm solid var(--linha); vertical-align: top; }
+tr:nth-child(even) td { background: #fafbfc; }
+table.compacta { font-size: 7.8pt; }
+table.compacta td, table.compacta th { padding: 1.1mm 1.5mm; }
+
+/* Semáforo */
+.sinal { display: inline-block; width: 3.2mm; height: 3.2mm; border-radius: 50%; vertical-align: -0.5mm; margin-right: 1.2mm; }
+.sinal.v { background: var(--verde); } .sinal.a { background: var(--amarelo); } .sinal.r { background: var(--vermelho); }
+
+/* Cartão de exercício */
+.ex-cabeca { display: flex; align-items: baseline; gap: 3mm; border-bottom: .6mm solid var(--preto); padding-bottom: 1.5mm; margin-bottom: 3mm; }
+.ex-cabeca .padrao { font-size: 7.5pt; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--laranja); }
+.ex-cabeca h2 { margin: 0; }
+.nivel { display: grid; grid-template-columns: 13mm 1fr; gap: 0 3mm; margin-bottom: 2.6mm; break-inside: avoid; }
+.nivel .tag { font-size: 7pt; font-weight: 800; text-align: center; border-radius: 1mm; padding: 1mm 0; color: #fff; align-self: start; letter-spacing: .05em; }
+.nivel .tag.n1 { background: #8a9099; } .nivel .tag.n2 { background: var(--grafite); } .nivel .tag.n3 { background: var(--laranja); } .nivel .tag.alt { background: #fff; color: var(--grafite); border: .3mm solid var(--grafite); }
+.nivel h4 { margin: 0 0 .6mm; }
+.nivel p { margin: 0; font-size: 8.6pt; }
+.erros { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+.erros .caixa { margin: 0; font-size: 8.4pt; }
+
+/* Listas de checagem */
+.check { list-style: none; padding-left: 0; }
+.check li { padding-left: 6mm; position: relative; }
+.check li::before { content: ""; position: absolute; left: 0; top: .6mm; width: 3.4mm; height: 3.4mm; border: .35mm solid var(--grafite); border-radius: .6mm; }
+
+/* Tracker para imprimir */
+.tracker td, .tracker th { text-align: center; height: 7mm; }
+.tracker td:first-child, .tracker th:first-child { text-align: left; }
+
+.nota { font-size: 7.6pt; color: var(--cinza); }
+.ph { background: #ffe066; color: #000; padding: 0 1mm; border-radius: .6mm; }
+.sumario { list-style: none; padding: 0; }
+.sumario li { display: flex; gap: 3mm; padding: 1.8mm 0; border-bottom: .3mm solid var(--linha); margin: 0; }
+.sumario li b { color: var(--laranja); min-width: 9mm; }
+.sumario li span.sub { color: var(--cinza); font-size: 8.4pt; display: block; }
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.ref li { font-size: 8pt; margin-bottom: 1.6mm; }

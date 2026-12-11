@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #111214; }
+  body { font-family: "Inter Display", "Inter", sans-serif; color: #fff; position: relative; }
+  #fundo { position: absolute; inset: 0; background: radial-gradient(1200px 900px at 50% 42%, #22252a 0%, #111214 70%); }
+  #barras { position: absolute; left: 90px; right: 90px; bottom: 470px; height: 160px; display: flex; gap: 14px; align-items: flex-end; opacity: .16; }
+  #barras i { flex: 1; background: #ff5a1f; border-radius: 6px; }
+  #progresso { position: absolute; top: 0; left: 0; height: 10px; background: #ff5a1f; }
+  #marca { position: absolute; bottom: 330px; left: 0; right: 0; text-align: center; font: 600 30px Inter; letter-spacing: .14em; text-transform: uppercase; color: #6b7077; }
+  #palco { position: absolute; left: 90px; right: 90px; top: 330px; bottom: 560px; display: flex; flex-direction: column; justify-content: center; }
+  .l { will-change: transform, opacity; }
+  .g { font-weight: 900; font-size: 104px; line-height: 1.02; letter-spacing: -0.025em; margin: 10px 0; }
+  .m { font-weight: 700; font-size: 66px; line-height: 1.12; letter-spacing: -0.015em; color: #d9dbde; margin: 10px 0; }
+  .p { font-weight: 500; font-size: 46px; line-height: 1.25; color: #b7bbc0; margin: 16px 0; }
+  .item { font-weight: 900; font-size: 88px; line-height: 1.05; margin: 12px 0; padding-left: 64px; position: relative; }
+  .item::before { content: ""; position: absolute; left: 0; top: 30px; width: 34px; height: 34px; background: #ff5a1f; border-radius: 6px; }
+  .cta { align-self: flex-start; margin-top: 50px; background: #ff5a1f; color: #fff; font-weight: 900; font-size: 64px; padding: 26px 54px; border-radius: 24px; box-shadow: 0 20px 60px rgba(255,90,31,.45); }
+  .fonte { font: 400 28px Inter; color: #7c8188; margin-top: 60px; max-width: 820px; line-height: 1.35; }
+  em { font-style: normal; color: #ff5a1f; }
+  .escada { position: relative; align-self: flex-end; margin-top: 70px; width: 380px; height: 300px; }
+</style>
+</head>
+<body>
+<div id="fundo"></div>
+<div id="barras"></div>
+<div id="progresso"></div>
+<div id="palco"></div>
+<div id="marca">Caneta Sem Perder Músculo</div>
+<script>
+const barras = document.getElementById('barras');
+for (let i = 0; i < 12; i++) { const b = document.createElement('i'); b.style.height = (30 + i * 10) + 'px'; barras.appendChild(b); }
+const palco = document.getElementById('palco');
+const prog = document.getElementById('progresso');
+let R = null, nos = [];
+const ease = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+const fmt = (s) => s.replace(/\*(.+?)\*/g, '<em>$1</em>');
+
+window.carregar = (roteiro) => {
+  R = roteiro;
+  palco.innerHTML = '';
+  nos = R.cenas.map(([ini, fim, linhas]) => {
+    const cena = document.createElement('div');
+    cena.style.display = 'none';
+    cena.style.display = 'flex'; cena.style.flexDirection = 'column'; cena.style.position = 'relative';
+    const els = linhas.map(([at, txt, cls]) => {
+      let el;
+      if (cls === 'escada') {
+        el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        el.setAttribute('viewBox', '0 0 380 300'); el.setAttribute('class', 'escada l');
+        el.innerHTML = '<path d="M0 300 H80 V240 H160 V180 H240 V120 H320 V60 H380" fill="none" stroke="#4a4f56" stroke-width="16"/><circle id="bola" cx="40" cy="280" r="22" fill="#ff5a1f"/>';
+      } else {
+        el = document.createElement('div');
+        el.className = 'l ' + cls;
+        el.innerHTML = fmt(txt);
+      }
+      cena.appendChild(el);
+      return { el, at, cls };
+    });
+    palco.appendChild(cena);
+    return { cena, ini, fim, els };
+  });
+};
+
+window.quadro = (t) => {
+  prog.style.width = (100 * t / R.duracao) + '%';
+  for (const n of nos) {
+    const ativo = t >= n.ini && t < n.fim;
+    n.cena.style.display = ativo ? 'flex' : 'none';
+    if (!ativo) continue;
+    const saida = Math.min(1, Math.max(0, (n.fim - t) / 0.25));
+    const local = t - n.ini;
+    for (const e of n.els) {
+      const p = ease((local - e.at) / 0.4);
+      if (e.cls === 'escada') {
+        const k = Math.min(1, local / 3);
+        const bola = e.el.querySelector('#bola');
+        const passo = Math.min(4, Math.floor(k * 5));
+        bola.setAttribute('cx', 40 + passo * 80); bola.setAttribute('cy', 280 - passo * 60 - Math.abs(Math.sin(k * Math.PI * 5)) * 18);
+        e.el.style.opacity = saida;
+        continue;
+      }
+      let esc = 1;
+      if (e.cls === 'cta') esc = 1 + 0.04 * Math.sin(Math.max(0, local - e.at - 0.4) * 5);
+      e.el.style.opacity = p * saida;
+      e.el.style.transform = `translateY(${(1 - p) * 50}px) scale(${esc})`;
+    }
+  }
+};
+</script>
+</body>
+</html>

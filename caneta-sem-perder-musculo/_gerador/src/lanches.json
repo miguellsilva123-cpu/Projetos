@@ -1,0 +1,22 @@
+[
+  {"nome": "Shake pequeno de whey com água e gelo", "porcao": "1 dose (30 g) + 150 ml de água gelada", "prot": "20–24 g", "min": 2, "tipo": "gelado", "dica": "O menor volume da lista. Gelado costuma descer melhor nos dias de enjoo."},
+  {"nome": "Shake de whey com leite", "porcao": "1 dose (30 g) + 200 ml de leite", "prot": "26–30 g", "min": 2, "tipo": "gelado", "dica": "Para os dias em que você consegue um pouco mais. Bata com gelo para ficar leve."},
+  {"nome": "Iogurte proteico", "porcao": "1 pote", "prot": "12–20 g", "min": 0, "tipo": "gelado", "dica": "Confira o rótulo: a proteína varia muito entre marcas. Prefira os com pouco açúcar."},
+  {"nome": "Mousse de iogurte com whey", "porcao": "1 pote de iogurte natural + ½ dose de whey", "prot": "~20 g", "min": 3, "tipo": "doce", "dica": "Misture bem e leve à geladeira por 20 minutos. Vira sobremesa."},
+  {"nome": "Pudim de chia proteico", "porcao": "150 ml de leite + 1 colher de sopa de chia + ½ dose de whey", "prot": "~18 g", "min": 5, "tipo": "doce", "dica": "Prepare à noite e deixe na geladeira. De manhã está pronto."},
+  {"nome": "Queijo cottage com tomate-cereja", "porcao": "100 g de cottage + 5 tomates + orégano", "prot": "~11 g", "min": 2, "tipo": "salgado", "dica": "Leve, fresco e com pouca gordura."},
+  {"nome": "Ovos cozidos", "porcao": "2 unidades, com sal e pimenta", "prot": "~12 g", "min": 10, "tipo": "salgado", "dica": "Cozinhe 6 de uma vez no domingo e deixe na geladeira para a semana."},
+  {"nome": "Omelete de claras no micro-ondas", "porcao": "3 claras + 1 ovo inteiro, numa caneca", "prot": "~16 g", "min": 3, "tipo": "salgado", "dica": "Bata na caneca e leve ao micro-ondas por 1 minuto e meio, mexendo na metade."},
+  {"nome": "Atum na torrada", "porcao": "½ lata de atum escorrido + 1 colher de requeijão light + 1 torrada", "prot": "~16 g", "min": 3, "tipo": "salgado", "dica": "Prefira o atum ao natural, em água."},
+  {"nome": "Frango desfiado na folha de alface", "porcao": "60 g de frango desfiado + folhas de alface", "prot": "~18 g", "min": 3, "tipo": "salgado", "dica": "Use o frango que sobrou do almoço. Enrole na folha como um wrap."},
+  {"nome": "Caldo caseiro com frango desfiado", "porcao": "1 xícara de caldo + 50 g de frango desfiado", "prot": "~15 g", "min": 5, "tipo": "quente", "dica": "Líquido e salgado: costuma cair bem quando nada mais desce."},
+  {"nome": "Queijo minas frescal", "porcao": "2 fatias (60 g)", "prot": "~10 g", "min": 0, "tipo": "salgado", "dica": "Pode comer puro ou com uma fruta."},
+  {"nome": "Ricota temperada na torrada", "porcao": "100 g de ricota + ervas + 1 torrada", "prot": "~11 g", "min": 3, "tipo": "salgado", "dica": "Amasse a ricota com azeite, sal e ervas. Dura 3 dias na geladeira."},
+  {"nome": "Rolinho de peito de peru e queijo", "porcao": "3 fatias de peito de peru + 3 fatias de queijo branco", "prot": "~12 g", "min": 2, "tipo": "salgado", "dica": "Prático, mas é embutido: use de vez em quando, não todo dia."},
+  {"nome": "Sardinha no pão sírio pequeno", "porcao": "½ lata de sardinha + 1 pão sírio pequeno", "prot": "~11 g", "min": 3, "tipo": "salgado", "dica": "Escorra bem o óleo se estiver enjoado."},
+  {"nome": "Edamame", "porcao": "100 g (vende congelado)", "prot": "~11 g", "min": 5, "tipo": "salgado", "dica": "Cozinhe 5 minutos em água e sal. Bom para beliscar devagar."},
+  {"nome": "Tofu grelhado em cubos", "porcao": "100 g, grelhado com shoyu", "prot": "~10 g", "min": 8, "tipo": "salgado", "dica": "Opção sem carne e sem leite."},
+  {"nome": "Bebida láctea proteica pronta", "porcao": "1 garrafinha", "prot": "15–25 g", "min": 0, "tipo": "gelado", "dica": "Para levar na mochila. Confira proteína e açúcar no rótulo."},
+  {"nome": "Barra de proteína", "porcao": "1 unidade", "prot": "10–20 g", "min": 0, "tipo": "doce", "dica": "Confira o rótulo. Algumas têm adoçantes que pesam no estômago: teste antes de depender delas."},
+  {"nome": "Panqueca de banana proteica", "porcao": "1 ovo + ½ banana amassada + ½ dose de whey", "prot": "~18 g", "min": 6, "tipo": "doce", "dica": "Misture e doure na frigideira antiaderente, 2 minutos de cada lado."}
+]

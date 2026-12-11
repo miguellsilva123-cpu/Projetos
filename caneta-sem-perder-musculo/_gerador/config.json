@@ -1,0 +1,10 @@
+{
+  "_leia": "Troque os valores entre colchetes e rode: node _gerador/build.js. Campos ainda entre colchetes aparecem marcados em amarelo nos PDFs e na página, para você não publicar sem preencher.",
+  "AUTOR": "[Seu nome]",
+  "AUTOR_DESCRICAO": "[Treinador há X anos. Uma frase sobre a sua história com treino de força.]",
+  "CREF": "[CREF 000000-G/UF]",
+  "REVISOR": "[Nome do profissional de educação física que revisou, se não for você]",
+  "SUPORTE": "[seu e-mail de suporte]",
+  "CHECKOUT_URL": "#checkout",
+  "ANO": "2026"
+}

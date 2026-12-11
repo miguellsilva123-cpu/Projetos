@@ -28,21 +28,22 @@ function preencher(html) {
 }
 
 function biblioteca() {
-  const niveis = [['n1', 'NÍVEL 1', 'Em casa, sem peso'], ['n2', 'NÍVEL 2', 'Halter ou elástico'], ['n3', 'NÍVEL 3', 'Academia'], ['alt', 'ALTERN.', 'Na academia']];
+  const niveis = [['n1', 'N1', 'Em casa, sem peso', 1], ['n2', 'N2', 'Halter ou elástico', 2], ['n3', 'N3', 'Academia', 3], ['alt', 'Alt.', 'Na academia', 0]];
+  const barras = (q) => q ? `<div class="barras">${[1, 2, 3].map((i) => `<i${i <= q ? ' class="on"' : ''}></i>`).join('')}</div>` : '';
   return exercicios.map((e, i) => `
 <section class="pagina">
-  ${i === 0 ? '<h2 style="margin-bottom:5mm">Biblioteca de exercícios</h2>' : ''}
-  <div class="ex-cabeca"><span class="padrao">Treino ${e.treino} · ${esc(e.padrao)}</span></div>
-  <h2>${esc(e.nome)}</h2>
+  ${i === 0 ? '<h2 style="margin-bottom:5mm">Biblioteca de <span>exercícios</span></h2>' : ''}
+  <div class="ex-cabeca"><span class="padrao">Treino ${e.treino} · ${esc(e.padrao)}</span><span class="num-ex">${i + 1} de ${exercicios.length}</span></div>
+  <h2 class="ex-titulo">${esc(e.nome)}</h2>
   <p>${esc(e.para_que)}</p>
-  ${niveis.map(([k, tag, onde]) => `
-  <div class="nivel">
-    <div class="tag ${k}">${tag}</div>
+  ${niveis.map(([k, tag, onde, q]) => `
+  <div class="nivel ${k}">
+    <div class="tag">${tag}${barras(q)}</div>
     <div><h4>${esc(e[k].nome)} <span class="nota">· ${onde}</span></h4><p>${esc(e[k].como)}</p></div>
   </div>`).join('')}
   <div class="erros">
-    <div class="caixa"><span class="rotulo">Erro comum</span>${esc(e.erro)}</div>
-    <div class="caixa"><span class="rotulo">Como adaptar</span>${esc(e.ajuste)}</div>
+    <div class="caixa erro"><span class="rotulo">Erro comum</span>${esc(e.erro)}</div>
+    <div class="caixa adapta"><span class="rotulo">Como adaptar</span>${esc(e.ajuste)}</div>
   </div>
 </section>`).join('\n');
 }
@@ -71,6 +72,7 @@ const docs = [
 
 (async () => {
   fs.copyFileSync(path.join(SRC, 'livro.css'), path.join(TMP, 'livro.css'));
+  fs.cpSync(path.join(SRC, 'fontes'), path.join(TMP, 'fontes'), { recursive: true });
   const browser = await chromium.launch();
   const page = await browser.newPage();
   for (const d of docs) {
@@ -87,7 +89,7 @@ const docs = [
       printBackground: true,
       displayHeaderFooter: true,
       headerTemplate: '<span></span>',
-      footerTemplate: '<div style="width:100%;font-family:Inter,sans-serif;font-size:7px;color:#9aa0a6;text-align:center;"><span class="pageNumber"></span></div>',
+      footerTemplate: '<div style="width:100%;padding:0 13mm;font-family:Inter,sans-serif;font-size:7px;font-weight:700;color:#0b0c0e;text-align:right;"><span class="pageNumber"></span></div>',
     });
     console.log('PDF  ', d.out);
   }

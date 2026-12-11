@@ -12,7 +12,7 @@ Ebook de treino de força para homens emagrecendo com caneta · R$ 47 · order b
 | `02-bonus/` | `Bonus-Painel-de-Acompanhamento.xlsx` | Painel para Google Sheets: metas de proteína e água calculadas, diário de 84 dias com as 3 metas e o semáforo, resumo semanal (meta 15/21) e gráfico de peso × força |
 | `02-bonus/` | `Bonus-20-Lanches-Proteicos.pdf` | 20 lanches de pouco volume com porção e proteína aproximada |
 | `03-order-bump/` | `Depois-da-Caneta.pdf` | Guia de 8 páginas: treino de manutenção, faixa de alerta de peso, comida sem o remédio e plano dos primeiros 90 dias |
-| `04-pagina-de-vendas/` | `index.html` + `previa-celular.png` | Página na ordem do plano, sem o bloco "Quem criou", pronta para hospedar, com espaço para o pixel |
+| `04-pagina-de-vendas/` | `index.html` + `previa-celular.png` | Página pronta para hospedar, com espaço para o pixel. O preço e o botão de compra aparecem só no final, depois de a pessoa ver o que tem dentro |
 | `05-criativos/` | 6 vídeos MP4 + `roteiros-e-textos.md` | Os 3 primeiros Reels em versão orgânica e versão para anúncio, roteiros dos 10 ganchos, textos do anúncio e legendas |
 | `06-anuncios/` | `Controle-Diario-Anuncios.xlsx` | Controle diário por criativo (15/dez a 31/jan) com as regras de parada calculadas sozinhas, ponto de equilíbrio e cenários |
 
@@ -68,6 +68,10 @@ Ebook de treino de força para homens emagrecendo com caneta · R$ 47 · order b
 - **Dados das reportagens** (Band, O Povo/BBC, Times Brasil, Bloomberg Línea, Meio & Mensagem): usei os números como estão no plano, sempre com a fonte e com "média, não individual".
 - **Proteína e água:** usei faixas gerais comuns na literatura (1,2 a 1,6 g/kg; 30 a 35 ml/kg), sempre como "referência geral, confirme com o nutricionista". Os valores dos alimentos são aproximados (tabela TACO e rótulos comuns).
 - As outras referências do ebook (STEP 1, SURMOUNT-1, STEP 1 extensão, Weinheimer 2010, Bickel 2011, teste da cadeira de Jones 1999) são estudos conhecidos, mas também não reabri cada um aqui.
+
+**Visual e página de vendas (mudanças a seu pedido)**
+- Os 3 PDFs e a página de vendas usam o visual novo: preto e laranja, títulos em letra condensada (Archivo), cartões arredondados. A fonte Archivo fica em `_gerador/src/fontes/` e vai embutida nos PDFs; ela tem licença livre (SIL Open Font License, arquivo `OFL-Archivo.txt` na mesma pasta).
+- Na página de vendas, o botão "Quero o treino por R$ 47" saiu do topo e do meio. Há um único botão de compra, na seção de oferta, que agora vem depois das perguntas frequentes. No topo ficou um resumo (12 semanas, 3 treinos por semana, 3 níveis) e o link "Veja o que tem dentro". Isso muda a estrutura do plano, que tinha botão logo no começo: acompanhe a taxa de clique no botão nos primeiros dias.
 
 **Sem identificação de autor**
 A seu pedido, nenhum material traz nome, CREF, revisor, foto, e-mail de suporte ou o bloco "Quem criou". Suporte e reembolso ficam pela plataforma de compra. O plano previa revisão e assinatura de um profissional com CREF; isso foi retirado.

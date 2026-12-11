@@ -4,191 +4,336 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Caneta Sem Perder Músculo · Treino de força para homens que emagrecem com caneta</title>
-<meta name="description" content="O treino de força de 3 dias por semana para homens que estão emagrecendo com caneta. Ebook + planilha de 12 semanas. R$ 47, garantia de 7 dias.">
+<meta name="description" content="O treino de força de 3 dias por semana para homens que estão emagrecendo com caneta. Ebook + planilha de 12 semanas, em casa ou na academia. Garantia de 7 dias.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <!--
   PIXEL DA META: cole aqui o código do seu pixel (Gerenciador de Eventos > Configurar > Instalar código manualmente).
   Ele dispara PageView nesta página. O evento de compra é configurado na integração da Hotmart/Kiwify com o pixel.
 -->
 <style>
-  :root { --preto:#111214; --grafite:#1d2024; --texto:#2a2d31; --cinza:#6b7077; --linha:#e3e5e8; --laranja:#ff5a1f; --laranja-esc:#e2470f; --fundo:#f5f6f7; }
+  :root { --preto:#0b0c0e; --grafite:#17191d; --texto:#23262a; --cinza:#5f636a; --cinza-claro:#8d9198; --linha:#e6e5e0; --fundo:#f2f2ef; --laranja:#ff5a1f; --laranja-esc:#e2470f; --laranja-claro:#ffe3d8; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:Inter, "Liberation Sans", Arial, sans-serif; color:var(--texto); line-height:1.55; font-size:17px; background:#fff; }
-  .wrap { max-width:720px; margin:0 auto; padding:0 22px; }
-  h1,h2,h3 { color:var(--preto); line-height:1.12; letter-spacing:-.02em; margin:0 0 14px; }
-  h1 { font-size:clamp(34px, 8vw, 54px); font-weight:900; }
-  h2 { font-size:clamp(26px, 5.6vw, 36px); font-weight:900; }
-  h3 { font-size:19px; font-weight:800; margin-bottom:6px; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:Inter, "Liberation Sans", Arial, sans-serif; color:var(--texto); line-height:1.6; font-size:17px; background:var(--fundo); }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 22px; }
+  h1, h2, .display { font-family:Archivo, Inter, sans-serif; font-stretch:75%; font-weight:900; text-transform:uppercase; line-height:.92; letter-spacing:-.005em; color:var(--preto); margin:0; }
+  h1 { font-size:clamp(46px, 11vw, 82px); }
+  h2 { font-size:clamp(40px, 8.5vw, 64px); }
+  h3 { font-size:19px; font-weight:800; margin:0 0 6px; color:var(--preto); line-height:1.25; }
   p { margin:0 0 14px; }
-  section { padding:56px 0; }
-  .topo { background:var(--laranja); color:#fff; text-align:center; font-weight:800; font-size:14px; letter-spacing:.06em; text-transform:uppercase; padding:10px 16px; }
-  .hero { background:var(--preto); color:#e7e8ea; padding:56px 0 64px; }
+  section { padding:72px 0; }
+  .lar { color:var(--laranja); }
+  .bloco { display:inline-block; background:var(--laranja); color:var(--preto); border-radius:8px; padding:3px 12px 0; }
+  .rot { font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--cinza-claro); }
+
+  /* topo e hero */
+  .topo { background:var(--laranja); color:var(--preto); text-align:center; font-weight:700; font-size:12px; letter-spacing:.12em; text-transform:uppercase; padding:10px 16px; }
+  .hero { position:relative; overflow:hidden; background:var(--preto); color:#e7e8ea; padding:56px 0 64px; }
+  .hero::before { content:""; position:absolute; right:-320px; top:-360px; width:900px; height:900px; border-radius:50%; background:radial-gradient(circle, rgba(255,90,31,.32) 0%, rgba(255,90,31,0) 62%); pointer-events:none; }
+  .hero .wrap { position:relative; display:grid; gap:48px; }
   .hero h1 { color:#fff; }
-  .hero h1 span { color:var(--laranja); }
-  .hero .sub { font-size:20px; color:#c9ccd0; max-width:560px; }
-  .btn { display:block; text-align:center; background:var(--laranja); color:#fff; font-weight:900; font-size:19px; text-decoration:none; padding:19px 22px; border-radius:10px; margin:26px 0 10px; box-shadow:0 8px 24px rgba(255,90,31,.35); }
-  .btn:hover { background:var(--laranja-esc); }
-  .selos { font-size:14px; color:#9aa0a6; text-align:center; }
-  .escuro { background:var(--grafite); color:#e2e4e7; }
-  .escuro h2, .escuro h3 { color:#fff; }
-  .cinza { background:var(--fundo); }
-  .lista { list-style:none; padding:0; margin:0 0 10px; }
-  .lista li { padding:12px 0 12px 34px; position:relative; border-bottom:1px solid var(--linha); }
-  .escuro .lista li { border-color:#33373c; }
-  .lista li::before { content:""; position:absolute; left:4px; top:20px; width:14px; height:14px; border-radius:3px; background:var(--laranja); }
-  .lista.nao li::before { background:#9aa0a6; border-radius:50%; }
-  .numero { font-size:clamp(54px, 15vw, 92px); font-weight:900; color:var(--laranja); line-height:1; letter-spacing:-.04em; }
-  .virada { font-size:clamp(26px, 6vw, 38px); font-weight:900; color:#fff; line-height:1.15; }
-  .virada span { color:var(--laranja); }
-  .cards { display:grid; grid-template-columns:1fr; gap:12px; margin-top:20px; }
-  @media (min-width:640px){ .cards { grid-template-columns:1fr 1fr; } }
-  .card { background:#fff; border:1px solid var(--linha); border-radius:12px; padding:18px; }
-  .card .n { font-size:13px; font-weight:800; color:var(--laranja); letter-spacing:.1em; text-transform:uppercase; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px; }
+  .chip { font-size:12px; font-weight:700; padding:6px 12px; border-radius:999px; border:1px solid rgba(255,255,255,.18); color:#c9ccd0; }
+  .hero .sub { font-size:19px; color:#c3c6cb; max-width:540px; margin:22px 0 0; }
+  .numeros { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-top:30px; max-width:560px; }
+  .numeros div { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:16px; padding:14px 16px; }
+  .numeros b { display:block; font-family:Archivo, sans-serif; font-stretch:75%; font-weight:900; font-size:34px; line-height:1; color:#fff; }
+  .numeros div:first-child b { color:var(--laranja); }
+  .numeros span { display:block; margin-top:4px; font-size:13px; color:#c3c6cb; line-height:1.35; }
+  .descer { display:inline-flex; align-items:center; gap:10px; margin-top:26px; font-size:15px; font-weight:600; color:#fff; text-decoration:none; }
+  .descer i { font-style:normal; display:inline-flex; width:30px; height:30px; border-radius:50%; border:1px solid rgba(255,255,255,.25); align-items:center; justify-content:center; color:var(--laranja); }
+
+  /* mockup do produto */
+  .mock { position:relative; height:400px; max-width:420px; width:100%; margin:0 auto; }
+  .livro { position:absolute; border-radius:10px; box-sizing:border-box; }
+  .livro.principal { left:0; top:0; width:250px; height:360px; background:#0f1012; border:1px solid #2a2d32; box-shadow:0 30px 70px rgba(0,0,0,.6); padding:24px; display:flex; flex-direction:column; z-index:2; }
+  .livro.principal small { font-size:9px; letter-spacing:.14em; color:var(--cinza-claro); text-transform:uppercase; font-weight:700; }
+  .livro.principal .t { margin-top:16px; font-family:Archivo, sans-serif; font-stretch:72%; font-weight:900; font-size:44px; line-height:.9; color:#fff; text-transform:uppercase; }
+  .livro.principal .m { margin-top:8px; align-self:flex-start; background:var(--laranja); color:var(--preto); border-radius:6px; font-family:Archivo, sans-serif; font-stretch:72%; font-weight:900; font-size:46px; line-height:.95; padding:2px 10px 0; text-transform:uppercase; }
+  .livro.principal .barras { margin-top:auto; display:flex; align-items:flex-end; gap:4px; height:60px; }
+  .livro.principal .barras span { flex:1; border-radius:3px; background:#2a2d33; }
+  .livro.principal .barras .on { background:var(--laranja); }
+  .livro.principal .barras .max { background:#fff; }
+  .livro.bump { left:150px; top:36px; width:250px; height:340px; background:var(--fundo); transform:rotate(5deg); box-shadow:0 24px 60px rgba(0,0,0,.5); padding:22px; text-align:right; z-index:1; }
+  .livro.bump small { display:block; line-height:1.4; font-size:9px; letter-spacing:.14em; font-weight:700; color:var(--laranja); text-transform:uppercase; }
+  .livro.bump .t { margin-top:14px; font-family:Archivo, sans-serif; font-stretch:72%; font-weight:900; font-size:34px; line-height:.88; color:var(--preto); text-transform:uppercase; }
+  .planilha { position:absolute; right:0; bottom:0; width:210px; background:#fff; border-radius:14px; padding:16px; box-shadow:0 20px 50px rgba(0,0,0,.45); color:var(--texto); z-index:3; }
+  .planilha .linha { display:flex; justify-content:space-between; font-size:13px; border-bottom:1px solid var(--linha); padding:6px 0; }
+  .planilha .alerta { margin-top:8px; font-size:12px; font-weight:800; color:var(--laranja); }
+
+  /* cartões */
+  .cards { display:grid; gap:12px; }
+  .card { background:#fff; border:1px solid var(--linha); border-radius:18px; padding:22px; }
+  .card.escuro { background:var(--preto); border-color:var(--preto); color:#e7e8ea; }
+  .card.escuro h3 { color:#fff; }
+  .card.laranja { background:var(--laranja); border-color:var(--laranja); color:var(--preto); }
+  .card .n { font-family:Archivo, sans-serif; font-stretch:75%; font-weight:900; font-size:40px; line-height:.9; color:var(--laranja); }
+  .card .n.cinza { color:#c9c8c2; }
   .card p { margin:0; font-size:15.5px; color:var(--cinza); }
-  .extra { background:var(--preto); color:#fff; border-radius:12px; padding:18px; }
-  .extra p { color:#c9ccd0; margin:0; font-size:15.5px; }
-  .oferta { border:3px solid var(--laranja); border-radius:16px; padding:28px 22px; background:#fff; }
-  .preco { font-size:64px; font-weight:900; color:var(--preto); letter-spacing:-.03em; line-height:1; margin:8px 0 4px; }
-  .preco small { font-size:24px; vertical-align:top; margin-right:4px; }
-  .garantia { display:flex; gap:14px; align-items:center; background:var(--fundo); border-radius:12px; padding:16px; margin-top:18px; }
-  .garantia b.sete { flex:0 0 58px; height:58px; border-radius:50%; background:var(--preto); color:#fff; display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:900; }
-  details { border-bottom:1px solid var(--linha); padding:16px 0; }
-  summary { font-weight:800; cursor:pointer; color:var(--preto); }
-  details p { margin:10px 0 0; color:var(--cinza); }
-  .fonte { font-size:13px; color:#9aa0a6; }
-  .aviso { font-size:14px; color:#6b7077; border-top:1px solid var(--linha); padding:28px 0 40px; }
+  .card.escuro p { color:#c3c6cb; }
+  .card.laranja p { color:var(--preto); }
+  .card .eti { font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+  .card.escuro .eti { color:var(--laranja); }
+  .reconhece .card p { margin-top:10px; font-weight:600; color:var(--preto); }
+  .reconhece .card.escuro p { color:#fff; }
+
+  /* por que acontece */
+  .branco { background:#fff; }
+  .numero { font-family:Archivo, sans-serif; font-stretch:72%; font-weight:900; font-size:clamp(96px, 26vw, 168px); line-height:.85; color:var(--laranja); letter-spacing:-.02em; }
+  .numero small { font-size:.42em; color:var(--preto); }
+  .barra10 { display:flex; gap:4px; height:52px; margin-top:6px; }
+  .barra10 span { flex:1; background:var(--preto); border-radius:5px; }
+  .barra10 .m { background:var(--laranja); }
+  .barra10 .m2 { flex:.5; background:var(--laranja); }
+  .barra10 .m3 { flex:.5; background:repeating-linear-gradient(45deg, var(--laranja) 0 4px, #ffd3c2 4px 8px); }
+  .legenda10 { display:flex; justify-content:space-between; margin-top:8px; font-size:13px; color:var(--cinza); }
+  .fonte { font-size:13px; color:var(--cinza-claro); }
+
+  /* virada */
+  .virada { background:var(--grafite); color:#e2e4e7; text-align:center; position:relative; overflow:hidden; }
+  .virada .display { color:#fff; font-size:clamp(36px, 7.5vw, 68px); line-height:.98; }
+  .virada .display .cinza { color:var(--cinza-claro); }
+  .virada .bloco { transform:rotate(-1.5deg); margin-top:6px; }
+  .virada p { max-width:620px; margin:28px auto 0; font-size:18px; color:#c3c6cb; }
+
+  /* para quem */
+  .lista { list-style:none; padding:0; margin:0; }
+  .lista li { display:flex; gap:14px; padding:14px 0; border-top:1px solid var(--linha); }
+  .lista li::before { content:"✓"; flex:0 0 24px; height:24px; border-radius:7px; background:var(--laranja); color:var(--preto); font-weight:900; font-size:14px; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+  .lista.nao li { color:var(--cinza); border-color:#dcdbd5; }
+  .lista.nao li::before { content:"✕"; background:#c9c8c2; color:#fff; border-radius:50%; font-size:12px; }
+  .quem { border:2px solid var(--preto); border-radius:20px; padding:28px; background:#fff; }
+  .quem.nao { border:0; background:var(--fundo); }
+  .quem h2 { font-size:clamp(34px, 6vw, 44px); margin-bottom:16px; }
+  .quem.nao h2 { color:var(--cinza-claro); }
+
+  /* faq */
+  .faq-item { padding:20px 0; border-top:1px solid #d9d8d2; }
+  .faq-item:last-child { border-bottom:1px solid #d9d8d2; }
+  .faq-item p { margin:8px 0 0; color:var(--cinza); }
+
+  /* oferta (final) */
+  .oferta { background:var(--preto); color:#e7e8ea; position:relative; overflow:hidden; }
+  .oferta::before { content:""; position:absolute; left:-300px; bottom:-400px; width:900px; height:900px; border-radius:50%; background:radial-gradient(circle, rgba(255,90,31,.22) 0%, rgba(255,90,31,0) 62%); pointer-events:none; }
+  .oferta .wrap { position:relative; display:grid; gap:40px; align-items:center; }
+  .oferta h2 { color:#fff; }
+  .itens { margin-top:28px; }
+  .itens div { display:flex; justify-content:space-between; gap:16px; padding:14px 0; border-top:1px solid #2a2d32; }
+  .itens div:last-child { border-bottom:1px solid #2a2d32; }
+  .itens em { font-style:normal; color:var(--cinza-claro); white-space:nowrap; font-size:15px; }
+  .itens em.b { color:var(--laranja); font-weight:700; }
+  .caixa-preco { background:#fff; color:var(--texto); border-radius:22px; padding:30px 26px; box-shadow:0 0 0 4px var(--laranja); }
+  .preco { display:flex; align-items:flex-start; gap:6px; font-family:Archivo, sans-serif; font-stretch:70%; font-weight:900; line-height:.85; color:var(--preto); margin-top:12px; }
+  .preco small { font-size:36px; margin-top:10px; }
+  .preco b { font-size:140px; letter-spacing:-.02em; }
+  .btn { display:block; text-align:center; background:var(--laranja); color:#fff; font-weight:800; font-size:19px; text-decoration:none; padding:20px 22px; border-radius:12px; margin:24px 0 0; box-shadow:0 10px 28px rgba(255,90,31,.35); transition:background .15s ease; }
+  .btn:hover { background:var(--laranja-esc); }
+  .selos { margin-top:12px; font-size:13px; color:var(--cinza-claro); text-align:center; }
+  .garantia { display:flex; gap:14px; align-items:center; background:var(--fundo); border-radius:14px; padding:16px; margin-top:20px; }
+  .garantia .sete { flex:0 0 60px; height:60px; border-radius:50%; background:var(--preto); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1; }
+  .garantia .sete b { font-family:Archivo, sans-serif; font-stretch:72%; font-weight:900; font-size:28px; }
+  .garantia .sete span { font-size:9px; font-weight:700; letter-spacing:.08em; }
+  .garantia p { margin:0; font-size:14.5px; color:var(--cinza); }
+  .garantia strong { color:var(--preto); }
+
+  .aviso { background:var(--preto); color:var(--cinza-claro); font-size:13.5px; padding:36px 0 44px; border-top:1px solid #1e2024; }
+  .aviso p { max-width:760px; }
   .ph { background:#ffe066; color:#000; padding:0 4px; border-radius:3px; }
+
+  @media (min-width:700px) {
+    .cards.c2 { grid-template-columns:1fr 1fr; }
+    .cards.c3 { grid-template-columns:repeat(3, 1fr); }
+    section { padding:96px 0; }
+  }
+  @media (min-width:960px) {
+    .hero { padding:88px 0 96px; }
+    .hero .wrap { grid-template-columns:1.35fr 1fr; align-items:center; }
+    .duas { display:grid; grid-template-columns:1fr 1.6fr; gap:64px; align-items:start; }
+    .duas.meio { grid-template-columns:1fr 1fr; align-items:center; }
+    .oferta .wrap { grid-template-columns:1fr 1fr; gap:64px; }
+    .quem-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .caixa-preco { padding:40px; }
+  }
+  @media (max-width:959px) {
+    .duas > * + * { margin-top:32px; }
+    .quem-grid > * + * { margin-top:16px; }
+  }
+  @media (max-width:480px) {
+    .mock { transform:scale(.86); transform-origin:top left; height:330px; }
+    .planilha { display:none; }
+    .livro.bump { left:150px; padding:18px 16px; }
+    .livro.bump .t { font-size:32px; }
+    .numeros b { font-size:28px; }
+    .numeros div { padding:12px; }
+  }
 </style>
 </head>
 <body>
 
 <div class="topo">Para homens que estão emagrecendo com caneta</div>
 
-<!-- 1. Título -->
 <header class="hero">
   <div class="wrap">
-    <h1>Emagrecer com a caneta não pode custar a sua <span>força.</span></h1>
-    <p class="sub">O treino de força de 3 dias por semana para homens que estão emagrecendo com caneta. Em casa ou na academia.</p>
-    <a class="btn" href="#checkout">Quero o treino por R$ 47</a>
-    <div class="selos">Acesso imediato · Garantia de 7 dias · Pagamento seguro</div>
+    <div>
+      <div class="chips"><span class="chip">3 dias por semana</span><span class="chip">Em casa ou na academia</span></div>
+      <h1>Emagrecer com a caneta não pode custar a sua <span class="bloco">força.</span></h1>
+      <p class="sub">O treino de força de 12 semanas para homens que estão emagrecendo com caneta. Cada exercício em 3 níveis: você começa onde está.</p>
+      <div class="numeros">
+        <div><b>12</b><span>semanas de plano</span></div>
+        <div><b>3×</b><span>treinos por semana</span></div>
+        <div><b>3</b><span>níveis por exercício</span></div>
+      </div>
+      <a class="descer" href="#dentro">Veja o que tem dentro <i>↓</i></a>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="livro principal">
+        <small>Programa de 12 semanas</small>
+        <div class="t">Caneta<br>sem<br>perder</div>
+        <div class="m">Músculo</div>
+        <div class="barras"><span style="height:22%"></span><span style="height:30%"></span><span style="height:38%"></span><span class="on" style="height:48%"></span><span class="on" style="height:57%"></span><span class="on" style="height:66%"></span><span class="max" style="height:78%"></span><span class="max" style="height:89%"></span><span class="max" style="height:100%"></span></div>
+      </div>
+      <div class="livro bump">
+        <small>Opcional no<br>checkout</small>
+        <div class="t">Depois<br>da<br><span class="lar">caneta.</span></div>
+      </div>
+      <div class="planilha">
+        <div class="rot" style="font-size:10px">Planilha · semana 5</div>
+        <div class="linha"><span>Agachamento</span><b>N2</b></div>
+        <div class="linha"><span>Remada</span><b>N2</b></div>
+        <div class="alerta">SUBA nível ou carga</div>
+      </div>
+    </div>
   </div>
 </header>
 
-<!-- 2. Identificação -->
-<section>
-  <div class="wrap">
-    <h2>Você reconhece isso?</h2>
-    <ul class="lista">
-      <li>A carga caiu na academia e você não entende por quê.</li>
-      <li>Subir dois lances de escada cansa mais do que antes.</li>
-      <li>O corpo ficou flácido, a roupa cai sem forma.</li>
-      <li>Você pensa: <strong>"emagreci, mas fiquei fraco".</strong></li>
-    </ul>
+<section class="reconhece">
+  <div class="wrap duas">
+    <h2>Você<br>reconhece<br><span class="lar">isso?</span></h2>
+    <div class="cards c2">
+      <div class="card"><div class="n cinza">01</div><p>A carga caiu na academia e você não entende por quê.</p></div>
+      <div class="card"><div class="n cinza">02</div><p>Subir dois lances de escada cansa mais do que antes.</p></div>
+      <div class="card"><div class="n cinza">03</div><p>O corpo ficou flácido, a roupa cai sem forma.</p></div>
+      <div class="card escuro"><div class="n">04</div><p>Você pensa: "emagreci, mas fiquei fraco".</p></div>
+    </div>
   </div>
 </section>
 
-<!-- 3. Por que acontece -->
-<section class="cinza">
-  <div class="wrap">
-    <h2>Por que acontece</h2>
-    <div class="numero">2 a 2,5 kg</div>
-    <p><strong>De cada 10 kg que um homem perde, de 2 a 2,5 kg podem ser músculo.</strong> E a balança não mostra isso: ela só mostra o peso total caindo.</p>
-    <p>Com a caneta você come bem menos, e o corpo tira energia da gordura e também do músculo, principalmente do músculo que não está sendo usado.</p>
-    <p class="fonte">Fonte: reportagens da Band e de O Povo/BBC sobre perda de massa muscular com canetas emagrecedoras. Números médios, não individuais.</p>
+<section class="branco">
+  <div class="wrap duas meio">
+    <div>
+      <div class="rot">Por que acontece</div>
+      <div class="numero">2–2,5<small> kg</small></div>
+      <p style="font-size:21px;font-weight:700;color:var(--preto);margin-top:18px">De cada 10 kg que um homem perde, de 2 a 2,5 kg podem ser músculo.</p>
+    </div>
+    <div>
+      <div class="barra10" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="m"></span><span class="m2"></span><span class="m3"></span></div>
+      <div class="legenda10"><span>Gordura e água</span><span class="lar" style="font-weight:700">Músculo</span></div>
+      <p style="margin-top:24px;color:var(--cinza)">A balança não mostra isso: ela só mostra o peso total caindo. Com a caneta você come bem menos, e o corpo tira energia da gordura e também do músculo, principalmente do músculo que não está sendo usado.</p>
+      <p class="fonte">Fonte: reportagens da Band e de O Povo/BBC sobre perda de massa muscular com canetas emagrecedoras. Números médios, não individuais.</p>
+    </div>
   </div>
 </section>
 
-<!-- 4. A virada -->
-<section class="escuro">
+<section class="virada">
   <div class="wrap">
-    <p class="virada">Caneta sem treino é atalho.<br><span>Caneta com treino é estratégia.</span></p>
+    <div class="display">Caneta sem treino é <span class="cinza">atalho.</span><br>Caneta com treino é <span class="bloco">estratégia.</span></div>
     <p>A caneta tira a fome. Quem segura o músculo é o treino de força. Essa é a parte que o remédio não faz por você, e é trabalho de verdade: carga, constância, três vezes por semana.</p>
   </div>
 </section>
 
-<!-- 5. O que tem dentro -->
-<section>
+<section id="dentro">
   <div class="wrap">
-    <h2>O que tem dentro</h2>
-    <p>Um ebook direto ao ponto e uma planilha que diz o que fazer em cada treino durante 12 semanas.</p>
-    <div class="cards">
-      <div class="card"><div class="n">Módulo 1</div><h3>Entenda o jogo</h3><p>Por que a balança mente, o que muda no homem e por que caneta com treino é estratégia.</p></div>
-      <div class="card"><div class="n">Módulo 2</div><h3>O treino</h3><p>Plano de 12 semanas em 3 fases, cada exercício em 3 níveis, regra de progressão e biblioteca de exercícios.</p></div>
-      <div class="card"><div class="n">Módulo 3</div><h3>Dias difíceis</h3><p>O semáforo antes de treinar, o treino de 20 minutos e o mapa da semana em volta da aplicação.</p></div>
-      <div class="card"><div class="n">Módulo 4</div><h3>Combustível e recuperação</h3><p>Proteína, água e sono, com tabela de alimentos. Orientação geral, sem dieta.</p></div>
-      <div class="card"><div class="n">Módulo 5</div><h3>Acompanhamento</h3><p>Três metas por dia, como medir além da balança e os sinais para procurar o médico.</p></div>
-      <div class="card"><div class="n">Módulo 6</div><h3>Plano de ação</h3><p>Checklist da primeira semana e tracker semanal para imprimir.</p></div>
+    <div class="duas" style="align-items:end">
+      <h2>O que tem<br><span class="lar">dentro</span></h2>
+      <p style="color:var(--cinza);max-width:460px">Um ebook direto ao ponto e uma planilha que diz o que fazer em cada treino durante 12 semanas.</p>
     </div>
-    <div class="cards">
-      <div class="extra"><h3 style="color:#fff">Planilha de 12 semanas</h3><p>Sessão por sessão, com campo de carga e aviso automático de quando subir de nível.</p></div>
-      <div class="extra"><h3 style="color:#fff">Bônus 1 · Painel de acompanhamento</h3><p>Para o Google Sheets: três metas por dia, medidas e gráfico de peso e força.</p></div>
-      <div class="extra"><h3 style="color:#fff">Bônus 2 · 20 lanches proteicos</h3><p>De pouco volume, para os dias em que a fome some.</p></div>
-      <div class="extra"><h3 style="color:#fff">Em casa ou na academia</h3><p>Nível 1 sem nenhum peso. Nível 3 na academia. Você começa onde está.</p></div>
+    <div class="cards c3" style="margin-top:36px">
+      <div class="card"><div class="n">01</div><h3 style="margin-top:12px">Entenda o jogo</h3><p>Por que a balança mente, o que muda no homem e por que caneta com treino é estratégia.</p></div>
+      <div class="card"><div class="n">02</div><h3 style="margin-top:12px">O treino</h3><p>Plano de 12 semanas em 3 fases, cada exercício em 3 níveis, regra de progressão e biblioteca de exercícios.</p></div>
+      <div class="card"><div class="n">03</div><h3 style="margin-top:12px">Dias difíceis</h3><p>O semáforo antes de treinar, o treino de 20 minutos e o mapa da semana em volta da aplicação.</p></div>
+      <div class="card"><div class="n">04</div><h3 style="margin-top:12px">Combustível e recuperação</h3><p>Proteína, água e sono, com tabela de alimentos. Orientação geral, sem dieta.</p></div>
+      <div class="card"><div class="n">05</div><h3 style="margin-top:12px">Acompanhamento</h3><p>Três metas por dia, como medir além da balança e os sinais para procurar o médico.</p></div>
+      <div class="card"><div class="n">06</div><h3 style="margin-top:12px">Plano de ação</h3><p>Checklist da primeira semana e tracker semanal para imprimir.</p></div>
     </div>
+    <div class="cards c3" style="margin-top:12px">
+      <div class="card escuro"><div class="eti">Incluída</div><h3 style="margin-top:10px">Planilha de 12 semanas</h3><p>Sessão por sessão, com campo de carga e aviso automático de quando subir de nível.</p></div>
+      <div class="card laranja"><div class="eti">Bônus 1</div><h3 style="margin-top:10px">Painel de acompanhamento</h3><p>Para o Google Sheets: três metas por dia, medidas e gráfico de peso e força.</p></div>
+      <div class="card laranja"><div class="eti">Bônus 2</div><h3 style="margin-top:10px">20 lanches proteicos</h3><p>De pouco volume, para os dias em que a fome some.</p></div>
+    </div>
+    <p style="margin-top:20px;color:var(--cinza)"><strong style="color:var(--preto)">Em casa ou na academia.</strong> Nível 1 sem nenhum peso. Nível 3 na academia. Você começa onde está.</p>
   </div>
 </section>
 
-<!-- 6 e 7. Para quem é / não é -->
-<section class="cinza">
-  <div class="wrap">
-    <h2>Para quem é</h2>
-    <ul class="lista">
-      <li>Homem que usa caneta, ou vai começar, com acompanhamento médico.</li>
-      <li>Em casa ou na academia.</li>
-      <li>Iniciante ou não: cada exercício tem 3 níveis.</li>
-    </ul>
-    <h2 style="margin-top:34px">Para quem não é</h2>
-    <ul class="lista nao">
-      <li>Quem procura protocolo de remédio. Aqui não se fala de dose nem de aplicação.</li>
-      <li>Quem quer promessa de quilos em prazo. Ninguém pode prometer isso com honestidade.</li>
-      <li>Quem quer um substituto para o médico ou o nutricionista.</li>
-    </ul>
-  </div>
-</section>
-
-<!-- 8. Oferta -->
-<section class="cinza" id="oferta">
-  <div class="wrap">
-    <div class="oferta">
-      <h2>Caneta Sem Perder Músculo</h2>
+<section class="branco">
+  <div class="wrap quem-grid">
+    <div class="quem">
+      <h2>Para quem é</h2>
       <ul class="lista">
-        <li>Ebook com os 6 módulos</li>
-        <li>Planilha de treino de 12 semanas, com 3 níveis por exercício</li>
-        <li>Semáforo, treino de 20 minutos e tracker de 3 metas por dia</li>
-        <li>Bônus: painel de acompanhamento para Google Sheets</li>
-        <li>Bônus: 20 lanches proteicos de pouco volume</li>
+        <li>Homem que usa caneta, ou vai começar, com acompanhamento médico.</li>
+        <li>Quem treina em casa ou na academia.</li>
+        <li>Iniciante ou não: cada exercício tem 3 níveis.</li>
       </ul>
-      <div class="preco"><small>R$</small>47</div>
-      <p style="color:#6b7077">à vista ou parcelado no cartão</p>
+    </div>
+    <div class="quem nao">
+      <h2>Para quem não é</h2>
+      <ul class="lista nao">
+        <li>Quem procura protocolo de remédio. Aqui não se fala de dose nem de aplicação.</li>
+        <li>Quem quer promessa de quilos em prazo. Ninguém pode prometer isso com honestidade.</li>
+        <li>Quem quer um substituto para o médico ou o nutricionista.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap duas">
+    <h2>Perguntas<br><span class="lar">frequentes</span></h2>
+    <div>
+      <div class="faq-item"><h3>Preciso de academia?</h3><p>Não. Cada exercício tem 3 níveis: o nível 1 é em casa e sem peso, o nível 2 usa halter ou elástico e o nível 3 é na academia. O ebook traz o kit mínimo para casa.</p></div>
+      <div class="faq-item"><h3>Serve se eu ainda não comecei a caneta?</h3><p>Serve. Começar o treino de força junto com o tratamento é o melhor momento: o músculo é mais fácil de manter do que de recuperar. A decisão sobre o remédio é sempre com o seu médico.</p></div>
+      <div class="faq-item"><h3>E quando eu parar o tratamento?</h3><p>O hábito de treinar é o que você leva para depois. No checkout, você pode incluir o guia "Depois da Caneta", sobre como manter o treino, o peso e o músculo quando o tratamento acabar.</p></div>
+      <div class="faq-item"><h3>Tem dieta?</h3><p>Não. Tem orientação geral de proteína e água, uma tabela de alimentos e 20 lanches de pouco volume. Plano alimentar individual é com o nutricionista.</p></div>
+      <div class="faq-item"><h3>Fala de dose ou de como usar o remédio?</h3><p>Não, em nenhum momento. Dose, aplicação, início e fim do tratamento são com o seu médico.</p></div>
+      <div class="faq-item"><h3>Como eu recebo?</h3><p>Logo depois da confirmação do pagamento, você recebe o acesso por e-mail: o ebook em PDF, a planilha e os bônus.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- A oferta fica só aqui, no fim: a pessoa já viu o que tem dentro. -->
+<section class="oferta" id="oferta">
+  <div class="wrap">
+    <div>
+      <h2>Agora que você<br>sabe o que tem<br><span class="lar">dentro</span></h2>
+      <div class="itens">
+        <div><span>Ebook com os 6 módulos</span><em>PDF</em></div>
+        <div><span>Planilha de treino de 12 semanas, com 3 níveis por exercício</span><em>Excel / Sheets</em></div>
+        <div><span>Semáforo, treino de 20 minutos e tracker de 3 metas por dia</span><em>no ebook</em></div>
+        <div><span>Painel de acompanhamento</span><em class="b">bônus</em></div>
+        <div><span>20 lanches proteicos de pouco volume</span><em class="b">bônus</em></div>
+      </div>
+    </div>
+    <div class="caixa-preco">
+      <div class="rot">Caneta Sem Perder Músculo</div>
+      <div class="preco"><small>R$</small><b>47</b></div>
+      <div style="color:var(--cinza);font-size:15px;margin-top:4px">à vista ou parcelado no cartão</div>
       <a class="btn" href="#checkout">Quero começar agora</a>
+      <div class="selos">Acesso imediato · Pagamento seguro</div>
       <div class="garantia">
-        <b class="sete">7</b>
-        <div><strong>Garantia de 7 dias.</strong> Se não for para você, pede o reembolso pela plataforma, sem precisar explicar.</div>
+        <div class="sete"><b>7</b><span>DIAS</span></div>
+        <p><strong>Garantia de 7 dias.</strong> Se não for para você, pede o reembolso pela plataforma, sem precisar explicar.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 9. Perguntas frequentes -->
-<section>
+<footer class="aviso">
   <div class="wrap">
-    <h2>Perguntas frequentes</h2>
-    <details><summary>Preciso de academia?</summary><p>Não. Cada exercício tem 3 níveis: o nível 1 é em casa e sem peso, o nível 2 usa halter ou elástico e o nível 3 é na academia. O ebook traz o kit mínimo para casa.</p></details>
-    <details><summary>Serve se eu ainda não comecei a caneta?</summary><p>Serve. Começar o treino de força junto com o tratamento é o melhor momento: o músculo é mais fácil de manter do que de recuperar. A decisão sobre o remédio é sempre com o seu médico.</p></details>
-    <details><summary>E quando eu parar o tratamento?</summary><p>O hábito de treinar é o que você leva para depois. No checkout, você pode incluir o guia "Depois da Caneta", sobre como manter o treino, o peso e o músculo quando o tratamento acabar.</p></details>
-    <details><summary>Tem dieta?</summary><p>Não. Tem orientação geral de proteína e água, uma tabela de alimentos e 20 lanches de pouco volume. Plano alimentar individual é com o nutricionista.</p></details>
-    <details><summary>Fala de dose ou de como usar o remédio?</summary><p>Não, em nenhum momento. Dose, aplicação, início e fim do tratamento são com o seu médico.</p></details>
-    <details><summary>Como eu recebo?</summary><p>Logo depois da confirmação do pagamento, você recebe o acesso por e-mail: o ebook em PDF, a planilha e os bônus.</p></details>
-    <a class="btn" href="#checkout">Quero o treino por R$ 47</a>
+    <p>Material educativo. Não substitui acompanhamento médico, nutricional ou de educação física. Os resultados variam de pessoa para pessoa. Nenhuma marca de remédio é citada ou recomendada neste produto.</p>
+    <p>Este site não faz parte do site do Facebook nem da Meta Platforms, Inc.</p>
+    <p style="margin-top:22px;color:#4a4e54">© 2026 Caneta Sem Perder Músculo</p>
   </div>
-</section>
-
-<!-- 10. Aviso -->
-<footer class="wrap aviso">
-  <p><strong>Material educativo. Não substitui acompanhamento médico, nutricional ou de educação física.</strong> Os resultados variam de pessoa para pessoa. Nenhuma marca de remédio é citada ou recomendada neste produto.</p>
-  <p>Este site não faz parte do site do Facebook nem da Meta Platforms, Inc.</p>
-  <p>© 2026 Caneta Sem Perder Músculo</p>
 </footer>
 
 </body>

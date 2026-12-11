@@ -5,23 +5,39 @@
 <title>20 lanches proteicos de pouco volume</title>
 <link rel="stylesheet" href="livro.css">
 <style>
-  .lanche { border: .3mm solid var(--linha); border-radius: 2mm; padding: 3mm 3.5mm; margin-bottom: 3mm; break-inside: avoid; display: grid; grid-template-columns: 1fr 22mm; gap: 2mm 3mm; }
+  .lanche { border: .3mm solid var(--linha); border-radius: 3.5mm; padding: 3mm 3.8mm; margin-bottom: 2.5mm; break-inside: avoid; display: grid; grid-template-columns: 1fr auto; gap: 1.2mm 3mm; }
+  .lanche:nth-child(5n+2) { background: var(--preto); border-color: var(--preto); color: #c3c6cb; }
+  .lanche:nth-child(5n+2) h4 { color: #fff; }
+  .lanche:nth-child(5n+2) .prot { background: var(--laranja); }
+  .lanche:nth-child(5n+2) .prot b, .lanche:nth-child(5n+2) .prot span { color: var(--preto); }
+  .lanche:nth-child(5n+2) .dica { color: #8d9198; }
   .lanche h4 { margin: 0; grid-column: 1; }
-  .lanche .prot { grid-column: 2; grid-row: 1 / span 3; text-align: center; background: var(--laranja-claro); border-radius: 1.5mm; padding: 2mm 1mm; align-self: start; }
-  .lanche .prot b { display: block; font-family: "Inter Display"; font-size: 12.5pt; color: var(--laranja); line-height: 1.1; }
-  .lanche .prot span { font-size: 6.8pt; color: var(--cinza); text-transform: uppercase; letter-spacing: .08em; }
+  .lanche .prot { grid-column: 2; grid-row: 1 / span 3; align-self: start; text-align: center; background: var(--laranja-claro); border-radius: 99mm; padding: 1.4mm 3mm; white-space: nowrap; }
+  .lanche .prot b { font-size: 9pt; font-weight: 800; color: var(--laranja-escuro); }
+  .lanche .prot span { display: none; }
   .lanche .porcao { font-size: 8.6pt; margin: 0; }
   .lanche .dica { font-size: 8.2pt; color: var(--cinza); margin: 0; }
-  .num { color: var(--laranja); font-weight: 800; margin-right: 1.5mm; }
+  .num { font-family: var(--display); font-stretch: 75%; font-weight: 900; font-size: 11pt; color: var(--laranja); margin-right: 1.8mm; }
 </style>
 </head>
 <body>
 
-<section class="capa">
-  <div class="selo">Bônus</div>
-  <h1>20 lanches<br>proteicos de<br><span>pouco volume.</span></h1>
+<section class="capa laranja">
+  <div class="brilho"></div>
+  <div class="topo"><span class="selo">Bônus</span><span class="pilula">Pouca fome</span></div>
+  <div class="vinte"><b>20</b><span>Lanches<br>proteicos</span></div>
+  <div class="faixa">De pouco volume</div>
   <div class="sub">Para os dias em que a fome some, mas o músculo continua precisando de proteína.</div>
-  <div class="rodape" style="margin-top:auto">Versão 1.0 · dezembro de {{ANO}}</div>
+  <div class="painel">
+    <div class="rot"><b>Proteína aproximada por porção</b></div>
+    <div class="prot-barras">
+      <span>Shake de whey com leite</span><span class="trilho"><i style="width:93%"></i></span><b>26–30 g</b>
+      <span>Whey com água e gelo</span><span class="trilho"><i style="width:73%"></i></span><b>20–24 g</b>
+      <span>Frango na alface</span><span class="trilho"><i style="width:60%"></i></span><b>~18 g</b>
+      <span>Ovos cozidos (2)</span><span class="trilho"><i style="width:40%"></i></span><b>~12 g</b>
+    </div>
+  </div>
+  <div class="rodape"><span>Bônus de Caneta Sem Perder Músculo</span><span>Versão 1.0 · dez {{ANO}}</span></div>
 </section>
 
 <section class="pagina">
@@ -44,7 +60,7 @@
 </section>
 
 <section class="pagina">
-  <h2>Os 20 lanches</h2>
+  <h2>Os 20 <span>lanches</span></h2>
   <!--LANCHES-->
 </section>
 

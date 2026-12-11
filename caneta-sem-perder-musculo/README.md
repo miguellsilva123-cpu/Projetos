@@ -12,31 +12,29 @@ Ebook de treino de força para homens emagrecendo com caneta · R$ 47 · order b
 | `02-bonus/` | `Bonus-Painel-de-Acompanhamento.xlsx` | Painel para Google Sheets: metas de proteína e água calculadas, diário de 84 dias com as 3 metas e o semáforo, resumo semanal (meta 15/21) e gráfico de peso × força |
 | `02-bonus/` | `Bonus-20-Lanches-Proteicos.pdf` | 20 lanches de pouco volume com porção e proteína aproximada |
 | `03-order-bump/` | `Depois-da-Caneta.pdf` | Guia de 8 páginas: treino de manutenção, faixa de alerta de peso, comida sem o remédio e plano dos primeiros 90 dias |
-| `04-pagina-de-vendas/` | `index.html` + `previa-celular.png` | Página na ordem do plano (11 blocos), pronta para hospedar, com espaço para o pixel |
+| `04-pagina-de-vendas/` | `index.html` + `previa-celular.png` | Página na ordem do plano, sem o bloco "Quem criou", pronta para hospedar, com espaço para o pixel |
 | `05-criativos/` | 6 vídeos MP4 + `roteiros-e-textos.md` | Os 3 primeiros Reels em versão orgânica e versão para anúncio, roteiros dos 10 ganchos, textos do anúncio e legendas |
 | `06-anuncios/` | `Controle-Diario-Anuncios.xlsx` | Controle diário por criativo (15/dez a 31/jan) com as regras de parada calculadas sozinhas, ponto de equilíbrio e cenários |
 
 ## Antes de publicar: o que só você pode fazer
 
-1. **Preencher os seus dados** em `_gerador/config.json` (nome, CREF, revisor, e-mail de suporte, link do checkout) e rodar `node _gerador/build.js`. Enquanto um campo estiver entre colchetes, ele aparece **marcado em amarelo** nos PDFs e na página, para ninguém publicar sem preencher.
-2. **Resolver o CREF.** O plano exige que o treino seja revisado e assinado por profissional de educação física. Eu escrevi o conteúdo com cuidado, mas não substituo essa revisão: mande o PDF e a planilha para o profissional antes de vender.
-3. **Conferir as referências.** Veja "O que eu não consegui verificar", abaixo.
-4. **Colocar uma foto sua** no bloco "Quem criou" da página (hoje tem um círculo escrito "sua foto").
-5. Escolher **Hotmart ou Kiwify**, cadastrar o produto (R$ 47, garantia de 7 dias) e o order bump (R$ 24,90), e colar o link do checkout no `config.json`.
-6. **Instalar o pixel** da Meta: o lugar está marcado num comentário no `<head>` da página. O evento de compra se configura na integração da plataforma com o pixel.
-7. Subir a campanha (configuração em `05-criativos/roteiros-e-textos.md`).
+1. **Colar o link do checkout** em `_gerador/config.json` e rodar `node _gerador/build.js`.
+2. **Conferir as referências.** Veja "O que eu não consegui verificar", abaixo.
+3. Escolher **Hotmart ou Kiwify**, cadastrar o produto (R$ 47, garantia de 7 dias) e o order bump (R$ 24,90), e colar o link do checkout no `config.json`.
+4. **Instalar o pixel** da Meta: o lugar está marcado num comentário no `<head>` da página. O evento de compra se configura na integração da plataforma com o pixel.
+5. Subir a campanha (configuração em `05-criativos/roteiros-e-textos.md`).
 
 ## Checklist de execução do plano
 
 | Item do plano | Situação |
 |---|---|
 | Escolher a plataforma: Hotmart ou Kiwify | ⏳ Com você. As duas planilhas de números já usam a taxa da Hotmart; dá para trocar na aba Premissas |
-| Resolver a credencial (CREF) | ⏳ Com você |
+| Resolver a credencial (CREF) | ❌ Retirado por decisão sua: os materiais não trazem nome, CREF nem revisor |
 | Escrever o ebook (6 módulos, 3 níveis, semáforo, treino de 20 min, mapa da semana) | ✅ |
 | Montar a planilha de 12 semanas e o tracker com 3 metas | ✅ Planilha + tracker no ebook (imprimir) e no painel (celular) |
 | Montar os bônus (painel no Google Sheets e 20 lanches) | ✅ |
 | Escrever o order bump "Depois da Caneta" | ✅ |
-| Montar a página de vendas | ✅ Falta foto, dados e link do checkout |
+| Montar a página de vendas | ✅ Falta o link do checkout |
 | Configurar o checkout com bump e garantia | ⏳ Com você, na plataforma |
 | Instalar o pixel na página e no checkout | ⏳ Com você |
 | Produzir os 3 primeiros criativos | ✅ Versão orgânica + versão para anúncio |
@@ -54,7 +52,7 @@ Ebook de treino de força para homens emagrecendo com caneta · R$ 47 · order b
 - **"Mas você sente"** virou **"Mas o corpo sente"** no roteiro 1, pelo mesmo motivo da política de atributos pessoais.
 
 **Acrescentei (não estava no plano, mas o produto precisava)**
-- Página de transparência no começo do ebook: o que é, o que não é, quem escreveu, de onde vêm os dados.
+- Página de transparência no começo do ebook: o que é, o que não é, de onde vêm os dados.
 - Aquecimento de 5 minutos, teste de nível inicial, regra para semana perdida e quadro das 12 semanas numa página.
 - Teste simples de força (teste da cadeira de 30 s, flexões e carga de 10 repetições) para "medir além da balança".
 - Perguntas frequentes no ebook.
@@ -69,7 +67,10 @@ Ebook de treino de força para homens emagrecendo com caneta · R$ 47 · order b
 - **Estudo T-REx (Nature Medicine, 2026):** está citado no plano e por isso entrou no ebook, mas não consegui abrir o artigo. Confirme título, autores e o resultado antes de publicar; se não confirmar, apague a frase do Módulo 1 e a referência 3.
 - **Dados das reportagens** (Band, O Povo/BBC, Times Brasil, Bloomberg Línea, Meio & Mensagem): usei os números como estão no plano, sempre com a fonte e com "média, não individual".
 - **Proteína e água:** usei faixas gerais comuns na literatura (1,2 a 1,6 g/kg; 30 a 35 ml/kg), sempre como "referência geral, confirme com o nutricionista". Os valores dos alimentos são aproximados (tabela TACO e rótulos comuns).
-- As outras referências do ebook (STEP 1, SURMOUNT-1, STEP 1 extensão, Weinheimer 2010, Bickel 2011, teste da cadeira de Jones 1999) são estudos conhecidos, mas também não reabri cada um aqui. Vale o revisor dar uma olhada.
+- As outras referências do ebook (STEP 1, SURMOUNT-1, STEP 1 extensão, Weinheimer 2010, Bickel 2011, teste da cadeira de Jones 1999) são estudos conhecidos, mas também não reabri cada um aqui.
+
+**Sem identificação de autor**
+A seu pedido, nenhum material traz nome, CREF, revisor, foto, e-mail de suporte ou o bloco "Quem criou". Suporte e reembolso ficam pela plataforma de compra. O plano previa revisão e assinatura de um profissional com CREF; isso foi retirado.
 
 **Regras de saúde do plano que o material segue**
 Nada de dose, aplicação, início ou parada do remédio; nada sobre testosterona, libido ou fertilidade além de "converse com seu médico"; nada de dieta individual; aviso visível em todos os materiais; nenhuma promessa de quilos em prazo; nenhum depoimento inventado.

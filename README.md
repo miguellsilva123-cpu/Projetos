@@ -22,6 +22,7 @@ Crescimento do perfil do Instagram **@oprotocolodapresenca** com conteúdo sobre
 
 ## Outros projetos
 - [`persona-ia/plano.md`](persona-ia/plano.md): produto hot com persona de IA declarada (Instagram + Telegram + Pix). Projeto separado: não misture com o @oprotocolodapresenca.
+- [`persona-ia/persona.md`](persona-ia/persona.md): ficha da persona, prompt do rosto e 10 prompts da série de biquíni.
 
 ## Meta
 Meta declarada: 100k seguidores em 30 dias. Isso depende de viralização e não dá para garantir.

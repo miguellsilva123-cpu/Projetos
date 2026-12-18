@@ -20,6 +20,9 @@ Crescimento do perfil do Instagram **@oprotocolodapresenca** com conteúdo sobre
 - [`posts/serie-nova/legendas.md`](posts/serie-nova/legendas.md): série nova (7 formatos novos + 3 posts com foto no Canva)
 - [`metricas/resultados.md`](metricas/resultados.md): tabela para anotar os números
 
+## Outros projetos
+- [`persona-ia/plano.md`](persona-ia/plano.md): produto hot com persona de IA declarada (Instagram + Telegram + Pix). Projeto separado: não misture com o @oprotocolodapresenca.
+
 ## Meta
 Meta declarada: 100k seguidores em 30 dias. Isso depende de viralização e não dá para garantir.
 Meta de trabalho realista: 1k a 10k, com todo dia postando e ajustando pelo que funciona.

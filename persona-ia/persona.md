@@ -20,6 +20,10 @@ Personagem **fictícia, criada do zero com IA**. Não é baseada em nenhuma pess
 3. Modelos que aceitam referência e mantêm rosto: Nano Banana Pro, Seedream 5.5 (Higgsfield).
 4. Para o rosto ficar idêntico em centenas de fotos, treine um **Soul ID** com 5 a 20 imagens aprovadas dela.
 
+## Rosto de referência gerado
+- **v1** (Canva, 18/12/2026): mídia `MAHeC1WbOUA`, aberta em https://www.canva.com/M/MAHeC1WbOUA. Aguardando aprovação.
+- No Canva, a pinta acima do lábio pode não aparecer: confira antes de aprovar.
+
 ## Prompt 1: rosto de referência
 Modelo: Higgsfield Soul 2.0, proporção 3:4.
 ```

@@ -24,6 +24,8 @@ Personagem **fictícia, criada do zero com IA**. Não é baseada em nenhuma pess
 - **v1** (Canva, 18/12/2026): mídia `MAHeC1WbOUA`, aberta em https://www.canva.com/M/MAHeC1WbOUA. Aguardando aprovação.
 - No Canva, a pinta acima do lábio pode não aparecer: confira antes de aprovar.
 
+- **Série de biquíni no Canva (18/12/2026):** as 10 fotos foram bloqueadas pelo filtro de segurança do Canva. O Canva não serve para essa série.
+
 ## Prompt 1: rosto de referência
 Modelo: Higgsfield Soul 2.0, proporção 3:4.
 ```

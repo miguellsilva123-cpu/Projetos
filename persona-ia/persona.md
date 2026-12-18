@@ -21,10 +21,26 @@ Personagem **fictícia, criada do zero com IA**. Não é baseada em nenhuma pess
 4. Para o rosto ficar idêntico em centenas de fotos, treine um **Soul ID** com 5 a 20 imagens aprovadas dela.
 
 ## Rosto de referência gerado
-- **v1** (Canva, 18/12/2026): mídia `MAHeC1WbOUA`, aberta em https://www.canva.com/M/MAHeC1WbOUA. Aguardando aprovação.
+- **v1** (Canva, 18/12/2026): mídia `MAHeC1WbOUA`, aberta em https://www.canva.com/M/MAHeC1WbOUA. Aprovado.
 - No Canva, a pinta acima do lábio pode não aparecer: confira antes de aprovar.
 
 - **Série de biquíni no Canva (18/12/2026):** as 10 fotos foram bloqueadas pelo filtro de segurança do Canva. O Canva não serve para essa série.
+- **Maiô no Canva:** também bloqueado. O Canva barra qualquer roupa de banho.
+
+## Série moda verão (Canva, 18/12/2026)
+Mesmo rosto, sem roupa de banho. Formato 4:5 (feed).
+
+| # | Cenário | Roupa | Mídia no Canva |
+|---|---|---|---|
+| 1 | Praia, pôr do sol | Vestido branco de linho e chapéu de palha | https://www.canva.com/M/MAHeG9nA0Bg |
+| 2 | Piscina de resort | Vestido azul-claro de linho, drink | https://www.canva.com/M/MAHeG8B8CdQ |
+| 3 | Barco | Camisa branca de linho, short jeans, chapéu bucket | https://www.canva.com/M/MAHeG2xu65g |
+| 4 | Varanda com vista pro mar | Vestido midi terracota, argolas douradas | https://www.canva.com/M/MAHeG_5Q4II |
+| 5 | Quarto, selfie no espelho | Vestido amarelo florido, bolsa de praia | https://www.canva.com/M/MAHeG8AU7OM |
+
+Faltam (o Canva parou de aceitar pedidos, tentar de novo mais tarde):
+- Trilha com cachoeira: regata verde-oliva, short cáqui
+- Rede entre coqueiros: vestido-camisa branco, lendo um livro
 
 ## Prompt 1: rosto de referência
 Modelo: Higgsfield Soul 2.0, proporção 3:4.

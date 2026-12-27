@@ -20,7 +20,7 @@ App de ensino de futsal para crianças e iniciantes. Abra `index.html` no navega
 - Dicésar: [descrição do treinador André Caro](https://www.tiktok.com/@andrecarofutsal/video/7675298917654727956) (sair pelas costas do marcador do colega para o meio, do 2-2 para o 3-1). Os detalhes da animação são uma versão simples e precisam de revisão de um professor
 - Aulas 49 a 57 (posicionamento e situações de jogo): manual da FIFA, capítulo 11 (contra-ataque, goleiro-linha, blocos de marcação) e manual da Conmebol (cobertura, linha da bola, temporização, losango, triângulo com um a menos)
 - Vídeos do YouTube: só título e descrição foram vistos; nenhum conteúdo veio deles
-- Arca: nenhuma fonte encontrada; não está no app
+- Arca (aula 58): feita a partir da descrição em quatro passos do dono do projeto (fuga do fixo, apoio do pivô, gato do ala, passe e decisão). O [vídeo de referência](https://www.instagram.com/reel/C4RCCPPuzdK/) não foi assistido. Quem faz o primeiro passe não estava na descrição: usamos o outro ala
 
 ## Fontes sobre os craques
 

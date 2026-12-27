@@ -59,10 +59,12 @@ const trilha=()=>[...POSICOES[sal.pos].a,...POSICOES[sal.pos].mais];
 // Código para levar o progresso a outro aparelho: posição, 3 bits por aula dela e dígito de conferência.
 const conf=s=>[...s].reduce((a,c,i)=>(a+parseInt(c,36)*(i+3))%36,7).toString(36);
 const PO='gfdep';
+// No código, os treinos vão por número: treino novo entra no fim e os códigos antigos continuam valendo.
+const COD=[...TAT].sort((a,b)=>a-b);
 // Aulas da posição primeiro, treinos táticos depois: quem ainda não fez tática tem um código curto.
-const faz=()=>{const v=(PO.indexOf(sal.pos)+1)+[...trilha(),...TAT].reduce((a,n,i)=>a+BigInt((sal[n]?.t?4:0)+(sal[n]?.e||0))*8n**BigInt(i),0n).toString(36);return(v+conf(v)).toUpperCase()};
+const faz=()=>{const v=(PO.indexOf(sal.pos)+1)+[...trilha(),...COD].reduce((a,n,i)=>a+BigInt((sal[n]?.t?4:0)+(sal[n]?.e||0))*8n**BigInt(i),0n).toString(36);return(v+conf(v)).toUpperCase()};
 const le=t=>{const s=t.toLowerCase().replace(/[^a-z0-9]/g,'');if(s.length<3||s.length>24||conf(s.slice(0,-1))!==s.slice(-1))return null;
- const pos=PO[s[0]-1];if(!pos)return null;const T=[...POSICOES[pos].a,...POSICOES[pos].mais,...TAT];
+ const pos=PO[s[0]-1];if(!pos)return null;const T=[...POSICOES[pos].a,...POSICOES[pos].mais,...COD];
  let v=[...s.slice(1,-1)].reduce((a,c)=>a*36n+BigInt(parseInt(c,36)),0n);if(v>=8n**BigInt(T.length))return null;return{pos,r:T.map(n=>{const d=Number(v%8n);v/=8n;return{n,e:d&3,t:d>>2}})}};
 const erros=[];const falhou=m=>{erros.push(String(m).slice(0,160));$('falha').hidden=false};
 addEventListener('error',e=>e.message&&falhou(e.message));addEventListener('unhandledrejection',e=>falhou(e.reason));

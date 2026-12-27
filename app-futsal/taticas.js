@@ -1,4 +1,4 @@
-// Treinos táticos do time. Mesmo formato de aulas.js. Números 37 a 57 (não mude a ordem: o progresso usa o número).
+// Treinos táticos do time. Mesmo formato de aulas.js. Números 37 a 58 (não mude a ordem: o progresso usa o número).
 const Q22={f:[14.5,17],e:[5.5,17],d:[15,8],p:[5,8],r0:[10,1],r1:[13.6,13.8],r2:[6.4,13.8],r3:[14.2,5],r4:[5.8,5]};
 const Q31={f:[10,18],e:[3,13],d:[17,13],p:[10,7.6],r0:[10,1],r1:[10,14.6],r2:[5,10.4],r3:[15.2,10.4],r4:[10,5]};
 AULAS.push(
@@ -322,5 +322,24 @@ AULAS.push(
  r:{x:"Quando pode entrar outro jogador no lugar do expulso?",o:[{t:"Nunca mais"},{t:"Na hora"},{t:"Depois de 2 minutos ou se eles fizerem um gol antes",ok:1}],w:"No jogo de criança o tempo pode ser diferente. Pergunte ao treinador."},
  tr:{a:"jogada",t:"Dois minutos de resistência",m:"3 defensores, 4 atacantes, 1 goleiro e 1 bola",p:["Marquem 2 minutos no relógio.","O trio defende em triângulo. O outro time tenta o gol.","Roubou a bola? Segure ou chute para longe da área.","Cada minuto sem levar gol vale 1 ponto. Depois troquem."]}}
 );
-const TATICAS=[{n:"Sistemas de jogo",a:[37,40,42]},{n:"Rodízios e movimentações",a:[38,41,43,39,44]},{n:"Bola parada",a:[45,46,47,48]},{n:"Posicionamento correto",a:[49,50,51]},{n:"Situações de jogo",a:[52,53,54,55,56,57]}];
+AULAS.push(
+{t:"Arca",s:"O fixo foge, o pivô abre e o ala faz o gato",v:"atk",ini:{f:[13.6,17.4],d:[8.6,17.6],e:[3,12.6],p:[10,8],r0:[10,1],r1:[13,14],r2:[3.4,10.8],r3:[9.4,14.2],r4:[10,5.2]},b:"f",
+ ver:[
+ {x:"A Arca é uma movimentação de ataque. Cada um corre na sua hora, para abrir espaço para o chute."},
+ {x:"O fixo solta a bola para o ala ao lado.",b:"d"},
+ {x:"Passo 1, a fuga: o fixo corre para a frente pelo lado direito.",m:{f:[17.4,9.4],r1:[15.4,11]},foco:"f"},
+ {x:"Passo 2, o apoio: o pivô abre para receber.",m:{p:[5.4,8.4],r4:[6.6,6]},foco:"p"},
+ {x:"A bola entra no pivô.",b:"p"},
+ {x:"Passo 3, o gato: o ala esquerda finge que volta…",m:{e:[2.6,14.6],r2:[3.2,12.2]},foco:"e"},
+ {x:"…e corre rápido para o meio. O pivô passa para ele.",m:{e:[9.4,10.4],r2:[6.2,12.4],r3:[10.8,13.4]},b:"e",foco:"e"},
+ {x:"Passo 4, a decisão: a bola vai para o fixo, que ficou livre lá na frente.",m:{f:[15.6,6.6],r1:[15.6,10]},b:"f",foco:"f"},
+ {x:"Ele escolhe: passar para alguém melhor ou chutar. Gol!",b:[11,-.7]}],
+ q:{x:"O pivô abriu e recebeu. Você é o ala esquerda (com o anel). O que faz agora?",ini:{f:[17.4,9.4],d:[8.6,17.6],e:[2.8,13.6],p:[5.4,8.4],r0:[10,1],r1:[15.4,11],r2:[3.8,11.2],r3:[9.4,14.2],r4:[6.6,6]},b:"p",foco:"e",o:[
+  {t:"Fico aberto, esperando",a:[2.6,17],w:"O pivô ficou sem ajuda e perdeu a bola.",go:[{b:"r4"}]},
+  {t:"Finjo que volto e corro para o meio",a:[10,11.4],ok:1,w:"Esse é o gato! Você recebeu e achou o fixo livre.",go:[{m:{e:[2.6,14.6],r2:[3.2,12.2]}},{m:{e:[9.4,10.4],r2:[6.2,12.4],r3:[10.8,13.4]},b:"e"},{m:{f:[15.6,6.6],r1:[15.6,10]},b:"f"},{b:[11,-.7]}]},
+  {t:"Corro para o canto, perto do pivô",a:[2.4,5.4],w:"Você levou o seu marcador para cima do pivô.",go:[{m:{e:[2.8,5.6],r2:[3.6,7.6]}},{b:"r2"}]}]},
+ r:{x:"Por que o fixo foge primeiro na Arca?",o:[{t:"Para descansar na frente"},{t:"Para sair da jogada"},{t:"Para receber livre no fim da jogada",ok:1}],w:"Enquanto todos olham o pivô e o ala, ele aparece livre do outro lado."},
+ tr:{a:"jogada",t:"Arca em quatro tempos",m:"4 jogadores de linha, 1 goleiro e 1 bola",p:["Façam andando e falando alto: “fuga”, “apoio”, “gato”, “decisão”.","O ala só corre depois que a bola chega no pivô.","Repitam 8 vezes sem marcação. Depois coloquem 2 marcadores.","No fim, o fixo escolhe: chutar ou passar para quem está na segunda trave."]}}
+);
+const TATICAS=[{n:"Sistemas de jogo",a:[37,40,42]},{n:"Rodízios e movimentações",a:[38,41,43,39,58,44]},{n:"Bola parada",a:[45,46,47,48]},{n:"Posicionamento correto",a:[49,50,51]},{n:"Situações de jogo",a:[52,53,54,55,56,57]}];
 const TAT=TATICAS.flatMap(g=>g.a);

@@ -84,7 +84,7 @@ const fases=n=>[...$('fases').children].forEach((l,i)=>{l.className=i===n?'on':'
 const quadros=A=>{const r=[estado(A.ini,A.b)];A.ver.slice(1).forEach(k=>r.push(junta(r[r.length-1],k)));return r};
 // Voz gravada: um arquivo por aula (voz/N.mp3) e, em vozes.js, onde começa e termina cada fala.
 // Ordem das falas: passos, pergunta do lance, 3 respostas, segunda pergunta, resposta certa, "tente de novo".
-// Se o arquivo não carregar, quem lê é a voz do próprio celular.
+// Se o arquivo não carregar, o botão mostra "Sem som agora" e a aula segue por escrito.
 // Toca só depois de um toque na tela e respeita o botão de silencioso (iPhone com iOS 16.4 ou mais novo).
 const som=new Audio(),pegos=new Map();let fv=0;try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch{}
 const vozLiga=()=>sal.voz===1;

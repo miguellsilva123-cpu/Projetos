@@ -1,0 +1,25 @@
+// Textos curtos para Sub-8 e Sub-9. Chave: aula.parte (v = passo, q = pergunta, w = explicação da resposta, r = segunda pergunta, rw = resposta certa).
+// Gravação em voz/curtos.mp3. As aulas 27 a 29 são o espelho das 22 a 24.
+const CURTOS={
+'1.v0':'Esta é a quadra vista de cima. A da sua escola pode ser menor.','1.v1':'Cada time joga com 5: um goleiro e quatro na linha.','1.v2':'Saiu pela lateral? Cobre com o pé, com a bola parada na linha.','1.v3':'Você tem 4 segundos para cobrar.',
+'2.v0':'Cada posição tem um trabalho. Mas todos atacam e defendem.','2.v3':'Os alas jogam pelos lados. Atacam e voltam para marcar.','2.v4':'O pivô joga na frente. Ele segura a bola e espera o time.','2.q':'Quem fica na frente e segura a bola de costas? Toque no jogador.','2.rw':'Todos trocam de lugar, mas alguém sempre protege atrás.',
+'3.v0':'A bola do futsal quica pouco. Ela vem pelo chão.','3.v2':'A bola chegou? Pise de leve em cima dela.','3.v3':'Agora puxe a bola com a sola para o lado livre.','3.v4':'Para passar, use a parte de dentro do pé.','3.q':'O adversário vem pela sua direita. Para onde você puxa a bola?','3.w0':'Seu corpo ficou entre ele e a bola. Você ganhou espaço!',
+'4.v3':'O ala devolve e você recebe livre. Isso é a tabela!','4.rw':'Depois do passe, o marcador olha a bola. Corra nessa hora.',
+'6.v0':'Agora o time branco ataca. Você marca quem está com a bola.','6.v1':'Regra de ouro: fique entre o adversário e o seu gol.','6.v2':'Chegue rápido e freie antes. Dobre os joelhos.','6.v3':'Ele foi para o lado? Vá junto, com passos curtos.','6.w1':'O caminho até o gol ficou livre. Volte para trás da bola.','6.rw':'Quem passa corre para receber. Fique de olho nele.',
+'11.v0':'O goleiro vê a quadra inteira. Ele defende e começa o ataque.','11.v1':'Espere assim: joelhos dobrados e mãos abertas na frente.','11.v2':'A bola foi para o lado? Vá junto, com passos curtos.','11.v3':'O atacante vem sozinho. Dê alguns passos à frente.','11.rw':'São só 4 segundos. Olhe rápido e jogue.',
+'52.v0':'São dois do seu time contra um. Aproveite!','52.q':'O marcador fechou o passe. Você está com a bola. O que faz?',
+'12.v1':'Fique no meio do gol, um passo à frente da linha.','12.v2':'A bola andou? Você anda também.','12.rw':'Do meio, você chega rápido nos dois cantos.',
+'13.v0':'Você vê a quadra toda. Fale com os seus colegas!','13.v3':'A bola veio nas costas da defesa? Se chegar primeiro, saia!','13.q':'A bola veio nas costas da defesa, perto de você. O que você faz?',
+'14.v0':'Defendeu? O adversário ainda está todo no ataque.','14.v3':'Ele leva a bola e o pivô vai junto. São dois contra um!',
+'17.v2':'Passou? Ande para o lado da bola, um pouco atrás dela.','17.v5':'Perdemos a bola? Você já está protegendo o nosso gol.',
+'18.v1':'Fique perto dele, entre ele e o nosso gol.','18.v2':'A bola foi para o lado? Vá um pouco para lá.','18.v4':'Cortou? Passe para quem está livre. Nada de drible aí.',
+'19.v0':'O fixo também faz gol! Você chega de trás.','19.v4':'Chute rasteiro, de primeira. Gol! Depois, volte logo.','19.w0':'A bola veio rolando de frente. É o melhor chute do fixo.',
+'22.v0':'Você é o ala direita. Seu lugar é perto da lateral direita.','22.v3':'Tem espaço? Leve a bola para a frente.','22.rw':'O ala ataca e defende. Por isso corre bastante.',
+'23.v0':'Perdemos a bola! Marque o ala que corre pelo seu lado.',
+'24.v0':'Sua primeira chance é na segunda trave, a mais longe da bola.','24.v1':'A bola está na esquerda. Todo mundo olha para lá.',
+'27.v0':'Você é o ala esquerda. Seu lugar é perto da lateral esquerda.','27.v3':'Tem espaço? Leve a bola para a frente.','27.rw':'O ala ataca e defende. Por isso corre bastante.',
+'28.v0':'Perdemos a bola! Marque o ala que corre pelo seu lado.',
+'29.v0':'Sua primeira chance é na segunda trave, a mais longe da bola.','29.v1':'A bola está na direita. Todo mundo olha para lá.',
+'32.v2':'Receba de costas para o gol. Proteja a bola com o corpo.',
+'33.v0':'Primeiro: não perca a bola. Segure até o time chegar.','33.v3':'Fique na frente da bola e feche o meio.',
+'34.v4':'Segunda chance: a bola foi para o lado? Corra para a segunda trave.','34.v6':'É só empurrar! E fique perto para pegar a sobra.'};

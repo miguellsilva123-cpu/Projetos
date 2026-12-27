@@ -5,8 +5,9 @@ App de ensino de futsal para crianças e iniciantes. Abra `index.html` no navega
 - `aulas.js`: 11 aulas gerais (textos, posições dos jogadores, perguntas e treinos)
 - `posicoes.js`: 5 aulas para cada posição (goleiro, fixo, ala direita, ala esquerda e pivô), pontos de referência e craques. A ala esquerda é gerada como espelho da direita
 - `app.js`: quadra animada, perguntas, estrelas e progresso
-- `categorias.js`: categorias de Sub-8 a Sub-17, dificuldade de cada aula, tipos de decisão e planos. `VENDA=false` deixa tudo liberado; a cobrança pela loja ainda não existe
+- `categorias.js`: categorias de Sub-8 a Sub-17, ano de nascimento, 5 níveis de dificuldade, tempo de treino (sugestão nossa, para um professor revisar), tipos de decisão e planos. `VENDA=false` deixa tudo liberado; a cobrança pela loja ainda não existe
 - `leo.js`: as 38 frases do Léo
+- `curtos.js`: textos curtos para Sub-8 e Sub-9
 - `vozes.js` e `voz/`: marcação e áudios da voz gravada, feita com inteligência artificial
 - `index.html`: telas e visual
 - `sw.js` e `manifest.webmanifest`: instalar na tela inicial e abrir sem internet (só quando hospedado em https)
@@ -36,5 +37,9 @@ App de ensino de futsal para crianças e iniciantes. Abra `index.html` no navega
 - Ricardinho: [Observador](https://observador.pt/2018/12/31/ricardinho-eleito-pela-sexta-vez-quinta-consecutiva-o-melhor-jogador-do-mundo/) e [Record](https://www.record.pt/futebol/futsal/detalhe/ricardinho-anuncia-adeus-a-selecao)
 - Amandinha: [Wikipedia](https://en.wikipedia.org/wiki/Amandinha) e [Agência Brasil, Copa de 2025](https://agenciabrasil.ebc.com.br/esportes/noticia/2025-12/brasil-e-campeao-mundial-de-futsal-feminino)
 - Pito: [O Povo](https://mais.opovo.com.br/jornal/esportes/2024/09/14/pito-e-eleito-o-melhor-do-mundo-na-vespera-da-estreia-do-brasil-na-copa-do-mundo-de-futsal.html)
+
+Os nomes de jogadores vêm desligados. Só aparecem se o responsável ligar, com o PIN.
+
+O PIN de 6 números é uma trava local, para a criança não entrar sem querer. Não é uma senha forte: quem sabe mexer no navegador consegue passar.
 
 O progresso fica só no aparelho (localStorage). Não há cadastro nem coleta de dados.

@@ -1,5 +1,5 @@
 // Deixa o app abrir sem internet depois da primeira visita (precisa estar hospedado em https).
-const V='leolance-1',F=['./','index.html','aulas.js','app.js','manifest.webmanifest','fontes/rubik.woff2','img/mascote.webp','img/rosto.webp','img/icone-180.png','img/icone-512.png'];
+const V='leolance-2',F=['./','index.html','aulas.js','posicoes.js','app.js','manifest.webmanifest','fontes/rubik.woff2','img/mascote.webp','img/rosto.webp','img/icone-180.png','img/icone-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('leolance-')&&n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 // Internet primeiro, para pegar correções; sem internet, usa a cópia guardada.

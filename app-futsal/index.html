@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lê o Lance</title>
-<meta name="claude:search" content="App de ensino de futsal para crianças e iniciantes, em português. São 11 aulas curtas, incluindo uma para goleiro: a criança vê a jogada animada na quadra vista de cima, decide o que fazer no lance, entende o porquê e recebe um treino para fazer com a bola. Visual de quadra azul com jogadores laranja e brancos e um mascote menino com a camisa 10. Também: escolinha de futsal, tática animada, quiz de futsal.">
+<meta name="claude:search" content="App de ensino de futsal para crianças e iniciantes, em português. A criança escolhe a posição (goleiro, fixo, ala direita, ala esquerda ou pivô) e recebe aulas só dela, com pontos de referência na quadra e um craque para observar. Em cada aula, vê a jogada animada na quadra vista de cima, decide o que fazer no lance, entende o porquê e recebe um treino para fazer com a bola. Visual de quadra azul com jogadores laranja e brancos e um mascote menino com a camisa 10. Também: escolinha de futsal, tática animada, quiz de futsal.">
 <link rel="apple-touch-icon" href="img/icone-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -27,6 +27,7 @@ button:disabled{opacity:.4;cursor:default}
 .hero p{margin:16px 0 22px;font-size:19px}
 .hero svg{width:100%;max-height:560px;margin-block:-20px -60px}
 .cena{position:relative;align-self:end;margin-bottom:calc(-1*clamp(24px,4vw,52px))}.cena img{position:absolute;left:0;bottom:14px;height:82%;width:auto}.cena svg{margin:0!important;display:block;padding-left:22%}
+.cena.inv img{left:auto;right:0}.cena.inv svg{padding:0 22% 0 0}
 .fala{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start}.fala img,.res img{width:64px;height:64px}.res{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center}.res:empty{display:none}
 .fim{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}.fim img{height:190px;width:auto}
 .prog{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
@@ -38,6 +39,13 @@ button:disabled{opacity:.4;cursor:default}
 .stars{display:flex;gap:3px;margin-top:7px}.stars svg{all:unset;width:19px;height:19px}
 .pais{background:var(--orange);color:#1d0d02}.pais .in{display:grid;grid-template-columns:1fr 1.5fr;gap:24px}
 .pais p+p{margin-top:12px}.pais h3{font-size:21px;margin:26px 0 8px}.pais form,.lin{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.pais input{font:700 18px Rubik,sans-serif;text-transform:uppercase;min-height:48px;width:190px;padding:8px 14px;border:2px solid #1d0d02;border-radius:12px;background:#fff;color:#14203a}#cod{font-size:27px;font-weight:800;letter-spacing:2px}.pais .lin button,.pais form button{margin-top:0}
+.vaz{background:transparent;border-color:#fff;color:#fff}.marca{display:flex;gap:12px;align-items:center;font-size:20px;margin:0 0 14px!important}.marca img{width:52px;height:52px}
+.sub{margin:36px 0 18px;font-size:25px}
+.esc{background:var(--blue);color:#fff;min-height:100vh;padding:clamp(18px,3vw,40px) max(5vw,16px)}.esc .in{display:grid;grid-template-columns:1fr minmax(0,400px);gap:40px;align-items:center}.esc h1+p{margin:10px 0 18px}
+#campo{width:100%;max-height:86vh}#ops{display:grid;gap:10px}#ops button{display:grid;justify-content:start;justify-items:start;text-align:start;gap:2px;padding:11px 18px;border-color:transparent;background:#fff;color:#14203a}#ops button:hover,#ops [aria-current]{background:var(--go)}#ops b{font-size:20px}#ops span{font-weight:400;font-size:16px}
+.lk{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:10px}.lk a{color:#fff;min-height:44px;display:inline-flex;align-items:center;font-weight:700}
+.refs{background:var(--deep);color:#fff}.refs h2+p{margin-top:8px}.mapa{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:36px;align-items:center;margin-top:22px}.mapa svg{width:100%;display:block}.mapa ol{font-size:18px;display:grid;gap:14px;max-width:56ch}.mapa li{margin:0}.mapa li::marker{font-weight:800;color:var(--go)}.mapa b{display:block;font-size:21px}
+#idolos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 48px;margin:20px 0}#idolos h3{font-size:30px;font-weight:800;color:light-dark(#c2410c,#ff8a45)}#idolos p{margin-top:8px}.busca{color:var(--soft);font-size:15px}
 .gloss{background:var(--blue);color:#fff}.gloss dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px 32px;margin:22px 0 0}.gloss dt{font-weight:800;font-size:20px;color:var(--go)}.gloss dd{margin:2px 0 0}
 #falha{position:fixed;inset:auto 16px 16px;max-width:520px;margin:auto;background:#14203a;color:#fff;padding:16px;border-radius:14px;z-index:9}#falha button{margin-top:10px}.pais button{margin-top:18px;background:transparent;border-color:#1d0d02;color:#1d0d02}
 .top{background:var(--deep);color:#fff;padding:10px max(5vw,16px)}.top .in{display:flex;gap:14px;align-items:center}
@@ -60,19 +68,35 @@ button:disabled{opacity:.4;cursor:default}
 ol{padding-left:22px}li{margin:7px 0}
 .pin,.toca{cursor:pointer}
 .big{display:flex;gap:6px;margin:14px 0}.big svg{width:48px;height:48px}
-@media(max-width:760px){.hero .in,.pais .in,.aula{grid-template-columns:1fr}.hero svg{max-height:330px}.quadra svg{height:52vh;min-height:300px}.txt{font-size:18px;min-height:0}.lado{padding-top:16px;max-width:none}}
+@media(max-width:760px){.hero .in,.pais .in,.aula,.esc .in,.mapa{grid-template-columns:1fr}.esc .in{gap:18px}#campo{max-height:none}.mapa svg{max-width:240px;margin:auto}.hero svg{max-height:330px}.quadra svg{height:52vh;min-height:300px}.txt{font-size:18px;min-height:0}.lado{padding-top:16px;max-width:none}}
 </style>
 </head>
 <body>
-<main id="home">
+<main id="escolha" hidden>
+ <section class="esc"><div class="in">
+  <div><p class="marca"><img src="img/rosto.webp" width="64" height="64" alt=""><b>Lê o Lance</b></p>
+   <h1>Qual é a sua posição?</h1><p>Escolha e receba aulas de futsal só para ela. Dá para trocar depois.</p>
+   <div id="ops"></div>
+   <p class="lk"><a href="#aula-2">Não sei ainda, quero conhecer as posições</a><a href="#inicio" id="voltar" hidden>Voltar sem trocar</a></p></div>
+  <svg id="campo" viewBox="-1.2 -1.8 22.4 43.6" aria-hidden="true"></svg>
+ </div></section>
+</main>
+<main id="home" hidden>
  <section class="hero band"><div class="in">
-  <div><h1>Lê o Lance</h1><p>Veja a jogada, decida o lance e treine com a bola. Cada aula leva uns 5 minutos.</p><a class="btn main" id="cont" href="#aula-1">Começar a aula 1</a></div>
-  <div class="cena"><svg id="heroq" role="img" aria-label="Quadra vista de cima com um time girando a bola"></svg><img src="img/mascote.webp" width="555" height="900" alt="Mascote do app: menino com a camisa 10, pé na bola e polegar para cima"></div>
+  <div><p class="marca"><b>Lê o Lance</b></p><h1 id="eusou"></h1><p id="resumo"></p><div class="row"><a class="btn main" id="cont" href="#aulas">Começar a aula 1</a><a class="btn vaz" href="#posicao">Trocar de posição</a></div></div>
+  <div class="cena"><svg id="heroq" role="img" aria-label="Quadra vista de cima com uma jogada da sua posição"></svg><img src="img/mascote.webp" width="555" height="900" alt="Mascote do app: menino com a camisa 10, pé na bola e polegar para cima"></div>
  </div></section>
  <section class="band"><div class="in">
-  <div class="prog"><h2>Suas 11 aulas</h2><p id="placar"></p></div>
+  <div class="prog"><h2 id="tlista"></h2><p id="placar"></p></div>
   <div class="list" id="lista"></div>
+  <h2 class="sub">Para completar o seu jogo</h2>
+  <div class="list" id="lista2"></div>
  </div></section>
+ <section class="refs band"><div class="in">
+  <h2>Seus pontos de referência</h2><p>Use estes lugares da quadra para se achar durante o jogo.</p>
+  <div class="mapa"><svg id="mapa" viewBox="-1.2 -1.8 22.4 43.6" role="img" aria-label="Quadra com os pontos numerados da lista. O gol adversário fica em cima e o nosso, embaixo"></svg><ol id="pontos"></ol></div>
+ </div></section>
+ <section class="band"><div class="in"><h2>Craque para observar</h2><div id="idolos"></div><p class="busca">Citamos estes atletas como exemplo de estudo. Eles não têm ligação com o app.</p></div></section>
  <section class="gloss band"><div class="in"><h2>Palavras do futsal</h2><dl>
   <div><dt>Fixo</dt><dd>Joga mais atrás. Organiza o time e protege a defesa.</dd></div>
   <div><dt>Ala</dt><dd>Joga pelos lados. Ataca e volta para marcar.</dd></div>
@@ -82,6 +106,8 @@ ol{padding-left:22px}li{margin:7px 0}
   <div><dt>Dar o bote</dt><dd>Tentar roubar a bola de uma vez.</dd></div>
   <div><dt>Rodízio</dt><dd>Trocar de lugar com os colegas para confundir a marcação.</dd></div>
   <div><dt>Pressão</dt><dd>Quando o adversário chega perto para você errar.</dd></div>
+  <div><dt>Segunda trave</dt><dd>A trave mais longe da bola. Ótimo lugar para fazer gol.</dd></div>
+  <div><dt>Contra-ataque</dt><dd>Atacar rápido, antes de o adversário voltar.</dd></div>
   <div><dt>Fechar o ângulo</dt><dd>O goleiro anda à frente e sobra menos gol para o chute.</dd></div>
  </dl></div></section>
  <section class="pais band"><div class="in"><h2>Para os pais</h2><div>
@@ -90,7 +116,7 @@ ol{padding-left:22px}li{margin:7px 0}
   <p>As regras seguem o futsal oficial. Campeonatos de criança podem usar tempo, bola e quadra diferentes.</p>
   <p>Nesta versão de teste, todas as aulas são grátis, sem anúncio e sem cartão.</p>
   <h3>Trocar de celular sem perder as estrelas</h3>
-  <p>Anote este código e digite no outro aparelho:</p>
+  <p>Este código guarda as estrelas de <b id="codpos"></b>. Anote e digite no outro aparelho. Treina outra posição também? Troque de posição e anote o código dela.</p>
   <div class="lin" style="margin-top:8px"><span id="cod"></span><button id="copcod">Copiar código</button></div>
   <form id="fcod" style="margin-top:14px"><label for="meucod">Já tenho um código</label><input id="meucod" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Usar código</button></form>
   <p id="msgcod" role="status" style="margin-top:8px;font-weight:700"></p>
@@ -108,6 +134,7 @@ ol{padding-left:22px}li{margin:7px 0}
 </main>
 <div id="falha" role="alert" hidden><b>Algo deu errado.</b> Suas estrelas continuam guardadas.<br><button id="recar" class="main">Abrir de novo</button></div>
 <script src="aulas.js"></script>
+<script src="posicoes.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

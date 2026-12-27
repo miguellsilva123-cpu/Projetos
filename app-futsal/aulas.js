@@ -87,7 +87,7 @@ const AULAS=[
   {t:"Entre ele e o nosso gol",a:[12.4,27.8],ok:1,w:"No caminho do gol, você obriga o adversário a parar ou voltar.",go:[{m:{d:[12.5,27.6]}},{m:{r1:[15.5,25.5],d:[14.2,28]},b:"r1"}]},
   {t:"Do outro lado dele, na frente",a:[13,21],w:"Ele ficou com o caminho livre até o gol. Volte sempre para trás da linha da bola.",go:[{m:{d:[12.2,21.6]}},{m:{r1:[11.6,33]},b:"r1"},{b:[9,40.7]}]},
   {t:"Ao lado, só acompanhando",a:[17,25.5],w:"De lado, você corre junto mas não atrapalha. Entre na frente do gol.",go:[{m:{d:[16.5,25.4]}},{m:{r1:[11,33],d:[14.6,32]},b:"r1"},{b:[11,40.7]}]}]},
- r:{x:"O adversário que você marca passou a bola. E agora?",o:[{t:"Paro, já fiz a minha parte"},{t:"Continuo com ele e olho a bola também",ok:1},{t:"Corro atrás da bola"}],w:"Lembra da aula 4? Quem passa costuma correr. Não perca o seu adversário de vista."},
+ r:{x:"O adversário que você marca passou a bola. E agora?",o:[{t:"Paro, já fiz a minha parte"},{t:"Continuo com ele e olho a bola também",ok:1},{t:"Corro atrás da bola"}],w:"Quem passa costuma correr para receber de volta. Não perca o seu adversário de vista."},
  tr:{a:{sem:1,ini:{f:[7,9],d:[7,5.2]},b:[7,7],k:[{m:{f:[10,9],d:[10.4,5.2]},b:[10,7]},{m:{f:[4,9],d:[3.6,5.2]},b:[4,7]},{m:{f:[7,9],d:[7,5.2]},b:[7,7]}]},t:"Sombra do marcador",m:"Um parceiro, sem bola",p:["Fique de frente para o parceiro, a dois passos.","Ele anda para os lados e você acompanha com passos curtos.","Joelhos dobrados e pés sem cruzar.","Faça 6 rodadas de 20 segundos, descansando 20."]}},
 
 {t:"Marcação por zona",s:"O time defende junto, como um bloco",v:"def",ini:{g:[10,38.8],p:[10,25.5],e:[5.5,29.5],d:[14.5,29.5],f:[10,33],r1:[10,20.5],r2:[17.5,25],r3:[2.5,25],r4:[10,30.5]},b:"r1",

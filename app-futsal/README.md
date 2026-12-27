@@ -2,12 +2,22 @@
 
 App de ensino de futsal para crianças e iniciantes. Abra `index.html` no navegador.
 
-- `aulas.js`: as 11 aulas (textos, posições dos jogadores, perguntas e treinos)
+- `aulas.js`: 11 aulas gerais (textos, posições dos jogadores, perguntas e treinos)
+- `posicoes.js`: 5 aulas para cada posição (goleiro, fixo, ala direita, ala esquerda e pivô), pontos de referência e craques. A ala esquerda é gerada como espelho da direita
 - `app.js`: quadra animada, perguntas, estrelas e progresso
 - `index.html`: telas e visual
 - `sw.js` e `manifest.webmanifest`: instalar na tela inicial e abrir sem internet (só quando hospedado em https)
 - `videos/`: vídeos de divulgação prontos
 - `img/`: mascote, rosto e ícone do app
 - `divulgacao.md`: roteiros de vídeo para os pais
+
+## Fontes sobre os craques
+
+- Willian: [CBF, melhor goleiro de 2023](https://www.cbf.com.br/selecao-brasileira/noticias/detalhes/futsal/willian-e-eleito-melhor-goleiro-do-mundo-em-2023) e [Copa de 2024](https://abcdoabc.com.br/titulo-mostrou-que-o-futsal-do-brasil-esta-vivo-diz-heroi-da-copa-do-mundo/)
+- Rodrigo Capita: [FIFA](https://inside.fifa.com/en/news/rodrigo-hardy-i-would-give-my-life-to-win-this-world-cup) e [Wikipedia](https://en.wikipedia.org/wiki/Rodrigo_(futsal_player))
+- Falcão: [Wikipedia](https://en.wikipedia.org/wiki/Falc%C3%A3o_(futsal_player))
+- Ricardinho: [Observador](https://observador.pt/2018/12/31/ricardinho-eleito-pela-sexta-vez-quinta-consecutiva-o-melhor-jogador-do-mundo/) e [Record](https://www.record.pt/futebol/futsal/detalhe/ricardinho-anuncia-adeus-a-selecao)
+- Amandinha: [Wikipedia](https://en.wikipedia.org/wiki/Amandinha) e [Agência Brasil, Copa de 2025](https://agenciabrasil.ebc.com.br/esportes/noticia/2025-12/brasil-e-campeao-mundial-de-futsal-feminino)
+- Pito: [O Povo](https://mais.opovo.com.br/jornal/esportes/2024/09/14/pito-e-eleito-o-melhor-do-mundo-na-vespera-da-estreia-do-brasil-na-copa-do-mundo-de-futsal.html)
 
 O progresso fica só no aparelho (localStorage). Não há cadastro nem coleta de dados.

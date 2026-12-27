@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lê o Lance</title>
-<meta name="claude:search" content="App de ensino de futsal para crianças e iniciantes, em português. A criança escolhe a posição (goleiro, fixo, ala direita, ala esquerda ou pivô) e recebe aulas só dela, com pontos de referência na quadra e um craque para observar. Em cada aula, vê a jogada animada na quadra vista de cima, decide o que fazer no lance, entende o porquê e recebe um treino para fazer com a bola. Visual amarelo e grafite, com quadra escura, jogadores laranja e brancos e um mascote menino com a camisa 10. Tem 22 treinos táticos animados: 2-2, 3-1, 4-0, rodízios, Dicésar, Arca, paralela e diagonal, lateral, escanteio, cobertura, 2 contra 1, 3 contra 2 e goleiro-linha. Também: escolinha de futsal, tática animada, quiz de futsal.">
+<meta name="claude:search" content="App de ensino de futsal para crianças e adolescentes, de Sub-8 a Sub-17, em português. A criança escolhe a categoria e a posição (goleiro, fixo, ala direita, ala esquerda ou pivô) e recebe aulas só dela, com pontos de referência na quadra e um craque para observar. Em cada aula, vê a jogada animada na quadra vista de cima, decide o que fazer no lance, entende o porquê e recebe um treino para fazer com a bola. Visual amarelo e grafite, com quadra escura, jogadores laranja e brancos e um mascote menino com a camisa 10. Tem 22 treinos táticos animados: 2-2, 3-1, 4-0, rodízios, Dicésar, Arca, paralela e diagonal, lateral, escanteio, cobertura, 2 contra 1, 3 contra 2 e goleiro-linha. Tem rodada de 5 lances, voz do mascote Léo, área do responsável com relatório e planos, e página para os pais. Também: escolinha de futsal, tática animada, quiz de futsal.">
 <link rel="apple-touch-icon" href="img/icone-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -72,21 +72,33 @@ ol{padding-left:22px}li{margin:7px 0}
 .pin,.toca{cursor:pointer}
 .big{display:flex;gap:6px;margin:14px 0}.big svg{width:48px;height:48px}
 @media(max-width:760px){.hero .in,.pais .in,.aula,.esc .in,.mapa{grid-template-columns:1fr}.esc .in{gap:18px}#campo{max-height:none}.mapa svg{max-width:240px;margin:auto}.hero svg{max-height:330px}.quadra svg{height:52vh;min-height:300px}.txt{font-size:18px;min-height:0}.lado{padding-top:16px;max-width:none}}
+#ops.cats{grid-template-columns:1fr 1fr}.esc a,.txtb{color:#fff}.txtb{background:none;border:0;padding:0;min-height:44px;text-decoration:underline;font-size:17px}
+#pts{margin-inline-start:auto;font-weight:800;background:#1b1c20;color:var(--go);padding:4px 14px;border-radius:99px;font-size:17px}
+.estreito>*,#ctg{max-width:680px}#dentro a:not(.btn){color:inherit}.aj{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:2px solid var(--line)}.aj b,.aj small{display:block}.aj b{font-size:20px}.aj small,.nota{color:var(--soft);font-size:15px;font-weight:400}.nota{margin-top:8px}.aj+button{margin-top:16px}
+#p2{flex:none;width:185px}select,#resp{font:600 17px Rubik,sans-serif;min-height:48px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}#resp{width:110px}#conta{font-weight:800;font-size:22px}
+input[type=checkbox]{appearance:none;flex:none;width:60px;height:34px;border-radius:99px;background:#85868c;position:relative;cursor:pointer;margin:5px 0}input[type=checkbox]::after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;top:4px;left:4px;transition:left .15s}input[type=checkbox]:checked{background:var(--orange)}input[type=checkbox]:checked::after{left:30px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:18px;margin:18px 0}.nums b{display:block;font-size:34px;line-height:1.1;font-weight:800}
+#rel h3{font-size:22px;margin:28px 0 12px}.barra{display:grid;grid-template-columns:minmax(0,230px) 1fr 130px;gap:14px;align-items:center;padding:7px 0}.barra i{height:14px;border-radius:9px;background:var(--line);overflow:hidden}.barra i b{display:block;height:100%;background:var(--orange)}.barra+.nota{margin:0 0 8px}
+.planos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin:22px 0;align-items:end}.planos article{border:2px solid var(--line);border-radius:16px;padding:20px;background:var(--card)}.planos .top1{background:var(--go);border-color:var(--go);color:#1b1c20}.planos h3{font-size:22px}.preco{font-size:34px;font-weight:800;margin:8px 0}.preco small{font-size:16px;font-weight:500}.selo{display:inline-block;background:#1b1c20;color:var(--go);border-radius:8px;padding:5px 10px;font-size:15px;margin-bottom:12px}
+details{border-bottom:2px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:700;font-size:18px;padding:12px 0}details>p{padding-bottom:14px}#ltat details{margin-top:28px;border:0}
+.chama{margin-bottom:12px;align-items:center}.chama .txt{min-height:0}.bolas{display:flex;gap:8px;margin:14px 0}.bolas svg{width:44px;height:44px}.bolas .off{opacity:.25}
+.semq img{position:static;height:auto;max-height:440px;width:auto;max-width:100%;display:block;margin:auto}#conheca .hero p{margin:16px 0 0}#conheca .mapa svg{max-height:560px}#conheca .res{color:#fff}#conheca .certo b{color:#55d592}#conheca .errado b{color:#ff9a90}
+@media(max-width:760px){.barra{grid-template-columns:1fr auto}.barra i{grid-row:2;grid-column:1/-1}.semq img{max-height:300px}#conheca .mapa svg{max-width:none;height:52vh}}
 </style>
 </head>
 <body>
 <main id="escolha" hidden>
  <section class="esc"><div class="in">
   <div><p class="marca"><img src="img/rosto.webp" width="64" height="64" alt=""><b>Lê o Lance</b></p>
-   <h1>Qual é a sua posição?</h1><p>Escolha e receba aulas de futsal só para ela. Dá para trocar depois.</p>
+   <h1 id="pergunta">Qual é a sua posição?</h1><p id="expl"></p>
    <div id="ops"></div>
-   <p class="lk"><a href="#aula-2">Não sei ainda, quero conhecer as posições</a><a href="#inicio" id="voltar" hidden>Voltar sem trocar</a></p></div>
+   <p class="lk"><a href="#aula-2" id="conhecer">Não sei ainda, quero conhecer as posições</a><button id="recat" class="txtb">Trocar a categoria</button><a href="#inicio" id="voltar" hidden>Voltar sem trocar</a><a href="#pais">Sou o responsável</a></p></div>
   <svg id="campo" viewBox="-1.2 -1.8 22.4 43.6" aria-hidden="true"></svg>
  </div></section>
 </main>
 <main id="home" hidden>
  <section class="hero band"><div class="in">
-  <div><p class="marca"><b>Lê o Lance</b></p><h1 id="eusou"></h1><p id="resumo"></p><div class="row"><a class="btn main" id="cont" href="#aulas">Começar a aula 1</a><a class="btn vaz" href="#taticas">Treinos táticos</a><a class="btn vaz" href="#posicao">Trocar de posição</a></div></div>
+  <div><p class="marca"><b>Lê o Lance</b><span id="pts"></span></p><h1 id="eusou"></h1><p id="resumo"></p><div class="row"><a class="btn main" id="jog" href="#jogar">Jogar 5 lances</a><a class="btn vaz" id="cont" href="#aulas">Começar a aula 1</a><a class="btn vaz" href="#ajustes">Ajustes</a></div></div>
   <div class="cena"><svg id="heroq" role="img" aria-label="Quadra vista de cima com uma jogada da sua posição"></svg><img src="img/mascote.webp" width="555" height="900" alt="Mascote do app: menino com a camisa 10, pé na bola e polegar para cima"></div>
  </div></section>
  <section class="band"><div class="in">
@@ -101,7 +113,7 @@ ol{padding-left:22px}li{margin:7px 0}
   <h2>Seus pontos de referência</h2><p>Use estes lugares da quadra para se achar durante o jogo.</p>
   <div class="mapa"><svg id="mapa" viewBox="-1.2 -1.8 22.4 43.6" role="img" aria-label="Quadra com os pontos numerados da lista. O gol adversário fica em cima e o nosso, embaixo"></svg><ol id="pontos"></ol></div>
  </div></section>
- <section class="band"><div class="in"><h2>Craque para observar</h2><div id="idolos"></div><p class="busca">Citamos estes atletas como exemplo de estudo. Eles não têm ligação com o app.</p></div></section>
+ <section class="band" id="craques"><div class="in"><h2>Craque para observar</h2><div id="idolos"></div><p class="busca">Citamos estes atletas como exemplo de estudo. Eles não têm ligação com o app.</p></div></section>
  <section class="gloss band"><div class="in"><h2>Palavras do futsal</h2><dl>
   <div><dt>Fixo</dt><dd>Joga mais atrás. Organiza o time e protege a defesa.</dd></div>
   <div><dt>Ala</dt><dd>Joga pelos lados. Ataca e volta para marcar.</dd></div>
@@ -119,6 +131,49 @@ ol{padding-left:22px}li{margin:7px 0}
   <div><dt>Contra-ataque</dt><dd>Atacar rápido, antes de o adversário voltar.</dd></div>
   <div><dt>Fechar o ângulo</dt><dd>O goleiro anda à frente e sobra menos gol para o chute.</dd></div>
  </dl></div></section>
+ <section class="band"><div class="in row" style="margin:auto"><a class="btn" href="#ajustes">Ajustes</a><a class="btn" href="#pais">Área do responsável</a></div></section>
+</main>
+<main id="ajustes" hidden>
+ <div class="top"><div class="in"><a href="#inicio">Início</a><h2>Ajustes</h2></div></div>
+ <section class="band"><div class="in estreito">
+  <h2>Seu jogo</h2>
+  <div class="aj"><span>Categoria<b id="acat"></b></span><a class="btn" href="#categoria">Trocar</a></div>
+  <div class="aj"><span>Posição<b id="apos"></b></span><a class="btn" href="#posicao">Trocar</a></div>
+  <div class="aj"><label for="p2">Segunda posição<small>Um dos 5 lances da rodada é dela.</small></label><select id="p2"></select></div>
+  <p class="nota">Trocar não apaga estrelas nem pontos.</p>
+  <h2 class="sub">Voz do Léo</h2>
+  <div class="aj"><label for="avoz">O Léo fala sozinho<small>Desligado, ele só fala quando você tocar em Ouvir.</small></label><input type="checkbox" id="avoz"></div>
+  <div class="aj"><label for="adev">Falar mais devagar</label><input type="checkbox" id="adev"></div>
+  <button id="prova">Ouvir o Léo</button>
+  <p class="nota">Tudo o que ele fala também aparece escrito.</p>
+  <h2 class="sub">Craques</h2>
+  <div class="aj"><label for="aref">Mostrar nomes de jogadores<small>São exemplos para observar.</small></label><input type="checkbox" id="aref"></div>
+ </div></section>
+</main>
+<main id="pais" hidden>
+ <div class="top"><div class="in"><a href="#inicio">Voltar</a><h2>Área do responsável</h2></div></div>
+ <section class="band" id="porta"><div class="in estreito"><h2>Só para adultos</h2><p style="margin:10px 0">Responda para entrar.</p><form id="fporta" class="lin"><label for="resp" id="conta"></label><input id="resp" inputmode="numeric" autocomplete="off" maxlength="4"><button class="main">Entrar</button></form><p id="msgporta" role="status" class="nota"></p></div></section>
+ <div id="dentro" hidden>
+ <section class="band"><div class="in"><h2>Relatório de progresso</h2><div id="rel"></div></div></section>
+ <section class="band tat"><div class="in"><h2>Categoria e posição</h2><p style="margin-top:8px">Deixe a sua sugestão. A criança também escolhe, e a escolha dela é a que vale.</p>
+  <div class="lin" style="margin-top:14px"><label for="scat">Categoria</label><select id="scat"></select><label for="spos">Posição</label><select id="spos"></select></div><p id="msgsug" role="status" class="nota"></p><p style="margin-top:14px"><a class="btn main" href="#inicio">Entregar para a criança</a></p></div></section>
+ <section class="band tat"><div class="in"><h2>Planos</h2><div id="planos"></div>
+  <div class="aj" id="ctg"><label for="tg">Testar como fica o plano grátis<small>Limita a 3 jogadas por dia neste aparelho.</small></label><input type="checkbox" id="tg"></div>
+  <p style="margin-top:14px"><a href="#conheca">Ver a página de apresentação do app</a></p></div></section>
+ <section class="pais band"><div class="in"><h2>Para os pais</h2><div>
+  <p>O app ensina a criança a entender o jogo: onde ficar, para quem passar e como ajudar na defesa. Ele completa o treino da escolinha, não substitui o professor.</p>
+  <p>Não pedimos nome, foto nem cadastro. O progresso fica guardado só neste aparelho. Nos treinos com bola, escolha um lugar plano, livre e longe da rua.</p>
+  <p>As regras seguem o futsal oficial. Campeonatos de criança podem usar tempo, bola e quadra diferentes.</p>
+  <p>A voz do Léo foi feita com inteligência artificial.</p>
+  <h3>Trocar de celular sem perder as estrelas</h3>
+  <div id="blococod"><p>Este código guarda as estrelas de <b id="codpos"></b> e dos treinos táticos. Pontos e relatório ficam neste aparelho. Treina outra posição também? Troque de posição e anote o código dela.</p>
+  <div class="lin" style="margin-top:8px"><span id="cod"></span><button id="copcod">Copiar código</button></div></div>
+  <form id="fcod" style="margin-top:14px"><label for="meucod">Já tenho um código</label><input id="meucod" maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Usar código</button></form>
+  <p id="msgcod" role="status" style="margin-top:8px;font-weight:700"></p>
+  <h3>Alguma coisa deu errado?</h3>
+  <p>Copie os dados abaixo, conte o que aconteceu e mande para quem passou o app para você. Vão só a aula, a categoria, a posição, o tamanho da tela e o navegador.</p>
+  <button id="copprob">Copiar dados do problema</button><br>
+  <button id="zera">Apagar o progresso</button></div></div></section>
  <section class="fontes band"><div class="in"><h2>De onde vieram os treinos</h2>
   <p>Para pais e professores. Estudamos estes materiais e explicamos as ideias com as nossas palavras e os nossos desenhos. Eles não têm ligação com o app.</p>
   <h3>Manuais e artigos</h3><ul>
@@ -130,21 +185,26 @@ ol{padding-left:22px}li{margin:7px 0}
   <li>Livro “Futsal: Movimentações Defensivas e Ofensivas”, de Claiton Frazzon Costa e Michel Saad.</li>
   <li><a href="https://www.youtube.com/watch?v=SLHC4qa61ok" target="_blank" rel="noopener">4 tipos de rodízio no futsal (YouTube)</a></li>
   <li><a href="https://www.youtube.com/watch?v=xNSVJQE4G1I" target="_blank" rel="noopener">Movimentação Dicésar no 2-2 (YouTube)</a></li>
-  <li><a href="https://www.youtube.com/watch?v=XlDSav4ZyaY" target="_blank" rel="noopener">Como trabalhar os rodízios (YouTube)</a></li></ul></div></section>
- <section class="pais band"><div class="in"><h2>Para os pais</h2><div>
-  <p>O app ensina a criança a entender o jogo: onde ficar, para quem passar e como ajudar na defesa. Ele completa o treino da escolinha, não substitui o professor.</p>
-  <p>Não pedimos nome, foto nem cadastro. O progresso fica guardado só neste aparelho. Nos treinos com bola, escolha um lugar plano, livre e longe da rua.</p>
-  <p>As regras seguem o futsal oficial. Campeonatos de criança podem usar tempo, bola e quadra diferentes.</p>
-  <p>Nesta versão de teste, todas as aulas são grátis, sem anúncio e sem cartão.</p>
-  <h3>Trocar de celular sem perder as estrelas</h3>
-  <p>Este código guarda as estrelas de <b id="codpos"></b>. Anote e digite no outro aparelho. Treina outra posição também? Troque de posição e anote o código dela.</p>
-  <div class="lin" style="margin-top:8px"><span id="cod"></span><button id="copcod">Copiar código</button></div>
-  <form id="fcod" style="margin-top:14px"><label for="meucod">Já tenho um código</label><input id="meucod" maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Usar código</button></form>
-  <p id="msgcod" role="status" style="margin-top:8px;font-weight:700"></p>
-  <h3>Alguma coisa deu errado?</h3>
-  <p>Copie os dados abaixo, conte o que aconteceu e mande para quem passou o app para você. Vão só a aula, o tamanho da tela e o navegador.</p>
-  <button id="copprob">Copiar dados do problema</button><br>
-  <button id="zera">Apagar o progresso</button></div></div></section>
+  <li><a href="https://www.youtube.com/watch?v=XlDSav4ZyaY" target="_blank" rel="noopener">Como trabalhar os rodízios (YouTube)</a></li></ul></div></section> </div>
+</main>
+<main id="conheca" hidden>
+ <section class="hero band"><div class="in">
+  <div><p class="marca"><b>Lê o Lance</b></p><h1>Seu filho aprende a ler o jogo antes de a bola chegar</h1><p>Futsal para categorias de Sub-8 a Sub-17. Ele vê a jogada, decide o lance e treina com a bola.</p><p><b>Começo grátis:</b> 3 jogadas por dia, sem cartão. O plano anual tem 7 dias de teste.</p><div class="row"><a class="btn main" href="#inicio">Começar grátis</a><a class="btn vaz" href="#pais">Área do responsável</a></div></div>
+  <div class="cena semq"><img src="img/mascote.webp" width="555" height="900" alt="Léo, o mascote: menino com a camisa 10, pé na bola e polegar para cima"></div>
+ </div></section>
+ <section class="gloss band"><div class="in"><h2>Jogue um lance agora</h2><div class="mapa"><svg id="demoq" role="img" aria-label="Jogada animada vista de cima"></svg><div id="demo"></div></div></div></section>
+ <section class="band"><div class="in"><h2>O que já está pronto</h2><div class="nums" id="numeros"></div>
+  <h2 class="sub">O que você acompanha</h2><p>Na área do responsável, você vê as aulas completas, os acertos por tipo de decisão e a evolução em cada posição.</p></div></section>
+ <section class="band tat"><div class="in"><h2>Planos</h2><div id="planos2"></div></div></section>
+ <section class="band tat"><div class="in estreito"><h2>Perguntas dos pais</h2>
+  <details><summary>Para qual idade é?</summary><p>Para as categorias Sub-8, Sub-9, Sub-11, Sub-13, Sub-15 e Sub-17. A dificuldade muda com a categoria. Quem ainda não sabe ler pode ouvir as aulas.</p></details>
+  <details><summary>Quanto tempo por dia?</summary><p>Uma rodada tem 5 lances e leva poucos minutos. Depois, a ideia é largar o celular e treinar com a bola.</p></details>
+  <details><summary>Como funciona o teste de 7 dias?</summary><p>Vale para o plano anual. A primeira cobrança só acontece depois dos 7 dias, e quem cancelar antes não paga.</p></details>
+  <details><summary>Como cancelo?</summary><p>Pela loja do celular, na parte de assinaturas. No Android: Google Play, sua foto, Pagamentos e assinaturas, Assinaturas. No iPhone: Ajustes, seu nome, Assinaturas.</p></details>
+  <details><summary>Tem anúncio?</summary><p>Não. E a criança não vê preço nem botão de compra na parte dela.</p></details>
+  <details><summary>Quais dados da criança vocês guardam?</summary><p>Não pedimos nome, foto, e-mail nem cadastro. Categoria, posição e progresso ficam guardados só no aparelho.</p></details>
+  <details><summary>Funciona sem internet?</summary><p>A versão instalada abre sem internet depois da primeira vez.</p></details>
+ </div></section>
 </main>
 <main id="tela" hidden>
  <div class="top"><div class="in"><a href="#aulas" id="volta">Aulas</a><h2 id="tit"></h2></div></div>
@@ -157,6 +217,8 @@ ol{padding-left:22px}li{margin:7px 0}
 <script src="aulas.js"></script>
 <script src="posicoes.js"></script>
 <script src="taticas.js"></script>
+<script src="categorias.js"></script>
+<script src="leo.js"></script>
 <script src="vozes.js"></script>
 <script src="app.js"></script>
 </body>

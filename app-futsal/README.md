@@ -5,6 +5,9 @@ App de ensino de futsal para crianças e iniciantes. Abra `index.html` no navega
 - `aulas.js`: 11 aulas gerais (textos, posições dos jogadores, perguntas e treinos)
 - `posicoes.js`: 5 aulas para cada posição (goleiro, fixo, ala direita, ala esquerda e pivô), pontos de referência e craques. A ala esquerda é gerada como espelho da direita
 - `app.js`: quadra animada, perguntas, estrelas e progresso
+- `categorias.js`: categorias de Sub-8 a Sub-17, dificuldade de cada aula, tipos de decisão e planos. `VENDA=false` deixa tudo liberado; a cobrança pela loja ainda não existe
+- `leo.js`: as 38 frases do Léo
+- `vozes.js` e `voz/`: marcação e áudios da voz gravada, feita com inteligência artificial
 - `index.html`: telas e visual
 - `sw.js` e `manifest.webmanifest`: instalar na tela inicial e abrir sem internet (só quando hospedado em https)
 - `videos/`: vídeos de divulgação prontos
@@ -26,6 +29,9 @@ App de ensino de futsal para crianças e iniciantes. Abra `index.html` no navega
 
 - Willian: [CBF, melhor goleiro de 2023](https://www.cbf.com.br/selecao-brasileira/noticias/detalhes/futsal/willian-e-eleito-melhor-goleiro-do-mundo-em-2023) e [Copa de 2024](https://abcdoabc.com.br/titulo-mostrou-que-o-futsal-do-brasil-esta-vivo-diz-heroi-da-copa-do-mundo/)
 - Rodrigo Capita: [FIFA](https://inside.fifa.com/en/news/rodrigo-hardy-i-would-give-my-life-to-win-this-world-cup) e [Wikipedia](https://en.wikipedia.org/wiki/Rodrigo_(futsal_player))
+- Guitta: [CBF](https://www.cbf.com.br/selecao-brasileira/noticias/detalhes/futsal/guita)
+- Ferrão: [FC Barcelona, melhor do mundo pela terceira vez](https://www.fcbarcelona.es/es/futbol-sala/primer-equipo/noticias/2453319/ferrao-mejor-jugador-del-mundo-por-tercer-ano-seguido)
+- Aposentadoria de Rodrigo Capita em 2026: [ABC do ABC](https://abcdoabc.com.br/rodrigo-capita-anuncia-aposentadoria-futsal/)
 - Falcão: [Wikipedia](https://en.wikipedia.org/wiki/Falc%C3%A3o_(futsal_player))
 - Ricardinho: [Observador](https://observador.pt/2018/12/31/ricardinho-eleito-pela-sexta-vez-quinta-consecutiva-o-melhor-jogador-do-mundo/) e [Record](https://www.record.pt/futebol/futsal/detalhe/ricardinho-anuncia-adeus-a-selecao)
 - Amandinha: [Wikipedia](https://en.wikipedia.org/wiki/Amandinha) e [Agência Brasil, Copa de 2025](https://agenciabrasil.ebc.com.br/esportes/noticia/2025-12/brasil-e-campeao-mundial-de-futsal-feminino)

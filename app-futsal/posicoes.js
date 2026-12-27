@@ -319,12 +319,13 @@ const POSICOES={
    [[12.6,38.9],"As traves","Olhe para elas quando o jogo parar. Assim você sabe onde está sem precisar virar na hora do chute."],
    [[10,34.4],"Linha da área","Até aqui você pode usar as mãos. Depois dela, só os pés."],
    [[10,30],"Marca de 10 metros","Daqui podem sair os tiros livres sem barreira, a partir da 6ª falta do time no mesmo tempo."]],
-  idolos:[{n:"Willian",q:"Goleiro do Brasil",f:"Eleito o melhor goleiro do mundo de 2023. Foi o herói do título do Brasil na Copa do Mundo de 2024.",o:"Escolha uma defesa dele e repare: ele estava parado ou já no caminho da bola antes do chute?",b:"Willian goleiro futsal defesas"}]},
+  idolos:[{n:"Willian",q:"Goleiro do Brasil",f:"Eleito o melhor goleiro do mundo de 2023. Foi o herói do título do Brasil na Copa do Mundo de 2024.",o:"Escolha uma defesa dele e repare: ele estava parado ou já no caminho da bola antes do chute?",b:"Willian goleiro futsal defesas"},
+   {n:"Guitta",q:"Goleiro do Brasil",f:"Eleito o melhor goleiro do mundo de 2021. Campeão da Copa do Mundo de 2012.",o:"Escolha uma defesa dele e repare: o que ele faz com a bola logo depois de defender?",b:"Guitta goleiro futsal defesas"}]},
  f:{n:"Fixo",r:"Protege atrás e arruma o time",de:"do fixo",a:[17,18,19,20,21],mais:[1,4,6,9],
   pontos:[[[10,32],"Frente da nossa área","Seu lugar na defesa. Proteja o meio antes de tudo."],
    [[10,22],"Perto do meio da quadra","Quando o time ataca, fique por aqui: você é a volta segura e a proteção."],
    [[10,8.4],"Entrada da área deles","Seu lugar de chute, quando um colega cobre o seu posto."]],
-  idolos:[{n:"Rodrigo Capita",q:"Fixo do Brasil",f:"Foi capitão da Seleção Brasileira e campeão da Copa do Mundo de 2012.",o:"Escolha um lance dele e repare: onde ele fica quando o time está atacando?",b:"Rodrigo Capita fixo futsal"}]},
+  idolos:[{n:"Rodrigo Capita",q:"Fixo do Brasil",f:"Foi capitão da Seleção Brasileira e campeão da Copa do Mundo de 2012. Jogou no Magnus de 2014 até se aposentar, em 2026.",o:"Escolha um lance dele e repare: onde ele fica quando o time está atacando?",b:"Rodrigo Capita fixo futsal"}]},
  d:{n:"Ala direita",r:"Ataca e defende pelo lado direito",de:"do ala direita",a:[22,23,24,25,26],mais:[1,3,5,6],pontos:PONTOS_ALA,
   idolos:[{n:"Falcão",q:"Ala do Brasil",f:"Duas vezes melhor jogador do mundo (2004 e 2008) e duas vezes campeão da Copa do Mundo (2008 e 2012).",o:"Escolha um drible dele e repare: onde está o marcador quando ele decide driblar?",b:"Falcão futsal melhores lances"},AMANDINHA]},
  e:{n:"Ala esquerda",r:"Ataca e defende pelo lado esquerdo",de:"do ala esquerda",a:[27,28,29,30,31],mais:[1,3,7,8],pontos:espelha(PONTOS_ALA),
@@ -334,5 +335,6 @@ const POSICOES={
    [[10,6],"Marca do pênalti","Daqui o giro já vira chute."],
    [[12.8,2.7],"Segunda trave","A trave mais longe da bola. Corra para cá quando ela vier do outro lado."],
    [[10,19],"Meio da quadra","Perdeu a bola? Volte até aqui e atrase a saída deles."]],
-  idolos:[{n:"Pito",q:"Pivô do Brasil",f:"Eleito o melhor jogador do mundo de 2023. Fez parte do time campeão da Copa do Mundo de 2024.",o:"Escolha um lance dele e repare: o que ele faz quando recebe de costas, gira ou devolve?",b:"Pito pivô futsal melhores lances"}]}
+  idolos:[{n:"Pito",q:"Pivô do Brasil",f:"Eleito o melhor jogador do mundo de 2023. Fez parte do time campeão da Copa do Mundo de 2024.",o:"Escolha um lance dele e repare: o que ele faz quando recebe de costas, gira ou devolve?",b:"Pito pivô futsal melhores lances"},
+   {n:"Ferrão",q:"Pivô do Brasil",f:"Três vezes eleito o melhor jogador do mundo (2019, 2020 e 2021).",o:"Escolha um gol dele e repare: onde está o marcador quando a bola chega?",b:"Ferrão pivô futsal gols"}]}
 };

@@ -9,6 +9,10 @@ const chao=`<rect x="-3" y="-4" width="26" height="48" fill="#1558c7"/><rect wid
 <path d="${area(0,1)}ZM${area(40,-1).slice(1)}Z" fill="#ff8a45"/>
 <g fill="none" stroke="#fff" stroke-width=".14"><rect width="20" height="40"/><path d="M0 20H20${area(0,1)}${area(40,-1)}"/><circle cx="10" cy="20" r="3"/></g>
 <g fill="#fff"><circle cx="10" cy="20" r=".16"/><circle cx="10" cy="6" r=".16"/><circle cx="10" cy="10" r=".16"/><circle cx="10" cy="34" r=".16"/><circle cx="10" cy="30" r=".16"/></g>${gol(0,1)}${gol(40,-1)}`;
+const quintal=a=>`<rect width="14" height="14" fill="#e9b872"/><path d="M0 3.5H14M0 7H14M0 10.5H14M4 0V3.5M10 3.5V7M5 7V10.5M9 10.5V14" stroke="#c98f45" stroke-width=".08"/>`
+ +(a.l?`<path d="M2 ${a.l}H12" stroke="#fff" stroke-width=".22"/>`:'')
+ +(a.parede?`<rect x="${a.parede[0]}" y="${a.parede[1]}" width="${a.parede[2]}" height="${a.parede[3]}" rx=".1" fill="#7a3b1d"/><text x="${a.parede[2]>1?7:3.4}" y="${a.parede[2]>1?.95:2.4}" text-anchor="middle" font-size=".8" font-weight="700" font-family="Rubik,sans-serif" fill="#14203a">Parede</text>`:'')
+ +(a.cone||[]).map(c=>`<g transform="translate(${c}) rotate(-12)"><rect x="-.28" y="-.62" width=".56" height="1.24" rx=".28" fill="#12a566" stroke="#0b5f3b" stroke-width=".08"/><path d="M-.24-.1L0-.4L.24-.1" fill="none" stroke="#fff" stroke-width=".12"/></g>`).join('');
 const boneco=(i,n)=>{const c=i==='g'?"#12a566":i==='r0'?"#8b95a8":nosso(i)?"#ff6a1f":"#fff";
  return `<g class="j" data-i="${i}"><ellipse cx=".18" cy=".28" rx="1.12" ry=".8" fill="#0006"/><g class="c"><path d="M-.45-.3L-.55-.95M.45-.3L.55-.95" stroke="${PELE[n%4]}" stroke-width=".34" stroke-linecap="round"/><ellipse rx="1.05" ry=".6" fill="${c}" stroke="#0b2a66" stroke-width=".1"/><circle r=".52" cy="-.06" fill="${PELE[n%4]}"/><path d="M-.52 0A.52 .52 0 0 0 .52 0A.6 .4 0 0 0-.52 0" fill="#24150e"/></g></g>`};
 const bolinha=`<g class="bola"><circle cx=".1" cy=".14" r=".42" fill="#0005"/><circle r=".4" fill="#ffe45c" stroke="#3a2c00" stroke-width=".09"/><path d="M0-.16L.16-.04L.1.14H-.1L-.16-.04Z" fill="#3a2c00"/></g>`;
@@ -19,11 +23,12 @@ const fixa=(v,s)=>chao+Object.keys(s.p).map((i,n)=>{const[x,y]=s.p[i];return`<g 
 
 class Quadra{
  constructor(svg){this.s=svg;this.n=0}
- monta(v,s,rot=true){this.para();this.s.setAttribute('viewBox',VB[v]);
-  this.s.innerHTML=chao+`<g class="z"></g><g class="l" fill="none" stroke-width=".2" stroke-linecap="round"></g>`+Object.keys(s.p).map((i,n)=>boneco(i,n)).join('')+bolinha+`<g class="n" font-size=".92" font-weight="700" text-anchor="middle" fill="#fff" stroke="#0d4099" stroke-width=".22" paint-order="stroke" font-family="Rubik,sans-serif"></g><g class="o"></g>`;
+ monta(v,s,rot=true,tr){this.para();this.s.setAttribute('viewBox',tr?'0 0 14 14':VB[v]);
+  const nomes=tr?{f:'Você',g:'Você',d:'Colega',e:'Colega'}:NOME;
+  this.s.innerHTML=(tr?quintal(tr):chao)+`<g class="z"></g><g class="l" fill="none" stroke-width=".2" stroke-linecap="round"></g>`+Object.keys(s.p).map((i,n)=>boneco(i,n)).join('')+bolinha+`<g class="n" font-size=".92" font-weight="700" text-anchor="middle" fill="#fff" stroke="#0d4099" stroke-width=".22" paint-order="stroke" font-family="Rubik,sans-serif"></g><g class="o"></g>`;
   this.e={};this.s.querySelectorAll('.j').forEach(g=>this.e[g.dataset.i]=g);
-  this.bola=this.s.querySelector('.bola');this.rot=rot;
-  if(rot)this.g('n').innerHTML=Object.keys(s.p).filter(i=>NOME[i]).map(i=>`<text data-i="${i}">${NOME[i]}</text>`).join('');
+  this.bola=this.s.querySelector('.bola');if(tr&&tr.sem)this.bola.style.display='none';this.rot=rot;
+  if(rot)this.g('n').innerHTML=Object.keys(s.p).filter(i=>nomes[i]).map(i=>`<text data-i="${i}">${nomes[i]}</text>`).join('');
   this.poe(s)}
  g(c){return this.s.querySelector('g.'+c)}
  poe(s,bola){this.st=s;const b=bola||onde(s);
@@ -47,12 +52,21 @@ class Quadra{
 }
 
 let sal={};try{sal=JSON.parse(localStorage.getItem('leojogo')||'{}')||{}}catch{}
-const grava=()=>{try{localStorage.setItem('leojogo',JSON.stringify(sal))}catch{}};
+let guarda=true;
+const grava=()=>{try{localStorage.setItem('leojogo',JSON.stringify(sal))}catch{guarda=false}};
+// Código para levar o progresso a outro aparelho: 3 bits por aula, com dígito de conferência.
+const conf=s=>[...s].reduce((a,c,i)=>(a+parseInt(c,36)*(i+3))%36,7).toString(36);
+const faz=()=>{const v=AULAS.reduce((a,_,i)=>a+((sal[i+1]?.t?4:0)+(sal[i+1]?.e||0))*8**i,0).toString(36);return(v+conf(v)).toUpperCase()};
+const le=t=>{const s=t.toLowerCase().replace(/[^a-z0-9]/g,'');if(s.length<2||s.length>10||conf(s.slice(0,-1))!==s.slice(-1))return null;
+ let v=parseInt(s.slice(0,-1),36);if(v>=8**AULAS.length)return null;return AULAS.map(()=>{const d=v%8;v=Math.floor(v/8);return{e:d&3,t:d>>2}})};
+const erros=[];const falhou=m=>{erros.push(String(m).slice(0,160));$('falha').hidden=false};
+addEventListener('error',e=>e.message&&falhou(e.message));addEventListener('unhandledrejection',e=>falhou(e.reason));
 const estrela=c=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.6 7.1.9-5.2 5 1.3 7.1L12 17.9l-6.3 3.5L7 14.3l-5.2-5 7.1-.9z" fill="${c?'#ff6a1f':'none'}" stroke="${c?'#ff6a1f':'#8792a8'}" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
 const tres=n=>[1,2,3].map(i=>estrela(i<=n)).join('');
 const q=new Quadra($('q')),hq=new Quadra($('heroq'));
 const rosto='<img src="img/rosto.webp" width="64" height="64" alt="">';
-let lento=false,vez=0,L,N;
+let lento=false;try{lento=localStorage.getItem('leojogo-lento')==='1'}catch{}
+let vez=0,L,N;
 const fases=n=>[...$('fases').children].forEach((l,i)=>{l.className=i===n?'on':'';i===n?l.setAttribute('aria-current','step'):l.removeAttribute('aria-current')});
 const quadros=A=>{const r=[estado(A.ini,A.b)];A.ver.slice(1).forEach(k=>r.push(junta(r[r.length-1],k)));return r};
 const fala=t=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';u.rate=.95;speechSynthesis.speak(u)};
@@ -60,13 +74,14 @@ const cala=()=>{if('speechSynthesis'in window)speechSynthesis.cancel()};
 const ouvir='speechSynthesis'in window?'<button id="ouve">Ouvir</button>':'';
 const ligaOuvir=t=>{if($('ouve'))$('ouve').onclick=()=>fala(t)};
 
-function ver(i,anima=true){cala();vez++;fases(0);const k=L.ver[i],qs=quadros(L);
+const LEG='Laranja é o seu time. Linha amarela: passe. Linha branca: corrida.';
+function ver(i,anima=true){cala();vez++;$('leg').textContent=LEG;fases(0);const k=L.ver[i],qs=quadros(L);
  $('corpo').innerHTML=`<div class="fala">${rosto}<p class="txt" aria-live="polite">${k.x}</p></div><div class="row"><button id="ant" ${i?'':'disabled'}>Voltar</button><button class="main" id="prox">${i<L.ver.length-1?'Próximo':'Minha vez'}</button></div><div class="row"><button id="rep">Repetir</button><button id="len" aria-pressed="${lento}">${lento?'Velocidade normal':'Câmera lenta'}</button>${ouvir}</div><p style="margin-top:14px;color:var(--soft);font-size:15px">Passo ${i+1} de ${L.ver.length}</p>`;
  const toca=()=>{q.monta(L.v,qs[Math.max(0,i-1)]);i?q.vai(k,lento?2800:1400):q.marca(k)};
  if(anima)toca();else{q.monta(L.v,qs[i]);q.marca(k)}
  $('ant').onclick=()=>{ver(i-1,false);$('prox').focus()};
  $('prox').onclick=()=>{i<L.ver.length-1?ver(i+1):decidir(0);($('prox')||$('corpo').querySelector('button')).focus({preventScroll:true})};
- $('rep').onclick=toca;$('len').onclick=e=>{lento=!lento;e.target.setAttribute('aria-pressed',lento);e.target.textContent=lento?'Velocidade normal':'Câmera lenta';toca()};ligaOuvir(k.x)}
+ $('rep').onclick=toca;$('len').onclick=e=>{lento=!lento;try{localStorage.setItem('leojogo-lento',lento?'1':'0')}catch{};e.target.setAttribute('aria-pressed',lento);e.target.textContent=lento?'Velocidade normal':'Câmera lenta';toca()};ligaOuvir(k.x)}
 
 let acertos=0,tentou=false;
 function decidir(n,denovo){cala();vez++;fases(1);const lance=n===0,P=lance?L.q:L.r;
@@ -92,16 +107,21 @@ function decidir(n,denovo){cala();vez++;fases(1);const lance=n===0,P=lance?L.q:L
   if(innerWidth<=760)$('acoes').scrollIntoView({block:'end',behavior:calmo.matches?'auto':'smooth'})};
  $('tela').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>escolhe(+b.dataset.o))}
 
+async function mostra(a){const eu=vez,esp=ms=>new Promise(r=>setTimeout(r,ms)),jog=a==='jogada',ks=jog?L.ver.slice(1):a.k;
+ $('leg').textContent=jog?'Reveja a jogada da aula.':'Assim é o treino. Siga os passos do texto.';
+ while(eu===vez){jog?q.monta(L.v,estado(L.ini,L.b)):q.monta('',estado(a.ini,a.b),true,a);await esp(700);
+  for(const k of ks){if(eu!==vez)return;if(!await q.vai({m:k.m,b:k.b},calmo.matches?0:(lento?1900:950)))return;await esp(calmo.matches?1600:250)}await esp(600)}}
 function treinar(){vez++;fases(2);const a=sal[N]||{},e=1+acertos;sal[N]={e:Math.max(e,a.e||0),t:a.t||0};grava();
  const T=L.tr;$('corpo').innerHTML=`<div class="fim"><div><h2>Aula completa!</h2><div class="big" role="img" aria-label="${e} de 3 estrelas">${tres(e)}</div><p>${e===3?'Você acertou tudo de primeira.':'Acerte as duas perguntas de primeira para ganhar 3 estrelas.'}</p></div><img src="img/mascote.webp" width="555" height="900" alt=""></div>
  <h2 style="margin-top:26px;font-size:24px">Agora com a bola: ${T.t}</h2><p style="margin-top:8px"><b>Você precisa de:</b> ${T.m}.</p><ol>${T.p.map(p=>`<li>${p}</li>`).join('')}</ol>
  <div class="row"><button id="fiz">${sal[N].t?'Treino feito':'Fiz o treino'}</button>${N<AULAS.length?`<a class="btn main" href="#aula-${N+1}">Próxima aula</a>`:'<a class="btn main" href="#aulas">Ver minhas estrelas</a>'}</div><div class="row"><button id="refaz">Refazer a aula</button></div>`;
  $('fiz').disabled=!!sal[N].t;$('fiz').onclick=ev=>{sal[N].t=1;grava();ev.target.textContent='Treino feito';ev.target.disabled=true};
- $('refaz').onclick=()=>ver(0);scrollTo(0,0)}
+ $('refaz').onclick=()=>ver(0);scrollTo(0,0);mostra(T.a)}
 
 function lista(){const ns=AULAS.map((_,i)=>i+1),feitas=ns.filter(n=>sal[n]?.e),est=ns.reduce((a,n)=>a+(sal[n]?.e||0),0),tr=ns.filter(n=>sal[n]?.t).length;
- $('placar').innerHTML=`<b>${est} de 30</b> estrelas, <b>${tr} de 10</b> treinos com bola`;
- const p=ns.find(n=>!sal[n]?.e)||1;$('cont').href='#aula-'+p;$('cont').textContent=feitas.length===10?'Rever a aula 1':feitas.length?`Continuar na aula ${p}`:'Começar a aula 1';
+ $('placar').innerHTML=`<b>${est} de ${3*AULAS.length}</b> estrelas, <b>${tr} de ${AULAS.length}</b> treinos com bola${guarda?'':'. Este navegador não deixa guardar o progresso: anote o seu código no fim da página.'}`;
+ $('cod').textContent=faz();
+ const p=ns.find(n=>!sal[n]?.e)||1;$('cont').href='#aula-'+p;$('cont').textContent=feitas.length===AULAS.length?'Rever a aula 1':feitas.length?`Continuar na aula ${p}`:'Começar a aula 1';
  $('lista').innerHTML=AULAS.map((A,i)=>{const e=sal[i+1]?.e||0,s=A.q.ini?estado(A.q.ini,A.q.b):quadros(A)[A.q.volta];
   return`<a href="#aula-${i+1}"><svg viewBox="${VB[A.v]}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${fixa(A.v,s)}</svg><div><b>${i+1}. ${A.t}</b><small>${A.s}</small><span class="stars" role="img" aria-label="${e} de 3 estrelas">${tres(e)}</span></div></a>`}).join('')}
 
@@ -114,6 +134,13 @@ function rota(){cala();vez++;q.para();const m=/^#aula-(\d+)$/.exec(location.hash
  const aula=n>=1&&n<=AULAS.length;$('home').hidden=aula;$('tela').hidden=!aula;
  if(aula){laco++;hq.para();N=n;L=AULAS[n-1];$('tit').textContent=`${n}. ${L.t}`;ver(0)}else{lista();vitrine()}
  scrollTo(0,0);if(!aula&&location.hash==='#aulas')$('placar').scrollIntoView()}
-let certeza=false;$('zera').onclick=e=>{if(!certeza){certeza=true;e.target.textContent='Toque de novo para apagar tudo';return}sal={};grava();certeza=false;e.target.textContent='Progresso apagado';lista()};
-addEventListener('hashchange',rota);rota();
+let certeza=false;$('zera').onclick=e=>{if(!certeza){certeza=true;e.target.textContent='Toque de novo para apagar tudo';setTimeout(()=>{if(certeza){certeza=false;e.target.textContent='Apagar o progresso'}},5000);return}sal={};grava();certeza=false;e.target.textContent='Progresso apagado';lista()};
+const copia=async(t,b,ok)=>{const v=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent=ok}catch{b.textContent='Não deu para copiar'}setTimeout(()=>b.textContent=v,2500)};
+$('copcod').onclick=e=>copia(faz(),e.target,'Código copiado');
+$('fcod').onsubmit=e=>{e.preventDefault();const r=le($('meucod').value),m=$('msgcod');if(!r){m.textContent='Esse código não confere. Olhe letra por letra e tente de novo.';return}
+ r.forEach((x,i)=>{const a=sal[i+1]||{};if(x.e||x.t||a.e)sal[i+1]={e:Math.max(x.e,a.e||0),t:x.t||a.t?1:0}});grava();lista();$('meucod').value='';m.textContent='Pronto! Suas estrelas estão aqui.'};
+$('copprob').onclick=e=>copia(`Problema no Lê o Lance\nO que aconteceu: \nAula: ${N||'início'}\nTela: ${innerWidth}x${innerHeight}\nNavegador: ${navigator.userAgent}\nErros: ${erros.join(' | ')||'nenhum registrado'}`,e.target,'Copiado. Cole na conversa');
+$('recar').onclick=()=>location.reload();
+if('serviceWorker'in navigator&&document.querySelector('link[rel=manifest]'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+grava();addEventListener('hashchange',rota);rota();
 }

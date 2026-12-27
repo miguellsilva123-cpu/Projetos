@@ -76,10 +76,17 @@ let lento=false;try{lento=localStorage.getItem('leojogo-lento')==='1'}catch{}
 let vez=0,L,N;
 const fases=n=>[...$('fases').children].forEach((l,i)=>{l.className=i===n?'on':'';i===n?l.setAttribute('aria-current','step'):l.removeAttribute('aria-current')});
 const quadros=A=>{const r=[estado(A.ini,A.b)];A.ver.slice(1).forEach(k=>r.push(junta(r[r.length-1],k)));return r};
-const fala=t=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';u.rate=.95;speechSynthesis.speak(u)};
-const cala=()=>{if('speechSynthesis'in window)speechSynthesis.cancel()};
-const ouvir='speechSynthesis'in window?'<button id="ouve">Ouvir</button>':'';
-const ligaOuvir=t=>{if($('ouve'))$('ouve').onclick=()=>fala(t)};
+// Voz gravada: um arquivo por aula (voz/N.mp3) e, em vozes.js, onde começa e termina cada fala.
+// Ordem das falas: passos, pergunta do lance, 3 respostas, segunda pergunta, resposta certa, "tente de novo".
+// Se o arquivo não carregar, quem lê é a voz do próprio celular.
+const som=new Audio();let trilhaVoz=null,fimVoz=0;
+const robo=t=>{if(!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';u.rate=.95;speechSynthesis.speak(u)};
+const carregaVoz=n=>{trilhaVoz=VOZES[n-1]?{n,url:fetch(`voz/${n}.mp3`).then(r=>{if(!r.ok)throw r.status;return r.blob()}).then(b=>URL.createObjectURL(b.slice(0,b.size,'audio/mpeg')))}:null;trilhaVoz?.url.then(u=>{if(trilhaVoz?.n===n){if(som.src.startsWith('blob:'))URL.revokeObjectURL(som.src);som.src=u}},()=>{})};
+const cala=()=>{clearTimeout(fimVoz);som.pause();if('speechSynthesis'in window)speechSynthesis.cancel()};
+const fala=async(t,i)=>{cala();const eu=vez,n=N,p=VOZES[n-1]?.[i];try{if(!p||trilhaVoz?.n!==n)throw 0;await trilhaVoz.url;if(eu!==vez)return;som.currentTime=p[0];await som.play();if(eu!==vez)return som.pause();
+  const olha=()=>{const f=p[1]-som.currentTime;if(som.paused)return;f<=.02?som.pause():fimVoz=setTimeout(olha,Math.max(15,f*1000))};clearTimeout(fimVoz);olha()}catch(e){if(eu===vez&&e?.name!=='AbortError')robo(t)}};
+const ouvir='<button id="ouve">Ouvir</button>';
+const ligaOuvir=(t,i)=>{if($('ouve'))$('ouve').onclick=()=>fala(t,i)};
 
 const LEG='Laranja é o seu time. Linha amarela: passe. Linha branca: corrida.';
 function ver(i,anima=true){cala();vez++;$('leg').textContent=LEG;fases(0);const k=L.ver[i],qs=quadros(L);
@@ -88,7 +95,7 @@ function ver(i,anima=true){cala();vez++;$('leg').textContent=LEG;fases(0);const 
  if(anima)toca();else{q.monta(L.v,qs[i]);q.marca(k)}
  $('ant').onclick=()=>{ver(i-1,false);$('prox').focus()};
  $('prox').onclick=()=>{i<L.ver.length-1?ver(i+1):decidir(0);($('prox')||$('corpo').querySelector('button')).focus({preventScroll:true})};
- $('rep').onclick=toca;$('len').onclick=e=>{lento=!lento;try{localStorage.setItem('leojogo-lento',lento?'1':'0')}catch{};e.target.setAttribute('aria-pressed',lento);e.target.textContent=lento?'Velocidade normal':'Câmera lenta';toca()};ligaOuvir(k.x)}
+ $('rep').onclick=toca;$('len').onclick=e=>{lento=!lento;try{localStorage.setItem('leojogo-lento',lento?'1':'0')}catch{};e.target.setAttribute('aria-pressed',lento);e.target.textContent=lento?'Velocidade normal':'Câmera lenta';toca()};ligaOuvir(k.x,i)}
 
 let acertos=0,tentou=false;
 function decidir(n,denovo){cala();vez++;fases(1);const lance=n===0,P=lance?L.q:L.r;
@@ -98,7 +105,7 @@ function decidir(n,denovo){cala();vez++;fases(1);const lance=n===0,P=lance?L.q:L
    return`<g class="pin" data-o="${i}"><circle cx="${x}" cy="${y}" r="1.7" fill="transparent"/><g transform="translate(${no?x+(x>18.2?-1.5:1.5):x} ${no?y-1.2:y})"><circle r=".95" fill="#ffc91f" stroke="#1b1c20" stroke-width=".12"/><text y=".4" text-anchor="middle" font-size="1.15" font-weight="800" font-family="Rubik,sans-serif" fill="#1b1c20">${'ABC'[i]}</text></g></g>`}).join('')}
  else{q.g('o').innerHTML=''}
  $('corpo').innerHTML=`<p class="txt" style="min-height:0;font-weight:700">${P.x}</p><div class="op">${P.o.map((o,i)=>`<button data-o="${i}"><i>${'ABC'[i]}</i><span>${o.t}</span></button>`).join('')}</div><div class="res" aria-live="polite"></div><div class="row" id="acoes">${ouvir}</div>`;
- ligaOuvir(P.x+' '+P.o.map((o,i)=>'ABC'[i]+': '+o.t).join('. '));
+ const V=L.ver.length;ligaOuvir(P.x+' '+P.o.map((o,i)=>'ABC'[i]+': '+o.t).join('. '),lance?V:V+4);
  let foi=false;const minha=vez;
  const escolhe=async i=>{if(foi)return;foi=true;cala();const o=P.o[i],bs=$('corpo').querySelectorAll('.op button');
   bs.forEach((b,j)=>{b.disabled=j!==i});bs[i].classList.add(o.ok?'certo':'errado');q.g('o').innerHTML='';
@@ -109,7 +116,7 @@ function decidir(n,denovo){cala();vez++;fases(1);const lance=n===0,P=lance?L.q:L
   const w=lance?o.w:(o.ok?P.w:'Pense no que você viu na aula e tente de novo.'),r=$('corpo').querySelector('.res');
   r.className='res '+(o.ok?'certo':'errado');r.innerHTML=`${rosto}<div><b>${o.ok?'Boa! Você leu o lance.':'Quase! Olha o que aconteceu.'}</b>${w}</div>`;
   if(!lance&&!o.ok)r.querySelector('b').textContent='Ainda não.';
-  $('acoes').innerHTML=`<button class="main" id="segue">${o.ok?(lance?'Próxima pergunta':'Ir para o treino'):'Tentar de novo'}</button>${ouvir}`;ligaOuvir(w);
+  $('acoes').innerHTML=`<button class="main" id="segue">${o.ok?(lance?'Próxima pergunta':'Ir para o treino'):'Tentar de novo'}</button>${ouvir}`;ligaOuvir(w,lance?V+1+i:o.ok?V+5:V+6);
   $('segue').onclick=()=>{o.ok?(lance?decidir(1):treinar()):decidir(n,true)};$('segue').focus({preventScroll:true});
   if(innerWidth<=760)$('acoes').scrollIntoView({block:'end',behavior:calmo.matches?'auto':'smooth'})};
  $('tela').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>escolhe(+b.dataset.o))}
@@ -154,7 +161,7 @@ async function vitrine(){const eu=++laco,A=AULAS[POSICOES[sal.pos].a[2]-1],esp=m
 
 function rota(){cala();vez++;q.para();const m=/^#aula-(\d+)$/.exec(location.hash),n=m&&+m[1];
  const aula=n>=1&&n<=AULAS.length,esc=!aula&&(!sal.pos||location.hash==='#posicao');$('home').hidden=aula||esc;$('tela').hidden=!aula;$('escolha').hidden=!esc;
- if(aula){laco++;hq.para();N=n;L=AULAS[n-1];q.eu=L.eu;const i=sal.pos?trilha().indexOf(n):-1;$('tit').textContent=(i<0?'':`${i+1}. `)+L.t;$('volta').href=TAT.includes(n)?'#taticas':'#aulas';$('volta').textContent=TAT.includes(n)?'Treinos':'Aulas';ver(0)}else{N=0;laco++;hq.para();if(esc)escolha();else{lista();vitrine()}}
+ if(aula){laco++;hq.para();N=n;carregaVoz(n);L=AULAS[n-1];q.eu=L.eu;const i=sal.pos?trilha().indexOf(n):-1;$('tit').textContent=(i<0?'':`${i+1}. `)+L.t;$('volta').href=TAT.includes(n)?'#taticas':'#aulas';$('volta').textContent=TAT.includes(n)?'Treinos':'Aulas';ver(0)}else{N=0;laco++;hq.para();if(esc)escolha();else{lista();vitrine()}}
  scrollTo(0,0);if(!aula&&!esc&&location.hash==='#aulas')$('placar').scrollIntoView();if(!aula&&!esc&&location.hash==='#taticas')$('taticas').scrollIntoView()}
 let certeza=false;$('zera').onclick=e=>{if(!certeza){certeza=true;e.target.textContent='Toque de novo para apagar tudo';setTimeout(()=>{if(certeza){certeza=false;e.target.textContent='Apagar o progresso'}},5000);return}sal={pos:sal.pos};grava();certeza=false;e.target.textContent='Progresso apagado';lista()};
 const copia=async(t,b,ok)=>{const v=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent=ok}catch{b.textContent='Não deu para copiar'}setTimeout(()=>b.textContent=v,2500)};

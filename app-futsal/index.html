@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lê o Jogo Futsal</title>
+<meta name="claude:search" content="App de ensino de futsal para crianças e iniciantes, em português. São 10 aulas curtas: a criança vê a jogada animada na quadra vista de cima, decide o que fazer no lance, entende o porquê e recebe um treino para fazer com a bola. Visual de quadra azul com jogadores laranja e brancos. Também: escolinha de futsal, tática animada, quiz de futsal.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#12151d);--ink:light-dark(#14203a,#f1f4fa);--soft:light-dark(#55607a,#b3bdd1);--line:light-dark(#d5dbe8,#333b4d);--card:light-dark(#fff,#1b202c);--blue:#1558c7;--deep:#0d4099;--orange:#ff6a1f;--go:#ffd23c;--ok:light-dark(#0b7a43,#55d592);--no:light-dark(#b3261e,#ff9a90)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px);font-weight:800}h2{font-size:clamp(25px,4vw,34px);font-weight:800}
+p{margin:0;max-width:65ch}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+button,.btn{font:700 17px/1.2 Rubik,system-ui,sans-serif;min-height:48px;padding:12px 20px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.main{background:var(--go);border-color:var(--go);color:#14203a}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.hero{background:var(--blue);color:#fff;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.hero p{margin:16px 0 22px;font-size:19px}
+.hero svg{width:100%;max-height:560px;margin-block:-20px -60px}
+.prog{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.list a{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center;color:inherit;text-decoration:none;background:var(--card);border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.list a:hover{border-color:var(--blue)}
+.list svg{width:104px;height:118px;background:var(--blue);display:block}
+.list div{padding:10px 12px 10px 0}.list b{display:block;font-size:18px;line-height:1.2}.list small{display:block;font-size:15px;color:var(--soft);margin-top:3px}
+.stars{display:flex;gap:3px;margin-top:7px}.stars svg{all:unset;width:19px;height:19px}
+.pais{background:var(--orange);color:#1d0d02}.pais .in{display:grid;grid-template-columns:1fr 1.5fr;gap:24px}
+.pais p+p{margin-top:12px}.pais button{margin-top:18px;background:transparent;border-color:#1d0d02;color:#1d0d02}
+.top{background:var(--deep);color:#fff;padding:10px max(5vw,16px)}.top .in{display:flex;gap:14px;align-items:center}
+.top a{color:#fff;min-height:44px;display:flex;align-items:center;font-weight:700;flex:none}.top h2{font-size:20px}
+.fases{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 18px;padding:0;list-style:none}
+.fases li{border-top:6px solid var(--line);padding-top:6px;font-weight:500;color:var(--soft);font-size:15px}
+.fases .on{border-color:var(--orange);color:var(--ink);font-weight:700}
+.aula{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:var(--bg)}
+.quadra{background:var(--blue);display:flex;flex-direction:column;align-items:center;padding:10px}
+.quadra svg{width:100%;height:min(74vh,680px)}
+.quadra p{color:#fff;font-size:14px;text-align:center}
+.lado{padding:clamp(18px,3vw,40px) max(16px,3vw) 40px;max-width:600px;width:100%}
+.txt{font-size:20px;line-height:1.42;min-height:5.6em}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.row .main{flex:1 1 150px}
+.op{display:grid;gap:10px;margin-top:16px}
+.op button{justify-content:flex-start;text-align:start;gap:12px;font-weight:500}
+.op i{font:800 17px Rubik,sans-serif;background:var(--go);color:#14203a;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none}
+.op .certo{border-color:var(--ok)}.op .errado{border-color:var(--no)}
+.res{margin-top:16px}.res b{display:block;font-size:21px}.certo b{color:var(--ok)}.errado b{color:var(--no)}
+ol{padding-left:22px}li{margin:7px 0}
+.pin,.toca{cursor:pointer}
+.big{display:flex;gap:6px;margin:14px 0}.big svg{width:48px;height:48px}
+@media(max-width:760px){.hero .in,.pais .in,.aula{grid-template-columns:1fr}.hero svg{max-height:330px}.quadra svg{height:52vh;min-height:300px}.txt{font-size:18px;min-height:0}.lado{padding-top:16px;max-width:none}}
+</style>
+</head>
+<body>
+<main id="home">
+ <section class="hero band"><div class="in">
+  <div><h1>Lê o Jogo Futsal</h1><p>Veja a jogada, decida o lance e treine com a bola. Cada aula leva uns 5 minutos.</p><a class="btn main" id="cont" href="#aula-1">Começar a aula 1</a></div>
+  <svg id="heroq" role="img" aria-label="Quadra vista de cima com um time girando a bola"></svg>
+ </div></section>
+ <section class="band"><div class="in">
+  <div class="prog"><h2>Suas 10 aulas</h2><p id="placar"></p></div>
+  <div class="list" id="lista"></div>
+ </div></section>
+ <section class="pais band"><div class="in"><h2>Para os pais</h2><div>
+  <p>O app ensina a criança a entender o jogo: onde ficar, para quem passar e como ajudar na defesa. Ele completa o treino da escolinha, não substitui o professor.</p>
+  <p>Não pedimos nome, foto nem cadastro. O progresso fica guardado só neste aparelho. Nos treinos com bola, escolha um lugar plano, livre e longe da rua.</p>
+  <p>As regras seguem o futsal oficial. Campeonatos de criança podem usar tempo, bola e quadra diferentes.</p>
+  <button id="zera">Apagar o progresso</button></div></div></section>
+</main>
+<main id="tela" hidden>
+ <div class="top"><div class="in"><a href="#aulas">Aulas</a><h2 id="tit"></h2></div></div>
+ <div class="aula">
+  <div class="quadra"><svg id="q" role="group" aria-label="Quadra vista de cima"></svg><p>Laranja é o seu time. Linha amarela: passe. Linha branca: corrida.</p></div>
+  <div class="lado"><ol class="fases" id="fases"><li>Ver</li><li>Decidir</li><li>Treinar</li></ol><div id="corpo"></div></div>
+ </div>
+</main>
+<script src="aulas.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+{
+const $=i=>document.getElementById(i), calmo=matchMedia('(prefers-reduced-motion:reduce)');
+const VB={full:"-1.2 -1.8 22.4 43.6",atk:"-1.2 -1.8 22.4 24.2",def:"-1.2 17.6 22.4 24.2"};
+const PELE=["#8d5a3b","#c98d62","#5f3a26","#e8b48c"], NOME={g:"Goleiro",f:"Fixo",e:"Ala",d:"Ala",p:"Pivô"};
+const nosso=i=>i[0]!=='r';
+const area=(y,s)=>`M2.5 ${y}A6 6 0 0 ${s>0?0:1} 8.5 ${y+6*s}H11.5A6 6 0 0 ${s>0?0:1} 17.5 ${y}`;
+const gol=(y,s)=>`<rect x="8.5" y="${s>0?y-1:y}" width="3" height="1" fill="#ffffff55" stroke="#fff" stroke-width=".18"/>`;
+const chao=`<rect x="-3" y="-4" width="26" height="48" fill="#1558c7"/><rect width="20" height="40" fill="#2470e6"/>
+<path d="${area(0,1)}ZM${area(40,-1).slice(1)}Z" fill="#ff8a45"/>
+<g fill="none" stroke="#fff" stroke-width=".14"><rect width="20" height="40"/><path d="M0 20H20${area(0,1)}${area(40,-1)}"/><circle cx="10" cy="20" r="3"/></g>
+<g fill="#fff"><circle cx="10" cy="20" r=".16"/><circle cx="10" cy="6" r=".16"/><circle cx="10" cy="10" r=".16"/><circle cx="10" cy="34" r=".16"/><circle cx="10" cy="30" r=".16"/></g>${gol(0,1)}${gol(40,-1)}`;
+const boneco=(i,n)=>{const c=i==='g'?"#12a566":i==='r0'?"#8b95a8":nosso(i)?"#ff6a1f":"#fff";
+ return `<g class="j" data-i="${i}"><ellipse cx=".18" cy=".28" rx="1.12" ry=".8" fill="#0006"/><g class="c"><path d="M-.45-.3L-.55-.95M.45-.3L.55-.95" stroke="${PELE[n%4]}" stroke-width=".34" stroke-linecap="round"/><ellipse rx="1.05" ry=".6" fill="${c}" stroke="#0b2a66" stroke-width=".1"/><circle r=".52" cy="-.06" fill="${PELE[n%4]}"/><path d="M-.52 0A.52 .52 0 0 0 .52 0A.6 .4 0 0 0-.52 0" fill="#24150e"/></g></g>`};
+const bolinha=`<g class="bola"><circle cx=".1" cy=".14" r=".42" fill="#0005"/><circle r=".4" fill="#ffe45c" stroke="#3a2c00" stroke-width=".09"/><path d="M0-.16L.16-.04L.1.14H-.1L-.16-.04Z" fill="#3a2c00"/></g>`;
+const estado=(ini,b)=>({p:{...ini},b});
+const junta=(s,k)=>({p:{...s.p,...k.m},b:k.b??s.b});
+const onde=(s,b=s.b)=>{if(Array.isArray(b))return b;const [x,y]=s.p[b]||[10,20],d=nosso(b)?-1:1;return[x+.45,y+d]};
+const fixa=(v,s)=>chao+Object.keys(s.p).map((i,n)=>{const[x,y]=s.p[i];return`<g transform="translate(${x} ${y})">${boneco(i,n)}</g>`}).join('')+`<g transform="translate(${onde(s)})">${bolinha}</g>`;
+
+class Quadra{
+ constructor(svg){this.s=svg;this.n=0}
+ monta(v,s,rot=true){this.para();this.s.setAttribute('viewBox',VB[v]);
+  this.s.innerHTML=chao+`<g class="z"></g><g class="l" fill="none" stroke-width=".2" stroke-linecap="round"></g>`+Object.keys(s.p).map((i,n)=>boneco(i,n)).join('')+bolinha+`<g class="n" font-size=".92" font-weight="700" text-anchor="middle" fill="#fff" stroke="#0d4099" stroke-width=".22" paint-order="stroke" font-family="Rubik,sans-serif"></g><g class="o"></g>`;
+  this.e={};this.s.querySelectorAll('.j').forEach(g=>this.e[g.dataset.i]=g);
+  this.bola=this.s.querySelector('.bola');this.rot=rot;
+  if(rot)this.g('n').innerHTML=Object.keys(s.p).filter(i=>NOME[i]).map(i=>`<text data-i="${i}">${NOME[i]}</text>`).join('');
+  this.poe(s)}
+ g(c){return this.s.querySelector('g.'+c)}
+ poe(s,bola){this.st=s;const b=bola||onde(s);
+  for(const i in s.p){const[x,y]=s.p[i];this.e[i].setAttribute('transform',`translate(${x} ${y})`);
+   const dx=b[0]-x,dy=b[1]-y,a=Math.hypot(dx,dy)<1.4?(nosso(i)?0:180):Math.atan2(dx,-dy)*180/Math.PI;this.e[i].querySelector('.c').setAttribute('transform',`rotate(${a})`)}
+  this.s.querySelectorAll('.n text').forEach(t=>{const[x,y]=s.p[t.dataset.i];t.setAttribute('x',Math.min(18.8,Math.max(1.2,x)));t.setAttribute('y',y+(t.dataset.i==='g'?1.9:2.05))});
+  this.bola.setAttribute('transform',`translate(${b})`)}
+ marca(k){const f=k&&k.foco&&this.st.p[k.foco];
+  this.g('z').innerHTML=(k&&k.z?`<circle cx="${k.z[0]}" cy="${k.z[1]}" r="${k.z[2]}" fill="#ffd23c55" stroke="#ffd23c" stroke-width=".16" stroke-dasharray=".5 .4"/>`:'')+(f?`<circle cx="${f[0]}" cy="${f[1]}" r="1.6" fill="none" stroke="#ffd23c" stroke-width=".28"/>`:'')}
+ linhas(a,s,b0,b1){let h='';for(const i in s.p){const p=a.p[i],q=s.p[i];if(p&&Math.hypot(p[0]-q[0],p[1]-q[1])>.8)h+=`<path d="M${p}L${q}" stroke="#fff" stroke-dasharray=".1 .5" opacity="${nosso(i)?1:.5}"/>`}
+  if(a.b!==s.b&&Math.hypot(b0[0]-b1[0],b0[1]-b1[1])>.8)h+=`<path d="M${b0}L${b1}" stroke="#ffd23c" stroke-width=".28"/>`;this.g('l').innerHTML=h}
+ para(){this.n++;cancelAnimationFrame(this.r)}
+ vai(k,ms=1300){this.para();const a=this.st,s=junta(a,k),eu=this.n,b0=onde(a),b1=onde(s),igual=a.b===s.b;
+  this.marca();this.linhas(a,s,b0,b1);
+  return new Promise(ok=>{const fim=()=>{this.poe(s);this.marca(k);ok(true)};
+   if(calmo.matches)return fim();let t0;
+   const q=t=>{if(eu!==this.n)return ok(false);t0??=t;const u=Math.min(1,(t-t0)/ms);if(u===1)return fim();
+    const w=u*u*(3-2*u),m={p:{},b:s.b};for(const i in s.p)m.p[i]=[0,1].map(c=>a.p[i][c]+(s.p[i][c]-a.p[i][c])*w);
+    this.poe(m,igual&&!Array.isArray(s.b)?onde(m):[0,1].map(c=>b0[c]+(b1[c]-b0[c])*w));this.r=requestAnimationFrame(q)};
+   this.r=requestAnimationFrame(q)})}
+}
+
+let sal={};try{sal=JSON.parse(localStorage.getItem('leojogo')||'{}')||{}}catch{}
+const grava=()=>{try{localStorage.setItem('leojogo',JSON.stringify(sal))}catch{}};
+const estrela=c=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.6 7.1.9-5.2 5 1.3 7.1L12 17.9l-6.3 3.5L7 14.3l-5.2-5 7.1-.9z" fill="${c?'#ff6a1f':'none'}" stroke="${c?'#ff6a1f':'#8792a8'}" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
+const tres=n=>[1,2,3].map(i=>estrela(i<=n)).join('');
+const q=new Quadra($('q')),hq=new Quadra($('heroq'));
+let lento=false,vez=0,L,N;
+const fases=n=>[...$('fases').children].forEach((l,i)=>{l.className=i===n?'on':'';i===n?l.setAttribute('aria-current','step'):l.removeAttribute('aria-current')});
+const quadros=A=>{const r=[estado(A.ini,A.b)];A.ver.slice(1).forEach(k=>r.push(junta(r[r.length-1],k)));return r};
+const fala=t=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';u.rate=.95;speechSynthesis.speak(u)};
+const cala=()=>{if('speechSynthesis'in window)speechSynthesis.cancel()};
+const ouvir='speechSynthesis'in window?'<button id="ouve">Ouvir</button>':'';
+const ligaOuvir=t=>{if($('ouve'))$('ouve').onclick=()=>fala(t)};
+
+function ver(i,anima=true){cala();vez++;fases(0);const k=L.ver[i],qs=quadros(L);
+ $('corpo').innerHTML=`<p class="txt" aria-live="polite">${k.x}</p><div class="row"><button id="ant" ${i?'':'disabled'}>Voltar</button><button class="main" id="prox">${i<L.ver.length-1?'Próximo':'Minha vez'}</button></div><div class="row"><button id="rep">Repetir</button><button id="len" aria-pressed="${lento}">${lento?'Velocidade normal':'Câmera lenta'}</button>${ouvir}</div><p style="margin-top:14px;color:var(--soft);font-size:15px">Passo ${i+1} de ${L.ver.length}</p>`;
+ const toca=()=>{q.monta(L.v,qs[Math.max(0,i-1)]);i?q.vai(k,lento?2800:1400):q.marca(k)};
+ if(anima)toca();else{q.monta(L.v,qs[i]);q.marca(k)}
+ $('ant').onclick=()=>{ver(i-1,false);$('prox').focus()};
+ $('prox').onclick=()=>{i<L.ver.length-1?ver(i+1):decidir(0);($('prox')||$('corpo').querySelector('button')).focus({preventScroll:true})};
+ $('rep').onclick=toca;$('len').onclick=e=>{lento=!lento;e.target.setAttribute('aria-pressed',lento);e.target.textContent=lento?'Velocidade normal':'Câmera lenta';toca()};ligaOuvir(k.x)}
+
+let acertos=0,tentou=false;
+function decidir(n,denovo){cala();vez++;fases(1);const lance=n===0,P=lance?L.q:L.r;
+ if(!denovo){tentou=false;if(lance)acertos=0}
+ if(lance){const s=P.ini?estado(P.ini,P.b):quadros(L)[P.volta];q.monta(L.v,s);q.marca(P);
+  q.g('o').innerHTML=P.o.map((o,i)=>{if(!o.a)return'';const no=typeof o.a==='string',[x,y]=no?s.p[o.a]:o.a;
+   return`<g class="pin" data-o="${i}"><circle cx="${x}" cy="${y}" r="1.7" fill="transparent"/><g transform="translate(${no?x+(x>18.2?-1.5:1.5):x} ${no?y-1.2:y})"><circle r=".95" fill="#ffd23c" stroke="#14203a" stroke-width=".12"/><text y=".4" text-anchor="middle" font-size="1.15" font-weight="800" font-family="Rubik,sans-serif" fill="#14203a">${'ABC'[i]}</text></g></g>`}).join('')}
+ else{q.g('o').innerHTML=''}
+ $('corpo').innerHTML=`<p class="txt" style="min-height:0;font-weight:700">${P.x}</p><div class="op">${P.o.map((o,i)=>`<button data-o="${i}"><i>${'ABC'[i]}</i><span>${o.t}</span></button>`).join('')}</div><div class="res" aria-live="polite"></div><div class="row" id="acoes">${ouvir}</div>`;
+ ligaOuvir(P.x+' '+P.o.map((o,i)=>'ABC'[i]+': '+o.t).join('. '));
+ let foi=false;const minha=vez;
+ const escolhe=async i=>{if(foi)return;foi=true;cala();const o=P.o[i],bs=$('corpo').querySelectorAll('.op button');
+  bs.forEach((b,j)=>{b.disabled=j!==i});bs[i].classList.add(o.ok?'certo':'errado');q.g('o').innerHTML='';
+  if(innerWidth<=760&&lance&&o.go)$('q').scrollIntoView({block:'start',behavior:calmo.matches?'auto':'smooth'});
+  if(o.ok&&!tentou)acertos++;if(!o.ok)tentou=true;
+  if(lance)for(const k of o.go||[])if(!await q.vai(k,lento?2600:1300))break;
+  if(minha!==vez)return;
+  const w=lance?o.w:(o.ok?P.w:'Pense no que você viu na aula e tente de novo.'),r=$('corpo').querySelector('.res');
+  r.className='res '+(o.ok?'certo':'errado');r.innerHTML=`<b>${o.ok?'Boa! Você leu o jogo.':'Quase! Olha o que aconteceu.'}</b>${w}`;
+  if(!lance&&!o.ok)r.querySelector('b').textContent='Ainda não.';
+  $('acoes').innerHTML=`<button class="main" id="segue">${o.ok?(lance?'Próxima pergunta':'Ir para o treino'):'Tentar de novo'}</button>${ouvir}`;ligaOuvir(w);
+  $('segue').onclick=()=>{o.ok?(lance?decidir(1):treinar()):decidir(n,true)};$('segue').focus({preventScroll:true});
+  if(innerWidth<=760)$('acoes').scrollIntoView({block:'end',behavior:calmo.matches?'auto':'smooth'})};
+ $('tela').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>escolhe(+b.dataset.o))}
+
+function treinar(){vez++;fases(2);const a=sal[N]||{},e=1+acertos;sal[N]={e:Math.max(e,a.e||0),t:a.t||0};grava();
+ const T=L.tr;$('corpo').innerHTML=`<h2>Aula completa!</h2><div class="big" role="img" aria-label="${e} de 3 estrelas">${tres(e)}</div><p>${e===3?'Você acertou tudo de primeira.':'Acerte as duas perguntas de primeira para ganhar 3 estrelas.'}</p>
+ <h2 style="margin-top:26px;font-size:24px">Agora com a bola: ${T.t}</h2><p style="margin-top:8px"><b>Você precisa de:</b> ${T.m}.</p><ol>${T.p.map(p=>`<li>${p}</li>`).join('')}</ol>
+ <div class="row"><button id="fiz">${sal[N].t?'Treino feito':'Fiz o treino'}</button>${N<AULAS.length?`<a class="btn main" href="#aula-${N+1}">Próxima aula</a>`:'<a class="btn main" href="#aulas">Ver minhas estrelas</a>'}</div><div class="row"><button id="refaz">Refazer a aula</button></div>`;
+ $('fiz').disabled=!!sal[N].t;$('fiz').onclick=ev=>{sal[N].t=1;grava();ev.target.textContent='Treino feito';ev.target.disabled=true};
+ $('refaz').onclick=()=>ver(0);scrollTo(0,0)}
+
+function lista(){const ns=AULAS.map((_,i)=>i+1),feitas=ns.filter(n=>sal[n]?.e),est=ns.reduce((a,n)=>a+(sal[n]?.e||0),0),tr=ns.filter(n=>sal[n]?.t).length;
+ $('placar').innerHTML=`<b>${est} de 30</b> estrelas, <b>${tr} de 10</b> treinos com bola`;
+ const p=ns.find(n=>!sal[n]?.e)||1;$('cont').href='#aula-'+p;$('cont').textContent=feitas.length===10?'Rever a aula 1':feitas.length?`Continuar na aula ${p}`:'Começar a aula 1';
+ $('lista').innerHTML=AULAS.map((A,i)=>{const e=sal[i+1]?.e||0,s=A.q.ini?estado(A.q.ini,A.q.b):quadros(A)[A.q.volta];
+  return`<a href="#aula-${i+1}"><svg viewBox="${VB[A.v]}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${fixa(A.v,s)}</svg><div><b>${i+1}. ${A.t}</b><small>${A.s}</small><span class="stars" role="img" aria-label="${e} de 3 estrelas">${tres(e)}</span></div></a>`}).join('')}
+
+let laco=0;
+async function vitrine(){const eu=++laco,A=AULAS[7],esp=ms=>new Promise(r=>setTimeout(r,ms));
+ hq.monta('atk',estado(A.ini,A.b),false);if(calmo.matches){hq.poe(quadros(A)[3]);return}
+ while(eu===laco){hq.monta('atk',estado(A.ini,A.b),false);await esp(700);for(const k of A.ver.slice(1)){if(eu!==laco)return;await hq.vai({m:k.m,b:k.b},1500);await esp(450)}await esp(900)}}
+
+function rota(){cala();vez++;q.para();const m=/^#aula-(\d+)$/.exec(location.hash),n=m&&+m[1];
+ const aula=n>=1&&n<=AULAS.length;$('home').hidden=aula;$('tela').hidden=!aula;
+ if(aula){laco++;hq.para();N=n;L=AULAS[n-1];$('tit').textContent=`${n}. ${L.t}`;ver(0)}else{lista();vitrine()}
+ scrollTo(0,0);if(!aula&&location.hash==='#aulas')$('placar').scrollIntoView()}
+let certeza=false;$('zera').onclick=e=>{if(!certeza){certeza=true;e.target.textContent='Toque de novo para apagar tudo';return}sal={};grava();certeza=false;e.target.textContent='Progresso apagado';lista()};
+addEventListener('hashchange',rota);rota();
+}

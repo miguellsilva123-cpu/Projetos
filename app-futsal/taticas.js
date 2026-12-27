@@ -267,7 +267,7 @@ AULAS.push(
  {x:"Agora! O passe vai para o lado que ele deixou.",b:"e"},
  {x:"O outro ala corre para a segunda trave.",m:{d:[13,3.2],r2:[7,4.4],e:[4.2,8],r0:[8.8,1]},b:"e",foco:"d"},
  {x:"Passe para ele…",b:"d"},
- {x:"E gol!",b:[11,-.7]}],
+ {x:"A bola entrou. Foi gol do nosso time!",b:[11,-.7]}],
  q:{x:"Três contra dois, e o fixo está com a bola no meio. Para onde ela vai? Toque no jogador ou no lugar.",ini:{f:[10,13],e:[3.6,9.6],d:[16.4,9.6],r0:[10,1],r1:[6.2,10],r2:[10.4,8.4]},b:"f",o:[
   {t:"Para o ala direita",a:"d",ok:1,w:"Os dois marcadores estavam do outro lado. Ele recebeu livre.",go:[{b:"d"},{m:{d:[14.6,6]},b:"d"},{b:[11,-.7]}]},
   {t:"Para o ala esquerda",a:"e",w:"Tinha um marcador nesse caminho.",go:[{b:"r1"}]},
@@ -284,7 +284,7 @@ AULAS.push(
  {x:"…e vira para o outro lado antes de a marcação chegar.",b:"d"},
  {x:"Bola no fundo. Olha a segunda trave!",m:{r2:[13,11.4],r4:[13.8,7.2],r3:[9,5.8],e:[6.6,3],r0:[11.6,1.2]},b:"p",foco:"e"},
  {x:"Passe para o ala…",b:"e"},
- {x:"Gol!",b:[9,-.7]}],
+ {x:"A bola entrou. Foi gol, com todo mundo no ataque!",b:[9,-.7]}],
  q:{x:"A marcação foi toda para a esquerda. Para quem o goleiro passa? Toque no jogador.",ini:{g:[10,17.6],f:[3.4,13],d:[16.6,13],e:[4.4,5],p:[15.6,5],r0:[10,1],r1:[5.6,12.8],r2:[9.4,11],r3:[6.2,6],r4:[12,5.6]},b:"g",o:[
   {t:"O fixo, na esquerda",a:"f",w:"A marcação já esperava esse passe.",go:[{b:"r1"}]},
   {t:"O ala, lá na frente",a:"e",w:"Passe longo no meio da marcação. E o nosso gol estava vazio!",go:[{b:"r3"}]},

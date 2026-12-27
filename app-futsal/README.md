@@ -11,6 +11,17 @@ App de ensino de futsal para crianças e iniciantes. Abra `index.html` no navega
 - `img/`: mascote, rosto e ícone do app
 - `divulgacao.md`: roteiros de vídeo para os pais
 
+## Fontes dos treinos táticos (`taticas.js`)
+
+- [FIFA, Manual de Treinamento do Futsal](https://fifatrainingcentre.com/media/native/community-area-document/resources/futsal/FIFA_GFD_Futsal_Coaching_Manual_PT.pdf), capítulo 12: laterais e escanteios, ataque e defesa
+- [Conmebol, Manual de Futsal](https://cdn.conmebol.com/wp-content/uploads/2024/02/Manual-Futsal-Port-Web.pdf): jogadas de lateral e escanteio
+- [Futline, 2-2](https://futline.com.br/movimentacao-do-sistema-tatico-2x2-no-futsal/) e [3-1](https://futline.com.br/movimentacao-do-sistema-tatico-3x1-no-futsal/): rodízio quadrado, redondo e formação 3-1
+- [Futsal University, 4-0](https://futsal.tech/en/positional-attack/4-0) e [formações](https://futsal.tech/en/positional-attack/formation): quatro corredores, redondo e oito
+- Dicésar: [descrição do treinador André Caro](https://www.tiktok.com/@andrecarofutsal/video/7675298917654727956) (sair pelas costas do marcador do colega para o meio, do 2-2 para o 3-1). Os detalhes da animação são uma versão simples e precisam de revisão de um professor
+- Aulas 49 a 57 (posicionamento e situações de jogo): manual da FIFA, capítulo 11 (contra-ataque, goleiro-linha, blocos de marcação) e manual da Conmebol (cobertura, linha da bola, temporização, losango, triângulo com um a menos)
+- Vídeos do YouTube: só título e descrição foram vistos; nenhum conteúdo veio deles
+- Arca: nenhuma fonte encontrada; não está no app
+
 ## Fontes sobre os craques
 
 - Willian: [CBF, melhor goleiro de 2023](https://www.cbf.com.br/selecao-brasileira/noticias/detalhes/futsal/willian-e-eleito-melhor-goleiro-do-mundo-em-2023) e [Copa de 2024](https://abcdoabc.com.br/titulo-mostrou-que-o-futsal-do-brasil-esta-vivo-diz-heroi-da-copa-do-mundo/)

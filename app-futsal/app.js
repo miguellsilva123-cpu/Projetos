@@ -59,10 +59,11 @@ const trilha=()=>[...POSICOES[sal.pos].a,...POSICOES[sal.pos].mais];
 // Código para levar o progresso a outro aparelho: posição, 3 bits por aula dela e dígito de conferência.
 const conf=s=>[...s].reduce((a,c,i)=>(a+parseInt(c,36)*(i+3))%36,7).toString(36);
 const PO='gfdep';
-const faz=()=>{const v=(PO.indexOf(sal.pos)+1)+trilha().reduce((a,n,i)=>a+((sal[n]?.t?4:0)+(sal[n]?.e||0))*8**i,0).toString(36);return(v+conf(v)).toUpperCase()};
-const le=t=>{const s=t.toLowerCase().replace(/[^a-z0-9]/g,'');if(s.length<3||s.length>10||conf(s.slice(0,-1))!==s.slice(-1))return null;
- const pos=PO[s[0]-1];if(!pos)return null;const T=[...POSICOES[pos].a,...POSICOES[pos].mais];
- let v=parseInt(s.slice(1,-1),36);if(v>=8**T.length)return null;return{pos,r:T.map(n=>{const d=v%8;v=Math.floor(v/8);return{n,e:d&3,t:d>>2}})}};
+// Aulas da posição primeiro, treinos táticos depois: quem ainda não fez tática tem um código curto.
+const faz=()=>{const v=(PO.indexOf(sal.pos)+1)+[...trilha(),...TAT].reduce((a,n,i)=>a+BigInt((sal[n]?.t?4:0)+(sal[n]?.e||0))*8n**BigInt(i),0n).toString(36);return(v+conf(v)).toUpperCase()};
+const le=t=>{const s=t.toLowerCase().replace(/[^a-z0-9]/g,'');if(s.length<3||s.length>24||conf(s.slice(0,-1))!==s.slice(-1))return null;
+ const pos=PO[s[0]-1];if(!pos)return null;const T=[...POSICOES[pos].a,...POSICOES[pos].mais,...TAT];
+ let v=[...s.slice(1,-1)].reduce((a,c)=>a*36n+BigInt(parseInt(c,36)),0n);if(v>=8n**BigInt(T.length))return null;return{pos,r:T.map(n=>{const d=Number(v%8n);v/=8n;return{n,e:d&3,t:d>>2}})}};
 const erros=[];const falhou=m=>{erros.push(String(m).slice(0,160));$('falha').hidden=false};
 addEventListener('error',e=>e.message&&falhou(e.message));addEventListener('unhandledrejection',e=>falhou(e.reason));
 const estrela=c=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.6 7.1.9-5.2 5 1.3 7.1L12 17.9l-6.3 3.5L7 14.3l-5.2-5 7.1-.9z" fill="${c?'#ff6a1f':'none'}" stroke="${c?'#ff6a1f':'#8792a8'}" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
@@ -115,7 +116,7 @@ async function mostra(a){const eu=vez,esp=ms=>new Promise(r=>setTimeout(r,ms)),j
  $('leg').textContent=jog?'Reveja a jogada da aula.':'Assim é o treino. Siga os passos do texto.';
  while(eu===vez){jog?q.monta(L.v,estado(L.ini,L.b)):q.monta('',estado(a.ini,a.b),true,a);await esp(700);
   for(const k of ks){if(eu!==vez)return;if(!await q.vai({m:k.m,b:k.b},calmo.matches?0:(lento?1900:950)))return;await esp(calmo.matches?1600:250)}await esp(600)}}
-const prox=()=>{if(!sal.pos)return'<a class="btn main" href="#posicao">Escolher a minha posição</a>';const T=trilha(),i=T.indexOf(N);return i>=0&&i<T.length-1?`<a class="btn main" href="#aula-${T[i+1]}">Próxima aula</a>`:'<a class="btn main" href="#aulas">Ver minhas estrelas</a>'};
+const prox=()=>{if(!sal.pos)return'<a class="btn main" href="#posicao">Escolher a minha posição</a>';const tat=TAT.includes(N),T=tat?TAT:trilha(),i=T.indexOf(N);return i>=0&&i<T.length-1?`<a class="btn main" href="#aula-${T[i+1]}">${tat?'Próximo treino':'Próxima aula'}</a>`:`<a class="btn main" href="${tat?'#taticas':'#aulas'}">Ver minhas estrelas</a>`};
 function treinar(){vez++;fases(2);const a=sal[N]||{},e=1+acertos;sal[N]={e:Math.max(e,a.e||0),t:a.t||0};grava();
  const T=L.tr;$('corpo').innerHTML=`<div class="fim"><div><h2>Aula completa!</h2><div class="big" role="img" aria-label="${e} de 3 estrelas">${tres(e)}</div><p>${e===3?'Você acertou tudo de primeira.':'Acerte as duas perguntas de primeira para ganhar 3 estrelas.'}</p></div><img src="img/mascote.webp" width="555" height="900" alt=""></div>
  <h2 style="margin-top:26px;font-size:24px">Agora com a bola: ${T.t}</h2><p style="margin-top:8px"><b>Você precisa de:</b> ${T.m}.</p><ol>${T.p.map(p=>`<li>${p}</li>`).join('')}</ol>
@@ -124,7 +125,7 @@ function treinar(){vez++;fases(2);const a=sal[N]||{},e=1+acertos;sal[N]={e:Math.
  $('refaz').onclick=()=>ver(0);scrollTo(0,0);mostra(T.a)}
 
 function cartao(n,i){const A=AULAS[n-1],e=sal[n]?.e||0,s=A.q.ini?estado(A.q.ini,A.q.b):quadros(A)[A.q.volta];
- return`<a href="#aula-${n}"><svg viewBox="${VB[A.v]}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${fixa(A.v,s)}</svg><div><b>${i+1}. ${A.t}</b><small>${A.s}</small><span class="stars" role="img" aria-label="${e} de 3 estrelas">${tres(e)}</span></div></a>`}
+ return`<a href="#aula-${n}"><svg viewBox="${VB[A.v]}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${fixa(A.v,s)}</svg><div><b>${i===undefined?'':i+1+'. '}${A.t}</b><small>${A.s}</small><span class="stars" role="img" aria-label="${e} de 3 estrelas">${tres(e)}</span></div></a>`}
 function lista(){const P=POSICOES[sal.pos],T=trilha(),feitas=T.filter(n=>sal[n]?.e),est=T.reduce((a,n)=>a+(sal[n]?.e||0),0),tr=T.filter(n=>sal[n]?.t).length;
  $('eusou').textContent=P.n;$('heroq').parentNode.classList.toggle('inv',sal.pos==='e');$('resumo').textContent=`${P.r}. Suas aulas são só dessa posição: veja a jogada, decida o lance e treine com a bola.`;
  $('tlista').textContent=`As 5 aulas ${P.de}`;
@@ -132,6 +133,8 @@ function lista(){const P=POSICOES[sal.pos],T=trilha(),feitas=T.filter(n=>sal[n]?
  $('cod').textContent=faz();$('codpos').textContent=P.n;
  const p=T.find(n=>!sal[n]?.e)||T[0];$('cont').href='#aula-'+p;$('cont').textContent=feitas.length===T.length?'Rever a aula 1':feitas.length?`Continuar na aula ${T.indexOf(p)+1}`:'Começar a aula 1';
  $('lista').innerHTML=P.a.map(cartao).join('');$('lista2').innerHTML=P.mais.map((n,i)=>cartao(n,i+P.a.length)).join('');
+ const et=TAT.reduce((a,n)=>a+(sal[n]?.e||0),0);$('placar2').innerHTML=`<b>${et} de ${3*TAT.length}</b> estrelas`;
+ $('ltat').innerHTML=TATICAS.map(g=>`<h3>${g.n}</h3><div class="list">${g.a.map(n=>cartao(n)).join('')}</div>`).join('');
  $('mapa').innerHTML=chao+P.pontos.map(([[x,y]],i)=>`<g transform="translate(${x} ${y})"><circle r="1.25" fill="#ffd23c" stroke="#14203a" stroke-width=".14"/><text y=".55" text-anchor="middle" font-size="1.6" font-weight="800" font-family="Rubik,sans-serif" fill="#14203a">${i+1}</text></g>`).join('');
  $('pontos').innerHTML=P.pontos.map(([,t,x])=>`<li><b>${t}</b>${x}</li>`).join('');
  $('idolos').innerHTML=P.idolos.map(o=>`<article><h3>${o.n}</h3><p><b>${o.q}</b></p><p>${o.f}</p><p>${o.o}</p><p class="busca">Procure com um adulto: “${o.b}”</p></article>`).join('')}
@@ -149,8 +152,8 @@ async function vitrine(){const eu=++laco,A=AULAS[POSICOES[sal.pos].a[2]-1],esp=m
 
 function rota(){cala();vez++;q.para();const m=/^#aula-(\d+)$/.exec(location.hash),n=m&&+m[1];
  const aula=n>=1&&n<=AULAS.length,esc=!aula&&(!sal.pos||location.hash==='#posicao');$('home').hidden=aula||esc;$('tela').hidden=!aula;$('escolha').hidden=!esc;
- if(aula){laco++;hq.para();N=n;L=AULAS[n-1];q.eu=L.eu;const i=sal.pos?trilha().indexOf(n):-1;$('tit').textContent=(i<0?'':`${i+1}. `)+L.t;ver(0)}else{N=0;laco++;hq.para();if(esc)escolha();else{lista();vitrine()}}
- scrollTo(0,0);if(!aula&&!esc&&location.hash==='#aulas')$('placar').scrollIntoView()}
+ if(aula){laco++;hq.para();N=n;L=AULAS[n-1];q.eu=L.eu;const i=sal.pos?trilha().indexOf(n):-1;$('tit').textContent=(i<0?'':`${i+1}. `)+L.t;$('volta').href=TAT.includes(n)?'#taticas':'#aulas';$('volta').textContent=TAT.includes(n)?'Treinos':'Aulas';ver(0)}else{N=0;laco++;hq.para();if(esc)escolha();else{lista();vitrine()}}
+ scrollTo(0,0);if(!aula&&!esc&&location.hash==='#aulas')$('placar').scrollIntoView();if(!aula&&!esc&&location.hash==='#taticas')$('taticas').scrollIntoView()}
 let certeza=false;$('zera').onclick=e=>{if(!certeza){certeza=true;e.target.textContent='Toque de novo para apagar tudo';setTimeout(()=>{if(certeza){certeza=false;e.target.textContent='Apagar o progresso'}},5000);return}sal={pos:sal.pos};grava();certeza=false;e.target.textContent='Progresso apagado';lista()};
 const copia=async(t,b,ok)=>{const v=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent=ok}catch{b.textContent='Não deu para copiar'}setTimeout(()=>b.textContent=v,2500)};
 $('copcod').onclick=e=>copia(faz(),e.target,'Código copiado');

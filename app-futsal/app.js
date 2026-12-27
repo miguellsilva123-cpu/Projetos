@@ -5,16 +5,16 @@ const PELE=["#8d5a3b","#c98d62","#5f3a26","#e8b48c"], NOME={g:"Goleiro",f:"Fixo"
 const nosso=i=>i[0]!=='r';
 const area=(y,s)=>`M2.5 ${y}A6 6 0 0 ${s>0?0:1} 8.5 ${y+6*s}H11.5A6 6 0 0 ${s>0?0:1} 17.5 ${y}`;
 const gol=(y,s)=>`<rect x="8.5" y="${s>0?y-1:y}" width="3" height="1" fill="#ffffff55" stroke="#fff" stroke-width=".18"/>`;
-const chao=`<rect x="-3" y="-4" width="26" height="48" fill="#1558c7"/><rect width="20" height="40" fill="#2470e6"/>
+const chao=`<rect class="fora" x="-3" y="-4" width="26" height="48"/><rect width="20" height="40" fill="#33363d"/>
 <path d="${area(0,1)}ZM${area(40,-1).slice(1)}Z" fill="#ff8a45"/>
 <g fill="none" stroke="#fff" stroke-width=".14"><rect width="20" height="40"/><path d="M0 20H20${area(0,1)}${area(40,-1)}"/><circle cx="10" cy="20" r="3"/></g>
 <g fill="#fff"><circle cx="10" cy="20" r=".16"/><circle cx="10" cy="6" r=".16"/><circle cx="10" cy="10" r=".16"/><circle cx="10" cy="34" r=".16"/><circle cx="10" cy="30" r=".16"/></g>${gol(0,1)}${gol(40,-1)}`;
 const quintal=a=>`<rect width="14" height="14" fill="#e9b872"/><path d="M0 3.5H14M0 7H14M0 10.5H14M4 0V3.5M10 3.5V7M5 7V10.5M9 10.5V14" stroke="#c98f45" stroke-width=".08"/>`
  +(a.l?`<path d="M2 ${a.l}H12" stroke="#fff" stroke-width=".22"/>`:'')
- +(a.parede?`<rect x="${a.parede[0]}" y="${a.parede[1]}" width="${a.parede[2]}" height="${a.parede[3]}" rx=".1" fill="#7a3b1d"/><text x="${a.parede[2]>1?7:3.4}" y="${a.parede[2]>1?.95:2.4}" text-anchor="middle" font-size=".8" font-weight="700" font-family="Rubik,sans-serif" fill="#14203a">Parede</text>`:'')
+ +(a.parede?`<rect x="${a.parede[0]}" y="${a.parede[1]}" width="${a.parede[2]}" height="${a.parede[3]}" rx=".1" fill="#7a3b1d"/><text x="${a.parede[2]>1?7:3.4}" y="${a.parede[2]>1?.95:2.4}" text-anchor="middle" font-size=".8" font-weight="700" font-family="Rubik,sans-serif" fill="#1b1c20">Parede</text>`:'')
  +(a.cone||[]).map(c=>`<g transform="translate(${c}) rotate(-12)"><rect x="-.28" y="-.62" width=".56" height="1.24" rx=".28" fill="#12a566" stroke="#0b5f3b" stroke-width=".08"/><path d="M-.24-.1L0-.4L.24-.1" fill="none" stroke="#fff" stroke-width=".12"/></g>`).join('');
 const boneco=(i,n)=>{const c=i==='g'?"#12a566":i==='r0'?"#8b95a8":nosso(i)?"#ff6a1f":"#fff";
- return `<g class="j" data-i="${i}"><ellipse cx=".18" cy=".28" rx="1.12" ry=".8" fill="#0006"/><g class="c"><path d="M-.45-.3L-.55-.95M.45-.3L.55-.95" stroke="${PELE[n%4]}" stroke-width=".34" stroke-linecap="round"/><ellipse rx="1.05" ry=".6" fill="${c}" stroke="#0b2a66" stroke-width=".1"/><circle r=".52" cy="-.06" fill="${PELE[n%4]}"/><path d="M-.52 0A.52 .52 0 0 0 .52 0A.6 .4 0 0 0-.52 0" fill="#24150e"/></g></g>`};
+ return `<g class="j" data-i="${i}"><ellipse cx=".18" cy=".28" rx="1.12" ry=".8" fill="#0006"/><g class="c"><path d="M-.45-.3L-.55-.95M.45-.3L.55-.95" stroke="${PELE[n%4]}" stroke-width=".34" stroke-linecap="round"/><ellipse rx="1.05" ry=".6" fill="${c}" stroke="#15161a" stroke-width=".1"/><circle r=".52" cy="-.06" fill="${PELE[n%4]}"/><path d="M-.52 0A.52 .52 0 0 0 .52 0A.6 .4 0 0 0-.52 0" fill="#24150e"/></g></g>`};
 const bolinha=`<g class="bola"><circle cx=".1" cy=".14" r=".42" fill="#0005"/><circle r=".4" fill="#ffe45c" stroke="#3a2c00" stroke-width=".09"/><path d="M0-.16L.16-.04L.1.14H-.1L-.16-.04Z" fill="#3a2c00"/></g>`;
 const estado=(ini,b)=>({p:{...ini},b});
 const junta=(s,k)=>({p:{...s.p,...k.m},b:k.b??s.b});
@@ -25,7 +25,7 @@ class Quadra{
  constructor(svg){this.s=svg;this.n=0}
  monta(v,s,rot=true,tr){this.para();this.s.setAttribute('viewBox',tr?'0 0 14 14':VB[v]);
   const nomes=tr?{f:'Você',g:'Você',d:'Colega',e:'Colega'}:{...NOME,...(this.eu?{[this.eu]:'Você'}:{})};
-  this.s.innerHTML=(tr?quintal(tr):chao)+`<g class="z"></g><g class="l" fill="none" stroke-width=".2" stroke-linecap="round"></g>`+Object.keys(s.p).map((i,n)=>boneco(i,n)).join('')+bolinha+`<g class="n" font-size=".92" font-weight="700" text-anchor="middle" fill="#fff" stroke="#0d4099" stroke-width=".22" paint-order="stroke" font-family="Rubik,sans-serif"></g><g class="o"></g>`;
+  this.s.innerHTML=(tr?quintal(tr):chao)+`<g class="z"></g><g class="l" fill="none" stroke-width=".2" stroke-linecap="round"></g>`+Object.keys(s.p).map((i,n)=>boneco(i,n)).join('')+bolinha+`<g class="n" font-size=".92" font-weight="700" text-anchor="middle" fill="#fff" stroke="#15161a" stroke-width=".22" paint-order="stroke" font-family="Rubik,sans-serif"></g><g class="o"></g>`;
   this.e={};this.s.querySelectorAll('.j').forEach(g=>this.e[g.dataset.i]=g);
   this.bola=this.s.querySelector('.bola');if(tr&&tr.sem)this.bola.style.display='none';this.rot=rot;
   if(rot)this.g('n').innerHTML=Object.keys(s.p).filter(i=>nomes[i]).map(i=>`<text data-i="${i}">${nomes[i]}</text>`).join('');
@@ -37,9 +37,9 @@ class Quadra{
   this.s.querySelectorAll('.n text').forEach(t=>{const[x,y]=s.p[t.dataset.i];t.setAttribute('x',Math.min(18.8,Math.max(1.2,x)));t.setAttribute('y',y+(t.dataset.i==='g'?1.9:2.05))});
   this.bola.setAttribute('transform',`translate(${b})`)}
  marca(k){const f=k&&k.foco&&this.st.p[k.foco];
-  this.g('z').innerHTML=(k&&k.z?`<circle cx="${k.z[0]}" cy="${k.z[1]}" r="${k.z[2]}" fill="#ffd23c55" stroke="#ffd23c" stroke-width=".16" stroke-dasharray=".5 .4"/>`:'')+(f?`<circle cx="${f[0]}" cy="${f[1]}" r="1.6" fill="none" stroke="#ffd23c" stroke-width=".28"/>`:'')}
+  this.g('z').innerHTML=(k&&k.z?`<circle cx="${k.z[0]}" cy="${k.z[1]}" r="${k.z[2]}" fill="#ffc91f55" stroke="#ffc91f" stroke-width=".16" stroke-dasharray=".5 .4"/>`:'')+(f?`<circle cx="${f[0]}" cy="${f[1]}" r="1.6" fill="none" stroke="#ffc91f" stroke-width=".28"/>`:'')}
  linhas(a,s,b0,b1){let h='';for(const i in s.p){const p=a.p[i],q=s.p[i];if(p&&Math.hypot(p[0]-q[0],p[1]-q[1])>.8)h+=`<path d="M${p}L${q}" stroke="#fff" stroke-dasharray=".1 .5" opacity="${nosso(i)?1:.5}"/>`}
-  if(a.b!==s.b&&Math.hypot(b0[0]-b1[0],b0[1]-b1[1])>.8)h+=`<path d="M${b0}L${b1}" stroke="#ffd23c" stroke-width=".28"/>`;this.g('l').innerHTML=h}
+  if(a.b!==s.b&&Math.hypot(b0[0]-b1[0],b0[1]-b1[1])>.8)h+=`<path d="M${b0}L${b1}" stroke="#ffc91f" stroke-width=".28"/>`;this.g('l').innerHTML=h}
  para(){this.n++;cancelAnimationFrame(this.r)}
  vai(k,ms=1300){this.para();const a=this.st,s=junta(a,k),eu=this.n,b0=onde(a),b1=onde(s),igual=a.b===s.b;
   this.marca();this.linhas(a,s,b0,b1);
@@ -68,7 +68,7 @@ const le=t=>{const s=t.toLowerCase().replace(/[^a-z0-9]/g,'');if(s.length<3||s.l
  let v=[...s.slice(1,-1)].reduce((a,c)=>a*36n+BigInt(parseInt(c,36)),0n);if(v>=8n**BigInt(T.length))return null;return{pos,r:T.map(n=>{const d=Number(v%8n);v/=8n;return{n,e:d&3,t:d>>2}})}};
 const erros=[];const falhou=m=>{erros.push(String(m).slice(0,160));$('falha').hidden=false};
 addEventListener('error',e=>e.message&&falhou(e.message));addEventListener('unhandledrejection',e=>falhou(e.reason));
-const estrela=c=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.6 7.1.9-5.2 5 1.3 7.1L12 17.9l-6.3 3.5L7 14.3l-5.2-5 7.1-.9z" fill="${c?'#ff6a1f':'none'}" stroke="${c?'#ff6a1f':'#8792a8'}" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
+const estrela=c=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.6 7.1.9-5.2 5 1.3 7.1L12 17.9l-6.3 3.5L7 14.3l-5.2-5 7.1-.9z" fill="${c?'#ff6a1f':'none'}" stroke="${c?'#ff6a1f':'#8c8c86'}" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
 const tres=n=>[1,2,3].map(i=>estrela(i<=n)).join('');
 const q=new Quadra($('q')),hq=new Quadra($('heroq'));
 const rosto='<img src="img/rosto.webp" width="64" height="64" alt="">';
@@ -95,7 +95,7 @@ function decidir(n,denovo){cala();vez++;fases(1);const lance=n===0,P=lance?L.q:L
  if(!denovo){tentou=false;if(lance)acertos=0}
  if(lance){const s=P.ini?estado(P.ini,P.b):quadros(L)[P.volta];q.monta(L.v,s);q.marca(P);
   q.g('o').innerHTML=P.o.map((o,i)=>{if(!o.a)return'';const no=typeof o.a==='string',[x,y]=no?s.p[o.a]:o.a;
-   return`<g class="pin" data-o="${i}"><circle cx="${x}" cy="${y}" r="1.7" fill="transparent"/><g transform="translate(${no?x+(x>18.2?-1.5:1.5):x} ${no?y-1.2:y})"><circle r=".95" fill="#ffd23c" stroke="#14203a" stroke-width=".12"/><text y=".4" text-anchor="middle" font-size="1.15" font-weight="800" font-family="Rubik,sans-serif" fill="#14203a">${'ABC'[i]}</text></g></g>`}).join('')}
+   return`<g class="pin" data-o="${i}"><circle cx="${x}" cy="${y}" r="1.7" fill="transparent"/><g transform="translate(${no?x+(x>18.2?-1.5:1.5):x} ${no?y-1.2:y})"><circle r=".95" fill="#ffc91f" stroke="#1b1c20" stroke-width=".12"/><text y=".4" text-anchor="middle" font-size="1.15" font-weight="800" font-family="Rubik,sans-serif" fill="#1b1c20">${'ABC'[i]}</text></g></g>`}).join('')}
  else{q.g('o').innerHTML=''}
  $('corpo').innerHTML=`<p class="txt" style="min-height:0;font-weight:700">${P.x}</p><div class="op">${P.o.map((o,i)=>`<button data-o="${i}"><i>${'ABC'[i]}</i><span>${o.t}</span></button>`).join('')}</div><div class="res" aria-live="polite"></div><div class="row" id="acoes">${ouvir}</div>`;
  ligaOuvir(P.x+' '+P.o.map((o,i)=>'ABC'[i]+': '+o.t).join('. '));
@@ -137,13 +137,13 @@ function lista(){const P=POSICOES[sal.pos],T=trilha(),feitas=T.filter(n=>sal[n]?
  $('lista').innerHTML=P.a.map(cartao).join('');$('lista2').innerHTML=P.mais.map((n,i)=>cartao(n,i+P.a.length)).join('');
  const et=TAT.reduce((a,n)=>a+(sal[n]?.e||0),0);$('placar2').innerHTML=`<b>${et} de ${3*TAT.length}</b> estrelas`;
  $('ltat').innerHTML=TATICAS.map(g=>`<h3>${g.n}</h3><div class="list">${g.a.map(n=>cartao(n)).join('')}</div>`).join('');
- $('mapa').innerHTML=chao+P.pontos.map(([[x,y]],i)=>`<g transform="translate(${x} ${y})"><circle r="1.25" fill="#ffd23c" stroke="#14203a" stroke-width=".14"/><text y=".55" text-anchor="middle" font-size="1.6" font-weight="800" font-family="Rubik,sans-serif" fill="#14203a">${i+1}</text></g>`).join('');
+ $('mapa').innerHTML=chao+P.pontos.map(([[x,y]],i)=>`<g transform="translate(${x} ${y})"><circle r="1.25" fill="#ffc91f" stroke="#1b1c20" stroke-width=".14"/><text y=".55" text-anchor="middle" font-size="1.6" font-weight="800" font-family="Rubik,sans-serif" fill="#1b1c20">${i+1}</text></g>`).join('');
  $('pontos').innerHTML=P.pontos.map(([,t,x])=>`<li><b>${t}</b>${x}</li>`).join('');
  $('idolos').innerHTML=P.idolos.map(o=>`<article><h3>${o.n}</h3><p><b>${o.q}</b></p><p>${o.f}</p><p>${o.o}</p><p class="busca">Procure com um adulto: “${o.b}”</p></article>`).join('')}
 
 const LUGAR={g:[10,37],f:[10,29],e:[3.6,20],d:[16.4,20],p:[10,8]};
 function escolha(){$('ops').innerHTML=Object.entries(POSICOES).map(([k,P])=>`<button data-pos="${k}"${k===sal.pos?' aria-current="true"':''}><b>${P.n}</b><span>${P.r}</span></button>`).join('');
- $('campo').innerHTML=chao+Object.entries(LUGAR).map(([k,[x,y]],n)=>`<g class="pin" data-pos="${k}" transform="translate(${x} ${y})"><circle r="3" fill="transparent"/><g transform="scale(1.5)">${boneco(k,n)}</g><text y="3.1" font-size="1.5" font-weight="800" text-anchor="middle" fill="#fff" stroke="#0d4099" stroke-width=".35" paint-order="stroke" font-family="Rubik,sans-serif">${POSICOES[k].n}</text></g>`).join('');
+ $('campo').innerHTML=chao+Object.entries(LUGAR).map(([k,[x,y]],n)=>`<g class="pin" data-pos="${k}" transform="translate(${x} ${y})"><circle r="3" fill="transparent"/><g transform="scale(1.5)">${boneco(k,n)}</g><text y="3.1" font-size="1.5" font-weight="800" text-anchor="middle" fill="#fff" stroke="#15161a" stroke-width=".35" paint-order="stroke" font-family="Rubik,sans-serif">${POSICOES[k].n}</text></g>`).join('');
  $('voltar').hidden=!sal.pos;
  $('escolha').querySelectorAll('[data-pos]').forEach(b=>b.onclick=()=>{sal.pos=b.dataset.pos;grava();if(location.hash==='#inicio')rota();else location.hash='#inicio'})}
 

@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lê o Jogo Futsal</title>
-<meta name="claude:search" content="App de ensino de futsal para crianças e iniciantes, em português. São 10 aulas curtas: a criança vê a jogada animada na quadra vista de cima, decide o que fazer no lance, entende o porquê e recebe um treino para fazer com a bola. Visual de quadra azul com jogadores laranja e brancos. Também: escolinha de futsal, tática animada, quiz de futsal.">
+<title>Lê o Lance</title>
+<meta name="claude:search" content="App de ensino de futsal para crianças e iniciantes, em português. São 10 aulas curtas: a criança vê a jogada animada na quadra vista de cima, decide o que fazer no lance, entende o porquê e recebe um treino para fazer com a bola. Visual de quadra azul com jogadores laranja e brancos e um mascote menino com a camisa 10. Também: escolinha de futsal, tática animada, quiz de futsal.">
+<link rel="apple-touch-icon" href="img/icone-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#12151d);--ink:light-dark(#14203a,#f1f4fa);--soft:light-dark(#55607a,#b3bdd1);--line:light-dark(#d5dbe8,#333b4d);--card:light-dark(#fff,#1b202c);--blue:#1558c7;--deep:#0d4099;--orange:#ff6a1f;--go:#ffd23c;--ok:light-dark(#0b7a43,#55d592);--no:light-dark(#b3261e,#ff9a90)}
@@ -24,6 +25,9 @@ button:disabled{opacity:.4;cursor:default}
 .hero .in{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
 .hero p{margin:16px 0 22px;font-size:19px}
 .hero svg{width:100%;max-height:560px;margin-block:-20px -60px}
+.cena{position:relative;align-self:end;margin-bottom:calc(-1*clamp(24px,4vw,52px))}.cena img{position:absolute;left:0;bottom:14px;height:82%;width:auto}.cena svg{margin:0!important;display:block;padding-left:22%}
+.fala{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start}.fala img,.res img{width:64px;height:64px}.res{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center}.res:empty{display:none}
+.fim{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}.fim img{height:190px;width:auto}
 .prog{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
 .list a{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center;color:inherit;text-decoration:none;background:var(--card);border:2px solid var(--line);border-radius:16px;overflow:hidden}
@@ -59,8 +63,8 @@ ol{padding-left:22px}li{margin:7px 0}
 <body>
 <main id="home">
  <section class="hero band"><div class="in">
-  <div><h1>Lê o Jogo Futsal</h1><p>Veja a jogada, decida o lance e treine com a bola. Cada aula leva uns 5 minutos.</p><a class="btn main" id="cont" href="#aula-1">Começar a aula 1</a></div>
-  <svg id="heroq" role="img" aria-label="Quadra vista de cima com um time girando a bola"></svg>
+  <div><h1>Lê o Lance</h1><p>Veja a jogada, decida o lance e treine com a bola. Cada aula leva uns 5 minutos.</p><a class="btn main" id="cont" href="#aula-1">Começar a aula 1</a></div>
+  <div class="cena"><svg id="heroq" role="img" aria-label="Quadra vista de cima com um time girando a bola"></svg><img src="img/mascote.webp" width="555" height="900" alt="Mascote do app: menino com a camisa 10, pé na bola e polegar para cima"></div>
  </div></section>
  <section class="band"><div class="in">
   <div class="prog"><h2>Suas 10 aulas</h2><p id="placar"></p></div>

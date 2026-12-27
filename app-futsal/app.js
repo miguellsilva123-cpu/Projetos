@@ -51,6 +51,7 @@ const grava=()=>{try{localStorage.setItem('leojogo',JSON.stringify(sal))}catch{}
 const estrela=c=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.6 7.1.9-5.2 5 1.3 7.1L12 17.9l-6.3 3.5L7 14.3l-5.2-5 7.1-.9z" fill="${c?'#ff6a1f':'none'}" stroke="${c?'#ff6a1f':'#8792a8'}" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
 const tres=n=>[1,2,3].map(i=>estrela(i<=n)).join('');
 const q=new Quadra($('q')),hq=new Quadra($('heroq'));
+const rosto='<img src="img/rosto.webp" width="64" height="64" alt="">';
 let lento=false,vez=0,L,N;
 const fases=n=>[...$('fases').children].forEach((l,i)=>{l.className=i===n?'on':'';i===n?l.setAttribute('aria-current','step'):l.removeAttribute('aria-current')});
 const quadros=A=>{const r=[estado(A.ini,A.b)];A.ver.slice(1).forEach(k=>r.push(junta(r[r.length-1],k)));return r};
@@ -60,7 +61,7 @@ const ouvir='speechSynthesis'in window?'<button id="ouve">Ouvir</button>':'';
 const ligaOuvir=t=>{if($('ouve'))$('ouve').onclick=()=>fala(t)};
 
 function ver(i,anima=true){cala();vez++;fases(0);const k=L.ver[i],qs=quadros(L);
- $('corpo').innerHTML=`<p class="txt" aria-live="polite">${k.x}</p><div class="row"><button id="ant" ${i?'':'disabled'}>Voltar</button><button class="main" id="prox">${i<L.ver.length-1?'Próximo':'Minha vez'}</button></div><div class="row"><button id="rep">Repetir</button><button id="len" aria-pressed="${lento}">${lento?'Velocidade normal':'Câmera lenta'}</button>${ouvir}</div><p style="margin-top:14px;color:var(--soft);font-size:15px">Passo ${i+1} de ${L.ver.length}</p>`;
+ $('corpo').innerHTML=`<div class="fala">${rosto}<p class="txt" aria-live="polite">${k.x}</p></div><div class="row"><button id="ant" ${i?'':'disabled'}>Voltar</button><button class="main" id="prox">${i<L.ver.length-1?'Próximo':'Minha vez'}</button></div><div class="row"><button id="rep">Repetir</button><button id="len" aria-pressed="${lento}">${lento?'Velocidade normal':'Câmera lenta'}</button>${ouvir}</div><p style="margin-top:14px;color:var(--soft);font-size:15px">Passo ${i+1} de ${L.ver.length}</p>`;
  const toca=()=>{q.monta(L.v,qs[Math.max(0,i-1)]);i?q.vai(k,lento?2800:1400):q.marca(k)};
  if(anima)toca();else{q.monta(L.v,qs[i]);q.marca(k)}
  $('ant').onclick=()=>{ver(i-1,false);$('prox').focus()};
@@ -84,7 +85,7 @@ function decidir(n,denovo){cala();vez++;fases(1);const lance=n===0,P=lance?L.q:L
   if(lance)for(const k of o.go||[])if(!await q.vai(k,lento?2600:1300))break;
   if(minha!==vez)return;
   const w=lance?o.w:(o.ok?P.w:'Pense no que você viu na aula e tente de novo.'),r=$('corpo').querySelector('.res');
-  r.className='res '+(o.ok?'certo':'errado');r.innerHTML=`<b>${o.ok?'Boa! Você leu o jogo.':'Quase! Olha o que aconteceu.'}</b>${w}`;
+  r.className='res '+(o.ok?'certo':'errado');r.innerHTML=`${rosto}<div><b>${o.ok?'Boa! Você leu o lance.':'Quase! Olha o que aconteceu.'}</b>${w}</div>`;
   if(!lance&&!o.ok)r.querySelector('b').textContent='Ainda não.';
   $('acoes').innerHTML=`<button class="main" id="segue">${o.ok?(lance?'Próxima pergunta':'Ir para o treino'):'Tentar de novo'}</button>${ouvir}`;ligaOuvir(w);
   $('segue').onclick=()=>{o.ok?(lance?decidir(1):treinar()):decidir(n,true)};$('segue').focus({preventScroll:true});
@@ -92,7 +93,7 @@ function decidir(n,denovo){cala();vez++;fases(1);const lance=n===0,P=lance?L.q:L
  $('tela').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>escolhe(+b.dataset.o))}
 
 function treinar(){vez++;fases(2);const a=sal[N]||{},e=1+acertos;sal[N]={e:Math.max(e,a.e||0),t:a.t||0};grava();
- const T=L.tr;$('corpo').innerHTML=`<h2>Aula completa!</h2><div class="big" role="img" aria-label="${e} de 3 estrelas">${tres(e)}</div><p>${e===3?'Você acertou tudo de primeira.':'Acerte as duas perguntas de primeira para ganhar 3 estrelas.'}</p>
+ const T=L.tr;$('corpo').innerHTML=`<div class="fim"><div><h2>Aula completa!</h2><div class="big" role="img" aria-label="${e} de 3 estrelas">${tres(e)}</div><p>${e===3?'Você acertou tudo de primeira.':'Acerte as duas perguntas de primeira para ganhar 3 estrelas.'}</p></div><img src="img/mascote.webp" width="555" height="900" alt=""></div>
  <h2 style="margin-top:26px;font-size:24px">Agora com a bola: ${T.t}</h2><p style="margin-top:8px"><b>Você precisa de:</b> ${T.m}.</p><ol>${T.p.map(p=>`<li>${p}</li>`).join('')}</ol>
  <div class="row"><button id="fiz">${sal[N].t?'Treino feito':'Fiz o treino'}</button>${N<AULAS.length?`<a class="btn main" href="#aula-${N+1}">Próxima aula</a>`:'<a class="btn main" href="#aulas">Ver minhas estrelas</a>'}</div><div class="row"><button id="refaz">Refazer a aula</button></div>`;
  $('fiz').disabled=!!sal[N].t;$('fiz').onclick=ev=>{sal[N].t=1;grava();ev.target.textContent='Treino feito';ev.target.disabled=true};

@@ -1,5 +1,5 @@
 // Deixa o app abrir sem internet depois da primeira visita (precisa estar hospedado em https).
-const V='leolance-9',F=['./','index.html','aulas.js','posicoes.js','taticas.js','vozes.js','categorias.js','leo.js','curtos.js','app.js','manifest.webmanifest','fontes/rubik.woff2','img/mascote.webp','img/rosto.webp','img/icone-180.png','img/icone-512.png'];
+const V='leolance-10',F=['./','index.html','aulas.js','posicoes.js','taticas.js','vozes.js','categorias.js','leo.js','curtos.js','app.js','manifest.webmanifest','fontes/rubik.woff2','img/mascote.webp','img/rosto.webp','img/icone-180.png','img/icone-512.png'];
 // As vozes são baixadas depois do app abrir; se uma falhar, o app funciona do mesmo jeito.
 const VOZ=['leo','curtos',...Array.from({length:58},(_,i)=>i+1)].map(n=>`voz/${n}.mp3`);
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F).then(()=>{VOZ.forEach(u=>c.add(u).catch(()=>{}))})).then(()=>self.skipWaiting())));
